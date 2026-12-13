@@ -111,7 +111,7 @@
             }
           }
         }
-        const maxAff = Math.floor((remaining - q.rushFreightUSD) / q.unitPriceUSD);
+        const maxAff = Math.floor((remaining - q.rushFreightUSD) / q.unitPriceUSD + 1e-9);
         if (maxAff < q.moqUnits) continue;
         let desired = Math.min(still, q.maxCapacityUnits);
         if (desired < q.moqUnits) desired = Math.min(q.moqUnits, q.maxCapacityUnits);
