@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Second-Source — Emergency Backup Procurement on InterSystems SCO</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="mode-banner" class="mode-banner hidden"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">2S</div>
+      <div>
+        <h1>Second-Source</h1>
+        <p class="subtitle">Emergency Backup Procurement &amp; Supplier Switching · CrunchCo Distribution Center (Harrisburg, PA)</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="pill pill-sco" id="sco-status-pill">InterSystems SCO CE · Namespace SC</span>
+      <span class="pill pill-date">Snapshot: Dec 11, 2026</span>
+      <button id="btn-refresh-all" class="btn btn-secondary">Refresh Live SCO</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Task 4: Executive KPI Ribbon -->
+    <section class="kpi-grid" aria-label="Warehouse KPIs">
+      <article class="kpi-card">
+        <span class="kpi-label">Primary Supplier On-Time</span>
+        <strong class="kpi-value" id="kpi-otd">--%</strong>
+        <span class="kpi-sub" id="kpi-otd-sub">Loading SCO KPI...</span>
+      </article>
+      <article class="kpi-card kpi-warn">
+        <span class="kpi-label">Expiring / Unshippable Stock</span>
+        <strong class="kpi-value" id="kpi-expiring">--%</strong>
+        <span class="kpi-sub" id="kpi-expiring-sub">Within 21d FEFO cutoff</span>
+      </article>
+      <article class="kpi-card kpi-danger">
+        <span class="kpi-label">Late Open Sales Orders</span>
+        <strong class="kpi-value" id="kpi-late-so">--</strong>
+        <span class="kpi-sub" id="kpi-late-so-sub">Committed &gt; Requested</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Holiday Basket Revenue</span>
+        <strong class="kpi-value" id="kpi-revenue">$--</strong>
+        <span class="kpi-sub" id="kpi-revenue-sub">8 CrunchCo gift baskets</span>
+      </article>
+      <article class="kpi-card kpi-info">
+        <span class="kpi-label">Humidity Alert Hours (&ge;75%)</span>
+        <strong class="kpi-value" id="kpi-humidity">--h</strong>
+        <span class="kpi-sub" id="kpi-humidity-sub">Peak RH · SC.Data.Issue</span>
+      </article>
+      <article class="kpi-card kpi-good">
+        <span class="kpi-label">Acute Shortfall Covered</span>
+        <strong class="kpi-value" id="kpi-roi">--%</strong>
+        <span class="kpi-sub" id="kpi-roi-sub">Useful units · spend · lead time</span>
+      </article>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="optimizer">Emergency Backup Optimizer</button>
+      <button class="tab" data-tab="suppliers">Task 1 · Supplier KPIs</button>
+      <button class="tab" data-tab="fefo">Task 2 · FEFO Lot API</button>
+      <button class="tab" data-tab="humidity">Task 3 · Humidity &amp; Issues</button>
+      <button class="tab" data-tab="revenue">Task 4 · Revenue &amp; SCO BI</button>
+      <button class="tab" data-tab="transient">DPI-I-393 · Transient TTL</button>
+    </nav>
+
+    <!-- PANEL 1: Emergency Backup Procurement Optimizer -->
+    <section id="panel-optimizer" class="panel active">
+      <div class="card controls-card">
+        <div class="card-header">
+          <div>
+            <h2>Emergency Backup Supplier Decision Optimizer</h2>
+            <p class="muted">Greedy Embedded Python heuristic inside IRIS (<code>SecondSource.Engine.Optimizer</code>) ranking simulated backup spot quotes (<code>data/backup_supplier_offers.csv</code>) by reliability-adjusted landed unit cost under budget, lead-time, MOQ, capacity, and moisture-safe packaging filters. Committing logs an internal <code>BackupDecision</code> and native <code>SC.Data.Issue</code> — no external supplier PO is issued.</p>
+          </div>
+          <button id="btn-run-opt" class="btn btn-primary">Re-Optimize Plan</button>
+        </div>
+        <div class="controls-row">
+          <label class="control">
+            <span>Emergency Budget Cap: <strong id="lbl-budget">$8,000</strong></span>
+            <input type="range" id="inp-budget" min="1500" max="15000" step="500" value="8000" />
+          </label>
+          <label class="control">
+            <span>Max Lead Time for New Quotes: <strong id="lbl-lead">48h</strong></span>
+            <select id="inp-lead">
+              <option value="18">18 hours (Same-day / Overnight)</option>
+              <option value="24">24 hours (Next-day rush)</option>
+              <option value="36">36 hours (Express)</option>
+              <option value="48" selected>48 hours (2-day regional)</option>
+            </select>
+          </label>
+          <label class="control control-check">
+            <input type="checkbox" id="inp-moisture" />
+            <span><strong>Require Moisture-Safe Packaging</strong><br/><small class="muted">Applies to new offers for moisture-sensitive products</small></span>
+          </label>
+        </div>
+        <div class="summary-strip" id="opt-summary-strip"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Recommended Split Backup Purchase Orders (Simulated)</h3>
+          <p class="muted">Greedy split allocation prioritizing acute shortfall units covered, landed cost, and lead-time hours. Exposure proxy uses max basket price per short part and may overlap across multi-part baskets.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Part</th>
+                  <th>Backup Vendor</th>
+                  <th>Order / Useful Qty</th>
+                  <th>Landed Cost</th>
+                  <th>Cost Premium</th>
+                  <th>Exposure Proxy</th>
+                  <th>ETA</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-recommendations"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Component Shortfalls Driving Procurement</h3>
+          <p class="muted">Open holiday sales order BOM demand vs. FEFO-shippable stock (&gt;21 days shelf life).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Part</th>
+                  <th>Need</th>
+                  <th>FEFO Good</th>
+                  <th>Acute Gap</th>
+                  <th>Covered</th>
+                  <th>Rev/Unit</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-shortages"></tbody>
+            </table>
+          </div>
+
+          <h3 class="mt-20">Committed Backup PO Decisions (IRIS)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Decision ID</th>
+                  <th>Part &amp; Vendor</th>
+                  <th>Qty</th>
+                  <th>Cost</th>
+                  <th>SCO Issue</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-decisions"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: Task 1 Supplier Performance KPI -->
+    <section id="panel-suppliers" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Task 1 — Primary Supplier On-Time Performance</h2>
+            <p class="muted">Backed by DeepSee Cube <code>SecondSourceSupplierReliability</code> and registered SCO Business KPIs (<code>SecondSourceSupplierOnTimePct</code>, <code>SecondSourceSupplierAvgLateDays</code>, <code>SecondSourceOpenRiskValueUSD</code>).</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Supplier</th>
+                <th>Tier</th>
+                <th>Delivered POs</th>
+                <th>On-Time</th>
+                <th>Late</th>
+                <th>On-Time %</th>
+                <th>Avg Late Days</th>
+                <th>Open Past-Due</th>
+                <th>Open Risk ($)</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-suppliers"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: Task 2 Next-Expiring Lot FEFO API -->
+    <section id="panel-fefo" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Task 2 — Next-Expiring Shippable Lot API (FEFO)</h2>
+            <p class="muted">Live query to IRIS REST endpoint <code>GET /secondsource/lots/next-expiring/:item</code> skipping expired lots and lots expiring within 21 days.</p>
+          </div>
+        </div>
+        <div class="controls-row">
+          <label class="control">
+            <span>Select Item / SKU</span>
+            <select id="inp-fefo-item"></select>
+          </label>
+          <label class="control">
+            <span>Min Shelf Life (Days)</span>
+            <input type="number" id="inp-fefo-days" value="21" min="0" max="120" />
+          </label>
+          <div class="control" style="justify-content:flex-end;">
+            <button id="btn-fefo-query" class="btn btn-primary">Query FEFO Lot API</button>
+          </div>
+        </div>
+        <div id="fefo-result" class="fefo-result"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: Task 3 Humidity Alerts & SCO Issues -->
+    <section id="panel-humidity" class="panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Task 3 — Warehouse Humidity Forecast</h2>
+              <p class="muted">Ingested by <code>SecondSource.Integration.WeatherService</code> in <code>SC.Core.BP.SCDefaultProduction</code> for <code>LOC-WARE-001</code> (Harrisburg, PA).</p>
+            </div>
+            <div class="btn-group">
+              <button id="btn-weather-live" class="btn btn-secondary">Poll Live Open-Meteo</button>
+              <button id="btn-weather-spike" class="btn btn-warn">Simulate Storm Spike</button>
+            </div>
+          </div>
+          <div id="humidity-chart" class="bar-chart"></div>
+          <div class="table-wrap mt-12">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hour (UTC)</th>
+                  <th>Humidity %</th>
+                  <th>Temp (&deg;C)</th>
+                  <th>Risk</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-humidity"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Native SCO Issue Management (<code>SC.Data.Issue</code>)</h3>
+          <p class="muted">Humidity alerts and committed emergency backup procurement trails stored directly in SCO.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Issue UID</th>
+                  <th>Category</th>
+                  <th>Severity</th>
+                  <th>Status</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-issues"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 5: Task 4 Revenue & Native SCO Business KPIs -->
+    <section id="panel-revenue" class="panel">
+      <div class="two-col">
+        <div class="card">
+          <h2>Revenue &amp; Open Demand by Gift Basket</h2>
+          <p class="muted">Powered by DeepSee Cube <code>SecondSourceWarehouseHealth</code> &amp; SCO KPI <code>SecondSourceProductRevenueUSD</code>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Basket</th>
+                  <th>Family</th>
+                  <th>Total Revenue</th>
+                  <th>Open Revenue</th>
+                  <th>Open Units</th>
+                  <th>Late Lines</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-revenue"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Registered Native SCO Business KPIs</h2>
+          <p class="muted">Queried live from <code>/api/SC/scbi/v1/kpi/definitions</code> &amp; <code>/values/&lt;name&gt;</code>.</p>
+          <div id="sco-kpi-list" class="kpi-feed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 6: DPI-I-393 Transient TTL Store -->
+    <section id="panel-transient" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Community Idea DPI-I-393 — Transient Data TTL Store</h2>
+            <p class="muted">Implements <a href="https://ideas.intersystems.com/ideas/DPI-I-393" target="_blank" rel="noopener">DPI-I-393 ("Transient data")</a> via <code>SecondSource.Transient.Persistent</code> (<code>Parameter TRANSIENTRULE</code>) + scheduled <code>%SYS.Task</code> purge job.</p>
+          </div>
+          <div class="btn-group">
+            <button id="btn-demo-quote" class="btn btn-primary">Create 15s Flash Quote</button>
+            <button id="btn-purge-now" class="btn btn-secondary">Run PurgeExpired() Now</button>
+          </div>
+        </div>
+        <div id="transient-meta" class="summary-strip"></div>
+        <div class="table-wrap mt-12">
+          <table>
+            <thead>
+              <tr>
+                <th>Quote ID</th>
+                <th>Backup Vendor</th>
+                <th>Product</th>
+                <th>Rule</th>
+                <th>Created (UTC)</th>
+                <th>Expires (UTC)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-transient"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

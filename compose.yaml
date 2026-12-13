@@ -1,0 +1,41 @@
+services:
+  sco:
+    image: &sco containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3
+    volumes:
+      - ./iris:/secondsource/iris:ro
+      - ./data:/secondsource/data:ro
+      - ./dataset:/secondsource/dataset:ro
+      - ./module.xml:/secondsource/module.xml:ro
+    ports:
+      - "127.0.0.1:${SCO_WEB_PORT:-52775}:52773"
+    healthcheck:
+      test: ["CMD-SHELL", "printf 'write ##class(Ens.Director).IsProductionRunning(),!\\nhalt\\n' | iris session IRIS -U SC | grep -q 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+
+  desk:
+    image: *sco
+    working_dir: /secondsource
+    entrypoint: ["/usr/bin/python3", "-B", "/secondsource/web/server.py"]
+    volumes:
+      - ./web:/secondsource/web:ro
+      - ./iris:/secondsource/iris:ro
+      - ./data:/secondsource/data:ro
+    env_file:
+      - .env
+    environment:
+      SCO_BASE_URL: http://sco:52773
+      SECOND_SOURCE_PORT: "8096"
+    ports:
+      - "127.0.0.1:${SECOND_SOURCE_PORT:-8096}:8096"
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8096/api/health', timeout=5)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    depends_on:
+      sco:
+        condition: service_healthy

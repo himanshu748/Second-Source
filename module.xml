@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="Cache" version="25">
+  <Document name="second-source.ZPM">
+    <Module>
+      <Name>second-source</Name>
+      <Version>1.0.0</Version>
+      <Description>Emergency Backup Procurement and Supplier Switching Optimizer on InterSystems Supply Chain Orchestrator, with DPI-I-393 Transient Data TTL framework.</Description>
+      <Packaging>module</Packaging>
+      <SourcesRoot>iris</SourcesRoot>
+      <Resource Name="SecondSource.PKG"/>
+      <WebApplication
+        Url="/secondsource"
+        DispatchClass="SecondSource.Api"
+        MatchRoles=":%All"
+        PasswordAuthEnabled="1"
+        UnauthenticatedEnabled="0"
+        Recurse="1"
+        UseCookies="2"
+        CookiePath="/secondsource"/>
+      <Invoke Class="SecondSource.Transient.PurgeTask" Method="EnsureScheduled"/>
+    </Module>
+  </Document>
+</Export>

@@ -1,0 +1,51 @@
+table FefoInventory
+	lineageTag: 11111111-1111-4111-8111-111111111103
+
+	column productId
+		dataType: string
+		summarizeBy: none
+		sourceColumn: productId
+
+	column productName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: productName
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column shippableUnits
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: shippableUnits
+
+	column tooSoonUnits
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: tooSoonUnits
+
+	column expiredUnits
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: expiredUnits
+
+	column nextShippableExpDate
+		dataType: string
+		summarizeBy: none
+		sourceColumn: nextShippableExpDate
+
+	measure 'Expiring Share %' = DIVIDE(SUM(FefoInventory[tooSoonUnits]) + SUM(FefoInventory[expiredUnits]), SUM(FefoInventory[shippableUnits]) + SUM(FefoInventory[tooSoonUnits]) + SUM(FefoInventory[expiredUnits]), 0) * 100
+		formatString: 0.0"%"
+
+	partition FefoInventory = m
+		mode: import
+		source =
+			let
+				Source = Json.Document(Web.Contents("http://127.0.0.1:8096/api/bi/fefo-inventory")),
+				AsTable = Table.FromList(Source, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				Expanded = Table.ExpandRecordColumn(AsTable, "Column1", {"productId", "productName", "category", "shippableUnits", "tooSoonUnits", "expiredUnits", "nextShippableExpDate"}),
+				Typed = Table.TransformColumnTypes(Expanded, {{"productId", type text}, {"productName", type text}, {"category", type text}, {"shippableUnits", type number}, {"tooSoonUnits", type number}, {"expiredUnits", type number}, {"nextShippableExpDate", type text}})
+			in
+				Typed

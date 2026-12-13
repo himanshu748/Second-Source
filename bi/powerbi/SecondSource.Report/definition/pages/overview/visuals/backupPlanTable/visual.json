@@ -1,0 +1,68 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "backupPlanTable",
+  "position": {
+    "x": 24,
+    "y": 364,
+    "z": 1,
+    "height": 332,
+    "width": 1232,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "BackupRecommendations" } },
+                  "Property": "productName"
+                }
+              },
+              "queryRef": "BackupRecommendations.productName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "BackupRecommendations" } },
+                  "Property": "backupSupplierName"
+                }
+              },
+              "queryRef": "BackupRecommendations.backupSupplierName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "BackupRecommendations" } },
+                  "Property": "orderQuantity"
+                }
+              },
+              "queryRef": "BackupRecommendations.orderQuantity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "BackupRecommendations" } },
+                  "Property": "totalCostUSD"
+                }
+              },
+              "queryRef": "BackupRecommendations.totalCostUSD"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "BackupRecommendations" } },
+                  "Property": "leadTimeHours"
+                }
+              },
+              "queryRef": "BackupRecommendations.leadTimeHours"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

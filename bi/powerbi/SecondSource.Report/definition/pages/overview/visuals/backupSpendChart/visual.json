@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "backupSpendChart",
+  "position": {
+    "x": 656,
+    "y": 24,
+    "z": 2,
+    "height": 320,
+    "width": 600,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "BackupRecommendations" } },
+                  "Property": "backupSupplierName"
+                }
+              },
+              "queryRef": "BackupRecommendations.backupSupplierName",
+              "nativeQueryRef": "backupSupplierName"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "BackupRecommendations" } },
+                  "Property": "Total Emergency Spend"
+                }
+              },
+              "queryRef": "BackupRecommendations.Total Emergency Spend",
+              "nativeQueryRef": "Total Emergency Spend"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

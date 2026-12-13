@@ -1,0 +1,25 @@
+quote_id,backup_supplier_id,backup_supplier_name,region,product_id,product_name,unit_price_usd,rush_freight_usd,moq_units,max_capacity_units,lead_time_hours,reliability_pct,moisture_safe_pack,quote_ttl_rule,contact_channel
+SQ-001,BSUP-101,Keystone Candy Co-op,Lancaster PA,PART001,Candy Canes (12 ct),3.10,145.00,50,400,24,98.5,1,24h,dispatch@keystonecandy.example
+SQ-002,BSUP-102,Lehigh Confection Express,Allentown PA,PART001,Candy Canes (12 ct),2.95,210.00,100,600,36,96.0,1,24h,rush@lehighconfections.example
+SQ-003,BSUP-103,Mid-Atlantic Sweets Reserve,Baltimore MD,PART001,Candy Canes (12 ct),2.80,190.00,75,350,48,93.0,0,18h:30m,orders@midatlanticsweets.example
+SQ-004,BSUP-101,Keystone Candy Co-op,Lancaster PA,PART002,Peppermint Bark (8 oz),6.85,145.00,40,300,24,98.5,1,24h,dispatch@keystonecandy.example
+SQ-005,BSUP-104,Hearthstone Hearth Bakery,York PA,PART003,Butter Sugar Cookies (12 ct),4.95,160.00,60,500,24,97.5,1,24h,urgent@hearthstonebake.example
+SQ-006,BSUP-104,Hearthstone Hearth Bakery,York PA,PART004,Gingerbread Cookies (10 ct),5.35,160.00,50,320,24,97.5,1,24h,urgent@hearthstonebake.example
+SQ-007,BSUP-105,Susquehanna Artisanal Bakes,Carlisle PA,PART004,Gingerbread Cookies (10 ct),5.10,120.00,40,260,36,95.5,1,24h,spot@susqartisan.example
+SQ-008,BSUP-106,Delaware Valley Ovenworks,Wilmington DE,PART004,Gingerbread Cookies (10 ct),4.90,225.00,100,450,48,91.0,0,18h,ops@dvovenworks.example
+SQ-009,BSUP-104,Hearthstone Hearth Bakery,York PA,PART005,Gingerbread House Kit,13.80,195.00,25,220,30,97.5,1,24h,urgent@hearthstonebake.example
+SQ-010,BSUP-105,Susquehanna Artisanal Bakes,Carlisle PA,PART005,Gingerbread House Kit,13.20,175.00,30,180,48,95.5,1,24h,spot@susqartisan.example
+SQ-011,BSUP-105,Susquehanna Artisanal Bakes,Carlisle PA,PART006,Shortbread Tin,8.90,130.00,30,250,24,95.5,1,24h,spot@susqartisan.example
+SQ-012,BSUP-107,Hershey Valley Reserve,Hershey PA,PART007,Milk Chocolate Truffles (12 ct),9.60,110.00,40,400,18,99.0,1,24h,hotline@hersheyreserve.example
+SQ-013,BSUP-107,Hershey Valley Reserve,Hershey PA,PART008,Dark Chocolate Santas,3.85,110.00,50,350,18,99.0,1,24h,hotline@hersheyreserve.example
+SQ-014,BSUP-108,Appalachian Cacao Works,Frederick MD,PART008,Dark Chocolate Santas,3.65,175.00,75,450,36,96.5,1,24h,rush@appcacao.example
+SQ-015,BSUP-102,Lehigh Confection Express,Allentown PA,PART008,Dark Chocolate Santas,3.55,195.00,100,500,48,94.0,0,18h,rush@lehighconfections.example
+SQ-016,BSUP-107,Hershey Valley Reserve,Hershey PA,PART009,Hot Cocoa Mix (6 pk),4.35,110.00,50,350,24,99.0,1,24h,hotline@hersheyreserve.example
+SQ-017,BSUP-109,Piedmont Roasters Backup,Richmond VA,PART010,Roasted Cinnamon Almonds (8 oz),6.30,185.00,50,300,36,96.0,1,24h,backup@piedmontroast.example
+SQ-018,BSUP-109,Piedmont Roasters Backup,Richmond VA,PART011,Honey Roasted Cashews (8 oz),7.15,185.00,40,280,36,96.0,1,24h,backup@piedmontroast.example
+SQ-019,BSUP-110,Chesapeake Nut & Crunch,Annapolis MD,PART011,Honey Roasted Cashews (8 oz),6.95,160.00,60,320,48,94.5,0,20h,desk@chesapeakecrunch.example
+SQ-020,BSUP-110,Chesapeake Nut & Crunch,Annapolis MD,PART012,Mixed Holiday Nuts (16 oz),10.20,160.00,40,240,36,94.5,1,24h,desk@chesapeakecrunch.example
+SQ-021,BSUP-111,Keystone Kettle & Grain,Reading PA,PART013,Caramel Popcorn Tin,7.40,140.00,40,280,24,97.0,1,24h,rush@keystonekettle.example
+SQ-022,BSUP-111,Keystone Kettle & Grain,Reading PA,PART014,Cranberry Granola Bars (6 ct),4.10,140.00,60,350,24,97.0,1,24h,rush@keystonekettle.example
+SQ-023,BSUP-101,Keystone Candy Co-op,Lancaster PA,PART015,Chocolate Covered Pretzels (8 oz),5.50,145.00,50,400,24,98.5,1,24h,dispatch@keystonecandy.example
+SQ-024,BSUP-112,Capitol Pack & Ribbon,Harrisburg PA,PART016,Gift Basket & Wrap Set,3.55,85.00,100,1000,12,99.2,1,24h,same-day@capitolpack.example
