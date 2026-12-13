@@ -393,7 +393,7 @@
         <td><code>${esc(q.transientRule)}</code></td>
         <td><small>${esc(q.createdAtUTC)}</small></td>
         <td><small>${esc(q.expiresAtUTC)}</small></td>
-        <td>${q.isExpired ? '<span class="badge badge-danger">Expired (ready to purge)</span>' : `<span class="badge badge-good">Active (${fmtInt(q.remainingSeconds)}s left)</span>`}</td>
+        <td>${q.isExpired ? '<span class="badge badge-danger">Expired (ready to purge)</span>' : `<span class="badge badge-good">Active at export (${fmtInt(q.remainingSeconds)}s left)</span>`}</td>
       </tr>`
       )
       .join("");
@@ -421,64 +421,37 @@
     $("lbl-budget").textContent = "$" + fmtInt(budget);
     $("lbl-lead").textContent = `${maxLead}h`;
 
-    if (state.replayMode) {
-      state.optimization = replayOptimize(budget, maxLead, Boolean(moisture));
-    } else {
-      state.optimization = await apiJson(
-        `/api/optimize?budget=${budget}&maxLeadHours=${maxLead}&requireMoistureSafe=${moisture}`
-      );
-    }
+    state.optimization = replayOptimize(budget, maxLead, Boolean(moisture));
     renderOptimization();
   }
 
   async function runFefoQuery() {
     const item = $("inp-fefo-item").value || "PART001";
-    const days = Number($("inp-fefo-days").value || 21);
-    if (state.replayMode) {
-      const pre = state.snapshot.fefoByProduct[item];
-      if (pre && days === 21) {
-        renderFefoResult(pre);
-      } else if (pre) {
-        // Recompute client-side for custom minShelfDays in snapshot mode
-        const all = [...pre.shippableLots, ...pre.skippedTooSoonLots, ...pre.skippedExpiredLots];
-        const ship = all.filter((l) => l.daysUntilExpiration > days).sort((a, b) => a.expirationDate.localeCompare(b.expirationDate));
-        const soon = all.filter((l) => l.daysUntilExpiration > 0 && l.daysUntilExpiration <= days);
-        const exp = all.filter((l) => l.daysUntilExpiration <= 0);
-        renderFefoResult({
-          ...pre,
-          minShelfDays: days,
-          nextExpiringShippableLot: ship[0] || null,
-          shippableLotCount: ship.length,
-          shippableQuantity: ship.reduce((a, x) => a + x.quantity, 0),
-          skippedTooSoonCount: soon.length,
-          skippedTooSoonQuantity: soon.reduce((a, x) => a + x.quantity, 0),
-          skippedExpiredCount: exp.length,
-          skippedExpiredQuantity: exp.reduce((a, x) => a + x.quantity, 0),
-          shippableLots: ship,
-          skippedTooSoonLots: soon,
-          skippedExpiredLots: exp,
-        });
-      }
-      return;
-    }
-    const res = await apiJson(`/api/lots/next-expiring/${encodeURIComponent(item)}?minShelfDays=${days}`);
-    renderFefoResult(res);
-  }
-
-  async function loadAllLive() {
-    const [ov, kpis, tr] = await Promise.all([
-      apiJson("/api/overview"),
-      apiJson("/api/sco-kpis"),
-      apiJson("/api/transient/status"),
-    ]);
-    state.overview = ov;
-    state.scoKpis = kpis;
-    state.transient = tr;
-    renderOverview();
-    renderScoKpis();
-    renderTransient();
-    await runOptimization();
-    await runFefoQuery();
+    const input = $("inp-fefo-days");
+    if (!input.reportValidity()) return;
+    const days = Number(input.value || 21);
+    const pre = state.snapshot.fefoByProduct[item];
+    const all = [...pre.shippableLots, ...pre.skippedTooSoonLots, ...pre.skippedExpiredLots];
+    const ship = all.filter(lot => lot.daysUntilExpiration > days)
+      .map(lot => ({ ...lot, status: "shippable" }))
+      .sort((a, b) => a.expirationDate.localeCompare(b.expirationDate));
+    const soon = all.filter(lot => lot.daysUntilExpiration > 0 && lot.daysUntilExpiration <= days)
+      .map(lot => ({ ...lot, status: "expiring_too_soon" }))
+      .sort((a, b) => a.expirationDate.localeCompare(b.expirationDate));
+    const cutoff = new Date(pre.asOf + "T00:00:00Z");
+    cutoff.setUTCDate(cutoff.getUTCDate() + days);
+    renderFefoResult({
+      ...pre,
+      cutoffDate: cutoff.toISOString().slice(0, 10),
+      minShelfDays: days,
+      nextExpiringShippableLot: ship[0] || null,
+      shippableLotCount: ship.length,
+      shippableQuantity: ship.reduce((sum, lot) => sum + lot.quantity, 0),
+      skippedTooSoonCount: soon.length,
+      skippedTooSoonQuantity: soon.reduce((sum, lot) => sum + lot.quantity, 0),
+      shippableLots: ship,
+      skippedTooSoonLots: soon,
+    });
   }
 
   async function init() {
@@ -502,112 +475,28 @@
     $("btn-fefo-query").addEventListener("click", () => runFefoQuery().catch((e) => toast(e.message)));
     $("inp-fefo-item").addEventListener("change", () => runFefoQuery().catch((e) => toast(e.message)));
 
-    $("btn-refresh-all").addEventListener("click", () => {
-      if (state.replayMode) {
-        toast("Read-only Monday snapshot mode — run Docker Compose locally for live SCO writes.");
-        return;
-      }
-      loadAllLive()
-        .then(() => toast("Refreshed live data from InterSystems SCO CE."))
-        .catch((e) => toast(e.message));
-    });
-
-    $("tbl-recommendations").addEventListener("click", async (ev) => {
-      const btn = ev.target.closest("button[data-commit-idx]");
-      if (!btn || state.replayMode) return;
-      const rec = state.optimization.recommendations[Number(btn.dataset.commitIdx)];
-      if (!rec) return;
-      btn.disabled = true;
-      try {
-        const res = await apiJson("/api/decisions", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            quoteId: rec.quoteId,
-            orderQuantity: rec.orderQuantity,
-            affectedOrderExposureProxyUSD: rec.affectedOrderExposureProxyUSD,
-          }),
-        });
-        toast(`Committed ${res.decisionId} & logged SCO Issue ${res.linkedIssueId}`);
-        await loadAllLive();
-      } catch (e) {
-        toast("Commit failed: " + e.message);
-        btn.disabled = false;
-      }
-    });
-
-    $("btn-weather-live").addEventListener("click", async () => {
-      if (state.replayMode) return toast("Live weather write disabled in read-only snapshot mode.");
-      try {
-        const res = await apiJson("/api/weather/refresh?threshold=75&simulateSpike=0", { method: "POST" });
-        toast(`Ingested ${res.readingsStored}h (${res.source}), peak ${res.peakHumidityPct}% RH`);
-        await loadAllLive();
-      } catch (e) {
-        toast(e.message);
-      }
-    });
-
-    $("btn-weather-spike").addEventListener("click", async () => {
-      if (state.replayMode) return toast("Storm spike write disabled in read-only snapshot mode.");
-      try {
-        const res = await apiJson("/api/weather/refresh?threshold=75&simulateSpike=1", { method: "POST" });
-        toast(`Storm spike ingested: ${res.highRiskHours}h >= 75% RH, SCO Issue ${res.issueUid}`);
-        await loadAllLive();
-      } catch (e) {
-        toast(e.message);
-      }
-    });
-
-    $("btn-demo-quote").addEventListener("click", async () => {
-      if (state.replayMode) return toast("Transient quote creation disabled in read-only snapshot mode.");
-      try {
-        const res = await apiJson("/api/transient/demo-quote?rule=15s", { method: "POST" });
-        toast(`Created transient quote ${res.quoteId} (rule ${res.transientRule}, expires ${res.expiresAtUTC})`);
-        await loadAllLive();
-      } catch (e) {
-        toast(e.message);
-      }
-    });
-
-    $("btn-purge-now").addEventListener("click", async () => {
-      if (state.replayMode) return toast("Transient purge disabled in read-only snapshot mode.");
-      try {
-        const res = await apiJson("/api/transient/purge", { method: "POST" });
-        toast(`DPI-I-393 PurgeExpired() deleted ${res.totalDeleted} expired row(s).`);
-        await loadAllLive();
-      } catch (e) {
-        toast(e.message);
-      }
-    });
-
-    // Try Live SCO API first; fall back to Read-Only Snapshot Replay (snapshot.json) if hosted statically
     try {
-      await loadAllLive();
-    } catch (_) {
-      try {
-        const snap = await apiJson("snapshot.json");
-        state.replayMode = true;
-        state.snapshot = snap;
-        state.overview = snap.overview;
-        state.scoKpis = snap.scoKpis;
-        state.transient = snap.transient;
-        const banner = $("mode-banner");
-        banner.innerHTML =
-          `<strong>Interactive Read-Only Monday Snapshot Demo</strong> — Exported from live InterSystems SCO CE 2026.1-1.7.3 (${esc(snap.exportedAtUTC)}). ` +
-          `Optimizer sliders, FEFO lot queries, KPIs, and tables are live-interactive; write actions (Commit PO, Weather Poll, Transient Purge) require local Docker Compose.`;
-        banner.classList.remove("hidden");
-        $("sco-status-pill").textContent = "Read-Only SCO Snapshot Replay";
-        ["btn-weather-live", "btn-weather-spike", "btn-demo-quote", "btn-purge-now"].forEach(
-          (id) => ($(id).disabled = true)
-        );
-        renderOverview();
-        renderScoKpis();
-        renderTransient();
-        await runOptimization();
-        await runFefoQuery();
-      } catch (err) {
-        toast("Unable to reach live SCO API or snapshot.json: " + err.message);
-      }
+      const snap = await apiJson("snapshot.json");
+      state.replayMode = true;
+      state.snapshot = snap;
+      state.overview = snap.overview;
+      state.scoKpis = snap.scoKpis;
+      state.transient = snap.transient;
+      const banner = $("mode-banner");
+      banner.innerHTML = "<strong>Monday rehearsal</strong> · Try a 24-hour delivery limit, then raise it to 36 hours. " +
+        "This replay uses 24 simulated offers. Run Docker to log decisions or refresh forecasts.";
+      banner.classList.remove("hidden");
+      $("sco-status-pill").textContent = "Read-only SCO snapshot";
+      ["btn-weather-live", "btn-weather-spike", "btn-demo-quote", "btn-purge-now"].forEach(
+        (id) => ($(id).disabled = true)
+      );
+      renderOverview();
+      renderScoKpis();
+      renderTransient();
+      await runOptimization();
+      await runFefoQuery();
+    } catch (err) {
+      toast("Unable to load the SCO snapshot. " + err.message);
     }
   }
 
