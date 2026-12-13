@@ -21,7 +21,7 @@
       <span class="pill pill-sco" id="sco-status-pill">InterSystems SCO CE · Namespace SC</span>
       <span class="pill pill-date">Snapshot: Dec 11, 2026</span>
       <a class="btn btn-primary" href="./second-source-monday-walkthrough.mp4">Watch Sam’s decision · 1:06</a>
-      <a class="btn btn-secondary" href="https://github.com/himanshu748/Second-Source">Run with SCO</a>
+      <a class="btn btn-secondary" href="https://github.com/himanshu748/Second-Source/tree/fa4d270a310131576760c68583a1d6c6ed499932#quick-start-clean-install-via-ipm">Run with SCO</a>
     </div>
   </header>
 
@@ -76,7 +76,7 @@
         <div class="card-header">
           <div>
             <h2>Emergency Backup Supplier Decision Optimizer</h2>
-            <p class="muted">Greedy Embedded Python heuristic inside IRIS (<code>SecondSource.Engine.Optimizer</code>) ranking simulated backup spot quotes (<code>data/backup_supplier_offers.csv</code>) by reliability-adjusted landed unit cost under budget, lead-time, MOQ, capacity, and moisture-safe packaging filters. Committing logs an internal <code>BackupDecision</code> and native <code>SC.Data.Issue</code> — no external supplier PO is issued.</p>
+            <p class="muted">Compare 24 simulated backup offers. The planner ranks suppliers by reliability and cost including freight, then checks order minimums, capacity and delivery times.</p>
           </div>
           <button id="btn-run-opt" class="btn btn-primary">Re-Optimize Plan</button>
         </div>
@@ -199,7 +199,7 @@
         <div class="card-header">
           <div>
             <h2>Task 2 — Next-Expiring Shippable Lot API (FEFO)</h2>
-            <p class="muted">Live query to IRIS REST endpoint <code>GET /secondsource/lots/next-expiring/:item</code> skipping expired lots and lots expiring within 21 days.</p>
+            <p class="muted">Choose the minimum shelf life. Only lots with more days remaining qualify for shipment.</p>
           </div>
         </div>
         <div class="controls-row">
@@ -212,7 +212,7 @@
             <input type="number" id="inp-fefo-days" value="21" min="0" max="120" />
           </label>
           <div class="control" style="justify-content:flex-end;">
-            <button id="btn-fefo-query" class="btn btn-primary">Query FEFO Lot API</button>
+            <button id="btn-fefo-query" class="btn btn-primary">Find next lot</button>
           </div>
         </div>
         <div id="fefo-result" class="fefo-result"></div>
@@ -296,7 +296,7 @@
 
         <div class="card">
           <h2>Registered Native SCO Business KPIs</h2>
-          <p class="muted">Queried live from <code>/api/SC/scbi/v1/kpi/definitions</code> &amp; <code>/values/&lt;name&gt;</code>.</p>
+          <p class="muted">Snapshot exported from <code>/api/SC/scbi/v1/kpi/definitions</code> &amp; <code>/values/&lt;name&gt;</code>.</p>
           <div id="sco-kpi-list" class="kpi-feed"></div>
         </div>
       </div>

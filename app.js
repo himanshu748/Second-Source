@@ -111,7 +111,9 @@
             }
           }
         }
-        const maxAff = Math.floor((remaining - q.rushFreightUSD) / q.unitPriceUSD);
+        const remCents = Math.round((remaining - q.rushFreightUSD) * 100);
+        const unitCents = Math.round(q.unitPriceUSD * 100);
+        const maxAff = remCents >= 0 && unitCents > 0 ? Math.floor(remCents / unitCents) : 0;
         if (maxAff < q.moqUnits) continue;
         let desired = Math.min(still, q.maxCapacityUnits);
         if (desired < q.moqUnits) desired = Math.min(q.moqUnits, q.maxCapacityUnits);
@@ -203,7 +205,7 @@
     $("kpi-revenue").textContent = fmtMoney(k.totalRevenueUSD);
     $("kpi-revenue-sub").textContent = `${ov.revenueByProduct.length} holiday gift baskets`;
     $("kpi-humidity").textContent = `${k.humidityHighRiskHours}h`;
-    $("kpi-humidity-sub").textContent = `Peak ${k.peakHumidityPct}% RH · ${k.openIssuesCount} SCO issue(s)`;
+    $("kpi-humidity-sub").textContent = `Replay peak ${k.peakHumidityPct}% RH · ${k.openIssuesCount} SCO issue(s)`;
 
     // Suppliers table (Task 1)
     $("tbl-suppliers").innerHTML = ov.suppliers
@@ -285,7 +287,7 @@
     // Decisions table
     $("tbl-decisions").innerHTML =
       ov.decisions.length === 0
-        ? `<tr><td colspan="5" class="muted">No backup POs committed yet. Click "Commit PO" on a recommendation.</td></tr>`
+        ? `<tr><td colspan="5" class="muted">Run Second-Source in Docker to record a decision in SCO.</td></tr>`
         : ov.decisions
             .map(
               (d) => `<tr>
@@ -483,7 +485,7 @@
       state.scoKpis = snap.scoKpis;
       state.transient = snap.transient;
       const banner = $("mode-banner");
-      banner.innerHTML = "<strong>Monday rehearsal</strong> · Try a 24-hour delivery limit, then raise it to 36 hours. " +
+      banner.innerHTML = "<strong>Monday rehearsal on the Friday, Dec 11 snapshot</strong> · Try a 24-hour delivery limit, then raise it to 36 hours. " +
         "This replay uses 24 simulated offers. Run Docker to log decisions or refresh forecasts.";
       banner.classList.remove("hidden");
       $("sco-status-pill").textContent = "Read-only SCO snapshot";
