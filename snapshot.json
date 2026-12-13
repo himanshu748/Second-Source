@@ -1,0 +1,3367 @@
+{
+  "exportedAtUTC": "2026-12-13T10:33:40Z",
+  "asOf": "2026-12-11",
+  "replayLimitations": "Interactive read-only Monday rehearsal on the Friday Dec 11 official CrunchCo snapshot, exported from live InterSystems SCO CE 2026.1-1.7.3. Peak 91% humidity is replay winter-storm fixture data; backup supplier quotes are simulated; write actions require local Docker Compose.",
+  "overview": {
+    "asOf": "2026-12-11",
+    "kpis": {
+      "overallSupplierOnTimePct": 81.7,
+      "expiringInventoryPct": 56.7,
+      "expiringOrExpiredUnits": 69660,
+      "shippableUnits": 53123,
+      "totalInventoryUnits": 122783,
+      "lateSalesOrders": 343,
+      "openSalesOrders": 400,
+      "totalSalesOrders": 3620,
+      "totalRevenueUSD": 361968.39,
+      "humidityHighRiskHours": 7,
+      "peakHumidityPct": 86.0,
+      "openIssuesCount": 1,
+      "committedBackupOrders": 0,
+      "activeTransientQuotes": 24,
+      "expiredTransientQuotesPendingPurge": 0
+    },
+    "suppliers": [
+      {
+        "supplierId": "SUP-0001",
+        "supplierName": "NORTH POLE CONFECTIONS",
+        "supplierType": "STRATEGIC",
+        "totalPOs": 271,
+        "deliveredPOs": 236,
+        "onTimePOs": 222,
+        "latePOs": 14,
+        "onTimePct": 94.1,
+        "avgLateDays": 2.8,
+        "openPastDuePOs": 4,
+        "openRiskValueUSD": 16182.5
+      },
+      {
+        "supplierId": "SUP-0002",
+        "supplierName": "GOLDEN OVEN BAKERY",
+        "supplierType": "STRATEGIC",
+        "totalPOs": 259,
+        "deliveredPOs": 218,
+        "onTimePOs": 131,
+        "latePOs": 87,
+        "onTimePct": 60.1,
+        "avgLateDays": 2.9,
+        "openPastDuePOs": 6,
+        "openRiskValueUSD": 15535.0
+      },
+      {
+        "supplierId": "SUP-0003",
+        "supplierName": "COCOA RIDGE CHOCOLATIERS",
+        "supplierType": "OPERATIONAL",
+        "totalPOs": 260,
+        "deliveredPOs": 204,
+        "onTimePOs": 181,
+        "latePOs": 23,
+        "onTimePct": 88.7,
+        "avgLateDays": 3.3,
+        "openPastDuePOs": 8,
+        "openRiskValueUSD": 23827.5
+      },
+      {
+        "supplierId": "SUP-0004",
+        "supplierName": "HARVEST HOLLOW NUT CO.",
+        "supplierType": "OPERATIONAL",
+        "totalPOs": 245,
+        "deliveredPOs": 189,
+        "onTimePOs": 175,
+        "latePOs": 14,
+        "onTimePct": 92.6,
+        "avgLateDays": 3.2,
+        "openPastDuePOs": 8,
+        "openRiskValueUSD": 29395.0
+      },
+      {
+        "supplierId": "SUP-0005",
+        "supplierName": "PRAIRIE CRUNCH SNACKS",
+        "supplierType": "COMMODITY",
+        "totalPOs": 229,
+        "deliveredPOs": 199,
+        "onTimePOs": 114,
+        "latePOs": 85,
+        "onTimePct": 57.3,
+        "avgLateDays": 2.7,
+        "openPastDuePOs": 3,
+        "openRiskValueUSD": 4245.0
+      },
+      {
+        "supplierId": "SUP-0006",
+        "supplierName": "RIBBON & BOX PACKAGING",
+        "supplierType": "COMMODITY",
+        "totalPOs": 246,
+        "deliveredPOs": 204,
+        "onTimePOs": 198,
+        "latePOs": 6,
+        "onTimePct": 97.1,
+        "avgLateDays": 2.5,
+        "openPastDuePOs": 3,
+        "openRiskValueUSD": 15105.0
+      }
+    ],
+    "revenueByProduct": [
+      {
+        "productId": "PROD007",
+        "productName": "WINTER WONDERLAND GRAND BASKET",
+        "family": "MIXED",
+        "totalRevenueUSD": 79641.15,
+        "totalUnits": 885,
+        "openRevenueUSD": 9268.97,
+        "openUnits": 103,
+        "lateOrderLines": 89
+      },
+      {
+        "productId": "PROD003",
+        "productName": "CHOCOLATE DELUXE BASKET",
+        "family": "CHOCOLATE",
+        "totalRevenueUSD": 53091.15,
+        "totalUnits": 885,
+        "openRevenueUSD": 5999.0,
+        "openUnits": 100,
+        "lateOrderLines": 86
+      },
+      {
+        "productId": "PROD008",
+        "productName": "OFFICE PARTY SHARING TRAY",
+        "family": "MIXED",
+        "totalRevenueUSD": 50370.84,
+        "totalUnits": 916,
+        "openRevenueUSD": 5663.97,
+        "openUnits": 103,
+        "lateOrderLines": 84
+      },
+      {
+        "productId": "PROD005",
+        "productName": "NUTCRACKER NUT SAMPLER",
+        "family": "NUTS",
+        "totalRevenueUSD": 43991.2,
+        "totalUnits": 880,
+        "openRevenueUSD": 5048.99,
+        "openUnits": 101,
+        "lateOrderLines": 87
+      },
+      {
+        "productId": "PROD004",
+        "productName": "GINGERBREAD HOUSE KIT BASKET",
+        "family": "COOKIES",
+        "totalRevenueUSD": 38781.38,
+        "totalUnits": 862,
+        "openRevenueUSD": 4633.97,
+        "openUnits": 103,
+        "lateOrderLines": 89
+      },
+      {
+        "productId": "PROD001",
+        "productName": "CLASSIC HOLIDAY COOKIE BASKET",
+        "family": "COOKIES",
+        "totalRevenueUSD": 38510.37,
+        "totalUnits": 963,
+        "openRevenueUSD": 4478.88,
+        "openUnits": 112,
+        "lateOrderLines": 99
+      },
+      {
+        "productId": "PROD002",
+        "productName": "PEPPERMINT LOVERS BASKET",
+        "family": "CANDY",
+        "totalRevenueUSD": 31491.0,
+        "totalUnits": 900,
+        "openRevenueUSD": 3988.86,
+        "openUnits": 114,
+        "lateOrderLines": 99
+      },
+      {
+        "productId": "PROD006",
+        "productName": "FIRESIDE SNACK BOX",
+        "family": "MIXED",
+        "totalRevenueUSD": 26091.3,
+        "totalUnits": 870,
+        "openRevenueUSD": 2279.24,
+        "openUnits": 76,
+        "lateOrderLines": 65
+      }
+    ],
+    "inventoryHealth": [
+      {
+        "productId": "PART001",
+        "productName": "Candy Canes (12 ct)",
+        "category": "Candy",
+        "shippableUnits": 70.0,
+        "tooSoonUnits": 0.0,
+        "expiredUnits": 0.0,
+        "nextShippableExpDate": "2028-01-14"
+      },
+      {
+        "productId": "PART002",
+        "productName": "Peppermint Bark (8 oz)",
+        "category": "Candy",
+        "shippableUnits": 3970.0,
+        "tooSoonUnits": 3889.0,
+        "expiredUnits": 0.0,
+        "nextShippableExpDate": "2027-01-02"
+      },
+      {
+        "productId": "PART003",
+        "productName": "Butter Sugar Cookies (12 ct)",
+        "category": "Cookies",
+        "shippableUnits": 9400.0,
+        "tooSoonUnits": 18894.0,
+        "expiredUnits": 0.0,
+        "nextShippableExpDate": "2027-01-11"
+      },
+      {
+        "productId": "PART004",
+        "productName": "Gingerbread Cookies (10 ct)",
+        "category": "Cookies",
+        "shippableUnits": 233.0,
+        "tooSoonUnits": 160.0,
+        "expiredUnits": 320.0,
+        "nextShippableExpDate": "2027-01-04"
+      },
+      {
+        "productId": "PART005",
+        "productName": "Gingerbread House Kit",
+        "category": "Cookies",
+        "shippableUnits": 480.0,
+        "tooSoonUnits": 1116.0,
+        "expiredUnits": 0.0,
+        "nextShippableExpDate": "2027-01-09"
+      },
+      {
+        "productId": "PART006",
+        "productName": "Shortbread Tin",
+        "category": "Cookies",
+        "shippableUnits": 2670.0,
+        "tooSoonUnits": 2849.0,
+        "expiredUnits": 0.0,
+        "nextShippableExpDate": "2027-01-10"
+      },
+      {
+        "productId": "PART007",
+        "productName": "Milk Chocolate Truffles (12 ct)",
+        "category": "Chocolate",
+        "shippableUnits": 11568.0,
+        "tooSoonUnits": 5780.0,
+        "expiredUnits": 340.0,
+        "nextShippableExpDate": "2027-01-11"
+      },
+      {
+        "productId": "PART008",
+        "productName": "Dark Chocolate Santas",
+        "category": "Chocolate",
+        "shippableUnits": 380.0,
+        "tooSoonUnits": 240.0,
+        "expiredUnits": 350.0,
+        "nextShippableExpDate": "2027-01-11"
+      },
+      {
+        "productId": "PART009",
+        "productName": "Hot Cocoa Mix (6 pk)",
+        "category": "Beverage",
+        "shippableUnits": 1762.0,
+        "tooSoonUnits": 3760.0,
+        "expiredUnits": 0.0,
+        "nextShippableExpDate": "2027-01-24"
+      },
+      {
+        "productId": "PART010",
+        "productName": "Roasted Cinnamon Almonds (8 oz)",
+        "category": "Nuts",
+        "shippableUnits": 2934.0,
+        "tooSoonUnits": 2700.0,
+        "expiredUnits": 0.0,
+        "nextShippableExpDate": "2027-01-03"
+      },
+      {
+        "productId": "PART011",
+        "productName": "Honey Roasted Cashews (8 oz)",
+        "category": "Nuts",
+        "shippableUnits": 860.0,
+        "tooSoonUnits": 2069.0,
+        "expiredUnits": 0.0,
+        "nextShippableExpDate": "2027-01-06"
+      },
+      {
+        "productId": "PART012",
+        "productName": "Mixed Holiday Nuts (16 oz)",
+        "category": "Nuts",
+        "shippableUnits": 3947.0,
+        "tooSoonUnits": 3850.0,
+        "expiredUnits": 0.0,
+        "nextShippableExpDate": "2027-01-05"
+      },
+      {
+        "productId": "PART013",
+        "productName": "Caramel Popcorn Tin",
+        "category": "Snacks",
+        "shippableUnits": 2040.0,
+        "tooSoonUnits": 2420.0,
+        "expiredUnits": 1815.0,
+        "nextShippableExpDate": "2027-01-11"
+      },
+      {
+        "productId": "PART014",
+        "productName": "Cranberry Granola Bars (6 ct)",
+        "category": "Snacks",
+        "shippableUnits": 1960.0,
+        "tooSoonUnits": 10742.0,
+        "expiredUnits": 270.0,
+        "nextShippableExpDate": "2027-01-27"
+      },
+      {
+        "productId": "PART015",
+        "productName": "Chocolate Covered Pretzels (8 oz)",
+        "category": "Snacks",
+        "shippableUnits": 8559.0,
+        "tooSoonUnits": 3810.0,
+        "expiredUnits": 230.0,
+        "nextShippableExpDate": "2027-01-11"
+      },
+      {
+        "productId": "PART016",
+        "productName": "Gift Basket & Wrap Set",
+        "category": "Packaging",
+        "shippableUnits": 2290.0,
+        "tooSoonUnits": 2290.0,
+        "expiredUnits": 1766.0,
+        "nextShippableExpDate": "2027-01-25"
+      }
+    ],
+    "humidity": {
+      "locationId": "LOC-WARE-001",
+      "locationName": "CrunchCo Distribution Center (Harrisburg, PA)",
+      "source": "simulated-winter-storm",
+      "highRiskHours": 7,
+      "peakHumidityPct": 86.0,
+      "readings": [
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T08:00:00Z",
+          "relativeHumidityPct": 71.0,
+          "temperatureC": 2.1,
+          "isHighRisk": false,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        },
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T09:00:00Z",
+          "relativeHumidityPct": 74.0,
+          "temperatureC": 2.3,
+          "isHighRisk": false,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        },
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T10:00:00Z",
+          "relativeHumidityPct": 78.0,
+          "temperatureC": 2.6,
+          "isHighRisk": true,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        },
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T11:00:00Z",
+          "relativeHumidityPct": 82.0,
+          "temperatureC": 2.9,
+          "isHighRisk": true,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        },
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T12:00:00Z",
+          "relativeHumidityPct": 85.0,
+          "temperatureC": 3.1,
+          "isHighRisk": true,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        },
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T13:00:00Z",
+          "relativeHumidityPct": 86.0,
+          "temperatureC": 3.4,
+          "isHighRisk": true,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        },
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T14:00:00Z",
+          "relativeHumidityPct": 83.0,
+          "temperatureC": 3.8,
+          "isHighRisk": true,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        },
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T15:00:00Z",
+          "relativeHumidityPct": 79.0,
+          "temperatureC": 4.0,
+          "isHighRisk": true,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        },
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T16:00:00Z",
+          "relativeHumidityPct": 75.0,
+          "temperatureC": 4.2,
+          "isHighRisk": true,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        },
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T17:00:00Z",
+          "relativeHumidityPct": 72.0,
+          "temperatureC": 4.1,
+          "isHighRisk": false,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        },
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T18:00:00Z",
+          "relativeHumidityPct": 69.0,
+          "temperatureC": 3.9,
+          "isHighRisk": false,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        },
+        {
+          "locationId": "LOC-WARE-001",
+          "forecastHourUTC": "2026-12-14T19:00:00Z",
+          "relativeHumidityPct": 67.0,
+          "temperatureC": 3.5,
+          "isHighRisk": false,
+          "source": "simulated-winter-storm",
+          "expiresAtUTC": "2026-12-13 22:33:36"
+        }
+      ]
+    },
+    "issues": [
+      {
+        "uid": "SS-HUMIDITY-LOC-WARE-001",
+        "description": "High humidity alert at CrunchCo Distribution Center: peak 86% RH (7h >= 75%). Soft goods at risk.",
+        "category": "HumidityAlert",
+        "impactedObjectType": "Location",
+        "impactedObjectId": "LOC-WARE-001",
+        "severity": 1,
+        "status": "open",
+        "source": "SecondSource.Integration.WeatherService",
+        "issueData": "{\"loc\":\"LOC-WARE-001\",\"peakRH\":86.0,\"peakHr\":\"2026-12-14T13:00:00Z\",\"riskHrs\":7,\"thresh\":75.0,\"src\":\"simulated-winter-storm\",\"action\":\"Require moisture-safe backup supplier packaging\"}"
+      }
+    ],
+    "decisions": []
+  },
+  "optimizationBase": {
+    "parameters": {
+      "budgetCapUSD": 8000.0,
+      "maxLeadHours": 48,
+      "requireMoistureSafe": false,
+      "asOf": "2026-12-11"
+    },
+    "summary": {
+      "activeQuotesEvaluated": 24,
+      "recommendationsCount": 6,
+      "totalUnitsOrdered": 1193,
+      "totalEmergencySpendUSD": 6487.1,
+      "committedSpendUSD": 0.0,
+      "remainingBudgetUSD": 1512.9,
+      "emergencyPremiumUSD": 1695.1,
+      "maxSelectedLeadHours": 48,
+      "avgSelectedLeadHours": 31.0,
+      "affectedOrderExposureProxyUSD": 50011.39,
+      "acuteShortfallUnits": 1090,
+      "acuteShortfallCoveredUnits": 1090,
+      "acuteCoveragePct": 100.0,
+      "methodologyNote": "Greedy heuristic ranking active simulated spot quotes (data/backup_supplier_offers.csv) by reliability-adjusted landed unit cost under budget, lead-time, MOQ, capacity, and moisture-safe constraints. Affected order exposure is a non-additive max-basket-price proxy per short part (may overlap across multi-part baskets), not realized revenue or ROI. Committing logs an internal BackupDecision and native SC.Data.Issue; no external supplier PO is issued."
+    },
+    "shortages": [
+      {
+        "productId": "PART001",
+        "productName": "Candy Canes (12 ct)",
+        "category": "Candy",
+        "moistureSensitive": true,
+        "severity": "critical",
+        "openOrderDemand": 537,
+        "fefoShippable": 70,
+        "committedBackupUnits": 0,
+        "expiringTooSoon": 0,
+        "alreadyExpired": 0,
+        "lowerThreshold": 700,
+        "acuteShortfallUnits": 467,
+        "targetOrderUnits": 467,
+        "primaryUnitCostUSD": 2.5,
+        "maxBasketPriceProxyUSD": 44.99,
+        "impactedBaskets": [
+          {
+            "basketId": "PROD002",
+            "basketName": "Peppermint Lovers Basket",
+            "openBaskets": 114,
+            "qtyPerBasket": 2.0,
+            "basketUnitRevUSD": 34.99
+          },
+          {
+            "basketId": "PROD004",
+            "basketName": "Gingerbread House Kit Basket",
+            "openBaskets": 103,
+            "qtyPerBasket": 1.0,
+            "basketUnitRevUSD": 44.99
+          },
+          {
+            "basketId": "PROD007",
+            "basketName": "Winter Wonderland Grand Basket",
+            "openBaskets": 103,
+            "qtyPerBasket": 2.0,
+            "basketUnitRevUSD": 89.99
+          }
+        ],
+        "coveredUnits": 467,
+        "uncoveredUnits": 0
+      },
+      {
+        "productId": "PART004",
+        "productName": "Gingerbread Cookies (10 ct)",
+        "category": "Cookies",
+        "moistureSensitive": true,
+        "severity": "critical",
+        "openOrderDemand": 524,
+        "fefoShippable": 233,
+        "committedBackupUnits": 0,
+        "expiringTooSoon": 160,
+        "alreadyExpired": 320,
+        "lowerThreshold": 580,
+        "acuteShortfallUnits": 291,
+        "targetOrderUnits": 291,
+        "primaryUnitCostUSD": 4.5,
+        "maxBasketPriceProxyUSD": 44.99,
+        "impactedBaskets": [
+          {
+            "basketId": "PROD001",
+            "basketName": "Classic Holiday Cookie Basket",
+            "openBaskets": 112,
+            "qtyPerBasket": 1.0,
+            "basketUnitRevUSD": 39.99
+          },
+          {
+            "basketId": "PROD004",
+            "basketName": "Gingerbread House Kit Basket",
+            "openBaskets": 103,
+            "qtyPerBasket": 1.0,
+            "basketUnitRevUSD": 44.99
+          },
+          {
+            "basketId": "PROD008",
+            "basketName": "Office Party Sharing Tray",
+            "openBaskets": 103,
+            "qtyPerBasket": 3.0,
+            "basketUnitRevUSD": 54.99
+          }
+        ],
+        "coveredUnits": 291,
+        "uncoveredUnits": 0
+      },
+      {
+        "productId": "PART008",
+        "productName": "Dark Chocolate Santas",
+        "category": "Chocolate",
+        "moistureSensitive": false,
+        "severity": "critical",
+        "openOrderDemand": 712,
+        "fefoShippable": 380,
+        "committedBackupUnits": 0,
+        "expiringTooSoon": 240,
+        "alreadyExpired": 350,
+        "lowerThreshold": 620,
+        "acuteShortfallUnits": 332,
+        "targetOrderUnits": 332,
+        "primaryUnitCostUSD": 3.25,
+        "maxBasketPriceProxyUSD": 20.0,
+        "impactedBaskets": [
+          {
+            "basketId": "PROD003",
+            "basketName": "Chocolate Deluxe Basket",
+            "openBaskets": 100,
+            "qtyPerBasket": 3.0,
+            "basketUnitRevUSD": 59.99
+          },
+          {
+            "basketId": "PROD008",
+            "basketName": "Office Party Sharing Tray",
+            "openBaskets": 103,
+            "qtyPerBasket": 4.0,
+            "basketUnitRevUSD": 54.99
+          }
+        ],
+        "coveredUnits": 332,
+        "uncoveredUnits": 0
+      },
+      {
+        "productId": "PART005",
+        "productName": "Gingerbread House Kit",
+        "category": "Cookies",
+        "moistureSensitive": true,
+        "severity": "buffer",
+        "openOrderDemand": 206,
+        "fefoShippable": 480,
+        "committedBackupUnits": 0,
+        "expiringTooSoon": 1116,
+        "alreadyExpired": 0,
+        "lowerThreshold": 950,
+        "acuteShortfallUnits": 0,
+        "targetOrderUnits": 103,
+        "primaryUnitCostUSD": 12.0,
+        "maxBasketPriceProxyUSD": 89.99,
+        "impactedBaskets": [
+          {
+            "basketId": "PROD004",
+            "basketName": "Gingerbread House Kit Basket",
+            "openBaskets": 103,
+            "qtyPerBasket": 1.0,
+            "basketUnitRevUSD": 44.99
+          },
+          {
+            "basketId": "PROD007",
+            "basketName": "Winter Wonderland Grand Basket",
+            "openBaskets": 103,
+            "qtyPerBasket": 1.0,
+            "basketUnitRevUSD": 89.99
+          }
+        ],
+        "coveredUnits": 103,
+        "uncoveredUnits": 0
+      }
+    ],
+    "recommendations": [
+      {
+        "quoteId": "SQ-001",
+        "productId": "PART001",
+        "productName": "Candy Canes (12 ct)",
+        "severity": "critical",
+        "backupSupplierId": "BSUP-101",
+        "backupSupplierName": "Keystone Candy Co-op",
+        "region": "Lancaster PA",
+        "orderQuantity": 367,
+        "usefulUnitsCovered": 367,
+        "unitPriceUSD": 3.1,
+        "primaryUnitCostUSD": 2.5,
+        "rushFreightUSD": 145.0,
+        "totalCostUSD": 1282.7,
+        "emergencyPremiumUSD": 365.2,
+        "affectedOrderExposureProxyUSD": 16511.33,
+        "leadTimeHours": 24,
+        "reliabilityPct": 98.5,
+        "moistureSafePack": true,
+        "quoteExpiresAtUTC": "2026-12-14 10:25:45",
+        "contactChannel": "dispatch@keystonecandy.example"
+      },
+      {
+        "quoteId": "SQ-002",
+        "productId": "PART001",
+        "productName": "Candy Canes (12 ct)",
+        "severity": "critical",
+        "backupSupplierId": "BSUP-102",
+        "backupSupplierName": "Lehigh Confection Express",
+        "region": "Allentown PA",
+        "orderQuantity": 100,
+        "usefulUnitsCovered": 100,
+        "unitPriceUSD": 2.95,
+        "primaryUnitCostUSD": 2.5,
+        "rushFreightUSD": 210.0,
+        "totalCostUSD": 505.0,
+        "emergencyPremiumUSD": 255.0,
+        "affectedOrderExposureProxyUSD": 4499.0,
+        "leadTimeHours": 36,
+        "reliabilityPct": 96.0,
+        "moistureSafePack": true,
+        "quoteExpiresAtUTC": "2026-12-14 10:25:45",
+        "contactChannel": "rush@lehighconfections.example"
+      },
+      {
+        "quoteId": "SQ-007",
+        "productId": "PART004",
+        "productName": "Gingerbread Cookies (10 ct)",
+        "severity": "critical",
+        "backupSupplierId": "BSUP-105",
+        "backupSupplierName": "Susquehanna Artisanal Bakes",
+        "region": "Carlisle PA",
+        "orderQuantity": 241,
+        "usefulUnitsCovered": 241,
+        "unitPriceUSD": 5.1,
+        "primaryUnitCostUSD": 4.5,
+        "rushFreightUSD": 120.0,
+        "totalCostUSD": 1349.1,
+        "emergencyPremiumUSD": 264.6,
+        "affectedOrderExposureProxyUSD": 10842.59,
+        "leadTimeHours": 36,
+        "reliabilityPct": 95.5,
+        "moistureSafePack": true,
+        "quoteExpiresAtUTC": "2026-12-14 10:25:45",
+        "contactChannel": "spot@susqartisan.example"
+      },
+      {
+        "quoteId": "SQ-006",
+        "productId": "PART004",
+        "productName": "Gingerbread Cookies (10 ct)",
+        "severity": "critical",
+        "backupSupplierId": "BSUP-104",
+        "backupSupplierName": "Hearthstone Hearth Bakery",
+        "region": "York PA",
+        "orderQuantity": 50,
+        "usefulUnitsCovered": 50,
+        "unitPriceUSD": 5.35,
+        "primaryUnitCostUSD": 4.5,
+        "rushFreightUSD": 160.0,
+        "totalCostUSD": 427.5,
+        "emergencyPremiumUSD": 202.5,
+        "affectedOrderExposureProxyUSD": 2249.5,
+        "leadTimeHours": 24,
+        "reliabilityPct": 97.5,
+        "moistureSafePack": true,
+        "quoteExpiresAtUTC": "2026-12-14 10:25:45",
+        "contactChannel": "urgent@hearthstonebake.example"
+      },
+      {
+        "quoteId": "SQ-013",
+        "productId": "PART008",
+        "productName": "Dark Chocolate Santas",
+        "severity": "critical",
+        "backupSupplierId": "BSUP-107",
+        "backupSupplierName": "Hershey Valley Reserve",
+        "region": "Hershey PA",
+        "orderQuantity": 332,
+        "usefulUnitsCovered": 332,
+        "unitPriceUSD": 3.85,
+        "primaryUnitCostUSD": 3.25,
+        "rushFreightUSD": 110.0,
+        "totalCostUSD": 1388.2,
+        "emergencyPremiumUSD": 309.2,
+        "affectedOrderExposureProxyUSD": 6640.0,
+        "leadTimeHours": 18,
+        "reliabilityPct": 99.0,
+        "moistureSafePack": true,
+        "quoteExpiresAtUTC": "2026-12-14 10:25:45",
+        "contactChannel": "hotline@hersheyreserve.example"
+      },
+      {
+        "quoteId": "SQ-010",
+        "productId": "PART005",
+        "productName": "Gingerbread House Kit",
+        "severity": "buffer",
+        "backupSupplierId": "BSUP-105",
+        "backupSupplierName": "Susquehanna Artisanal Bakes",
+        "region": "Carlisle PA",
+        "orderQuantity": 103,
+        "usefulUnitsCovered": 103,
+        "unitPriceUSD": 13.2,
+        "primaryUnitCostUSD": 12.0,
+        "rushFreightUSD": 175.0,
+        "totalCostUSD": 1534.6,
+        "emergencyPremiumUSD": 298.6,
+        "affectedOrderExposureProxyUSD": 9268.97,
+        "leadTimeHours": 48,
+        "reliabilityPct": 95.5,
+        "moistureSafePack": true,
+        "quoteExpiresAtUTC": "2026-12-14 10:25:45",
+        "contactChannel": "spot@susqartisan.example"
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quoteId": "SQ-001",
+      "backupSupplierId": "BSUP-101",
+      "backupSupplierName": "Keystone Candy Co-op",
+      "region": "Lancaster PA",
+      "productId": "PART001",
+      "productName": "Candy Canes (12 ct)",
+      "unitPriceUSD": 3.1,
+      "rushFreightUSD": 145.0,
+      "moqUnits": 50,
+      "maxCapacityUnits": 400,
+      "leadTimeHours": 24,
+      "reliabilityPct": 98.5,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "dispatch@keystonecandy.example"
+    },
+    {
+      "quoteId": "SQ-002",
+      "backupSupplierId": "BSUP-102",
+      "backupSupplierName": "Lehigh Confection Express",
+      "region": "Allentown PA",
+      "productId": "PART001",
+      "productName": "Candy Canes (12 ct)",
+      "unitPriceUSD": 2.95,
+      "rushFreightUSD": 210.0,
+      "moqUnits": 100,
+      "maxCapacityUnits": 600,
+      "leadTimeHours": 36,
+      "reliabilityPct": 96.0,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "rush@lehighconfections.example"
+    },
+    {
+      "quoteId": "SQ-003",
+      "backupSupplierId": "BSUP-103",
+      "backupSupplierName": "Mid-Atlantic Sweets Reserve",
+      "region": "Baltimore MD",
+      "productId": "PART001",
+      "productName": "Candy Canes (12 ct)",
+      "unitPriceUSD": 2.8,
+      "rushFreightUSD": 190.0,
+      "moqUnits": 75,
+      "maxCapacityUnits": 350,
+      "leadTimeHours": 48,
+      "reliabilityPct": 93.0,
+      "moistureSafePack": false,
+      "expiresAtUTC": "2026-12-14 04:55:45",
+      "contactChannel": "orders@midatlanticsweets.example"
+    },
+    {
+      "quoteId": "SQ-004",
+      "backupSupplierId": "BSUP-101",
+      "backupSupplierName": "Keystone Candy Co-op",
+      "region": "Lancaster PA",
+      "productId": "PART002",
+      "productName": "Peppermint Bark (8 oz)",
+      "unitPriceUSD": 6.85,
+      "rushFreightUSD": 145.0,
+      "moqUnits": 40,
+      "maxCapacityUnits": 300,
+      "leadTimeHours": 24,
+      "reliabilityPct": 98.5,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "dispatch@keystonecandy.example"
+    },
+    {
+      "quoteId": "SQ-005",
+      "backupSupplierId": "BSUP-104",
+      "backupSupplierName": "Hearthstone Hearth Bakery",
+      "region": "York PA",
+      "productId": "PART003",
+      "productName": "Butter Sugar Cookies (12 ct)",
+      "unitPriceUSD": 4.95,
+      "rushFreightUSD": 160.0,
+      "moqUnits": 60,
+      "maxCapacityUnits": 500,
+      "leadTimeHours": 24,
+      "reliabilityPct": 97.5,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "urgent@hearthstonebake.example"
+    },
+    {
+      "quoteId": "SQ-006",
+      "backupSupplierId": "BSUP-104",
+      "backupSupplierName": "Hearthstone Hearth Bakery",
+      "region": "York PA",
+      "productId": "PART004",
+      "productName": "Gingerbread Cookies (10 ct)",
+      "unitPriceUSD": 5.35,
+      "rushFreightUSD": 160.0,
+      "moqUnits": 50,
+      "maxCapacityUnits": 320,
+      "leadTimeHours": 24,
+      "reliabilityPct": 97.5,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "urgent@hearthstonebake.example"
+    },
+    {
+      "quoteId": "SQ-007",
+      "backupSupplierId": "BSUP-105",
+      "backupSupplierName": "Susquehanna Artisanal Bakes",
+      "region": "Carlisle PA",
+      "productId": "PART004",
+      "productName": "Gingerbread Cookies (10 ct)",
+      "unitPriceUSD": 5.1,
+      "rushFreightUSD": 120.0,
+      "moqUnits": 40,
+      "maxCapacityUnits": 260,
+      "leadTimeHours": 36,
+      "reliabilityPct": 95.5,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "spot@susqartisan.example"
+    },
+    {
+      "quoteId": "SQ-008",
+      "backupSupplierId": "BSUP-106",
+      "backupSupplierName": "Delaware Valley Ovenworks",
+      "region": "Wilmington DE",
+      "productId": "PART004",
+      "productName": "Gingerbread Cookies (10 ct)",
+      "unitPriceUSD": 4.9,
+      "rushFreightUSD": 225.0,
+      "moqUnits": 100,
+      "maxCapacityUnits": 450,
+      "leadTimeHours": 48,
+      "reliabilityPct": 91.0,
+      "moistureSafePack": false,
+      "expiresAtUTC": "2026-12-14 04:25:45",
+      "contactChannel": "ops@dvovenworks.example"
+    },
+    {
+      "quoteId": "SQ-009",
+      "backupSupplierId": "BSUP-104",
+      "backupSupplierName": "Hearthstone Hearth Bakery",
+      "region": "York PA",
+      "productId": "PART005",
+      "productName": "Gingerbread House Kit",
+      "unitPriceUSD": 13.8,
+      "rushFreightUSD": 195.0,
+      "moqUnits": 25,
+      "maxCapacityUnits": 220,
+      "leadTimeHours": 30,
+      "reliabilityPct": 97.5,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "urgent@hearthstonebake.example"
+    },
+    {
+      "quoteId": "SQ-010",
+      "backupSupplierId": "BSUP-105",
+      "backupSupplierName": "Susquehanna Artisanal Bakes",
+      "region": "Carlisle PA",
+      "productId": "PART005",
+      "productName": "Gingerbread House Kit",
+      "unitPriceUSD": 13.2,
+      "rushFreightUSD": 175.0,
+      "moqUnits": 30,
+      "maxCapacityUnits": 180,
+      "leadTimeHours": 48,
+      "reliabilityPct": 95.5,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "spot@susqartisan.example"
+    },
+    {
+      "quoteId": "SQ-011",
+      "backupSupplierId": "BSUP-105",
+      "backupSupplierName": "Susquehanna Artisanal Bakes",
+      "region": "Carlisle PA",
+      "productId": "PART006",
+      "productName": "Shortbread Tin",
+      "unitPriceUSD": 8.9,
+      "rushFreightUSD": 130.0,
+      "moqUnits": 30,
+      "maxCapacityUnits": 250,
+      "leadTimeHours": 24,
+      "reliabilityPct": 95.5,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "spot@susqartisan.example"
+    },
+    {
+      "quoteId": "SQ-012",
+      "backupSupplierId": "BSUP-107",
+      "backupSupplierName": "Hershey Valley Reserve",
+      "region": "Hershey PA",
+      "productId": "PART007",
+      "productName": "Milk Chocolate Truffles (12 ct)",
+      "unitPriceUSD": 9.6,
+      "rushFreightUSD": 110.0,
+      "moqUnits": 40,
+      "maxCapacityUnits": 400,
+      "leadTimeHours": 18,
+      "reliabilityPct": 99.0,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "hotline@hersheyreserve.example"
+    },
+    {
+      "quoteId": "SQ-013",
+      "backupSupplierId": "BSUP-107",
+      "backupSupplierName": "Hershey Valley Reserve",
+      "region": "Hershey PA",
+      "productId": "PART008",
+      "productName": "Dark Chocolate Santas",
+      "unitPriceUSD": 3.85,
+      "rushFreightUSD": 110.0,
+      "moqUnits": 50,
+      "maxCapacityUnits": 350,
+      "leadTimeHours": 18,
+      "reliabilityPct": 99.0,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "hotline@hersheyreserve.example"
+    },
+    {
+      "quoteId": "SQ-014",
+      "backupSupplierId": "BSUP-108",
+      "backupSupplierName": "Appalachian Cacao Works",
+      "region": "Frederick MD",
+      "productId": "PART008",
+      "productName": "Dark Chocolate Santas",
+      "unitPriceUSD": 3.65,
+      "rushFreightUSD": 175.0,
+      "moqUnits": 75,
+      "maxCapacityUnits": 450,
+      "leadTimeHours": 36,
+      "reliabilityPct": 96.5,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "rush@appcacao.example"
+    },
+    {
+      "quoteId": "SQ-015",
+      "backupSupplierId": "BSUP-102",
+      "backupSupplierName": "Lehigh Confection Express",
+      "region": "Allentown PA",
+      "productId": "PART008",
+      "productName": "Dark Chocolate Santas",
+      "unitPriceUSD": 3.55,
+      "rushFreightUSD": 195.0,
+      "moqUnits": 100,
+      "maxCapacityUnits": 500,
+      "leadTimeHours": 48,
+      "reliabilityPct": 94.0,
+      "moistureSafePack": false,
+      "expiresAtUTC": "2026-12-14 04:25:45",
+      "contactChannel": "rush@lehighconfections.example"
+    },
+    {
+      "quoteId": "SQ-016",
+      "backupSupplierId": "BSUP-107",
+      "backupSupplierName": "Hershey Valley Reserve",
+      "region": "Hershey PA",
+      "productId": "PART009",
+      "productName": "Hot Cocoa Mix (6 pk)",
+      "unitPriceUSD": 4.35,
+      "rushFreightUSD": 110.0,
+      "moqUnits": 50,
+      "maxCapacityUnits": 350,
+      "leadTimeHours": 24,
+      "reliabilityPct": 99.0,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "hotline@hersheyreserve.example"
+    },
+    {
+      "quoteId": "SQ-017",
+      "backupSupplierId": "BSUP-109",
+      "backupSupplierName": "Piedmont Roasters Backup",
+      "region": "Richmond VA",
+      "productId": "PART010",
+      "productName": "Roasted Cinnamon Almonds (8 oz)",
+      "unitPriceUSD": 6.3,
+      "rushFreightUSD": 185.0,
+      "moqUnits": 50,
+      "maxCapacityUnits": 300,
+      "leadTimeHours": 36,
+      "reliabilityPct": 96.0,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "backup@piedmontroast.example"
+    },
+    {
+      "quoteId": "SQ-018",
+      "backupSupplierId": "BSUP-109",
+      "backupSupplierName": "Piedmont Roasters Backup",
+      "region": "Richmond VA",
+      "productId": "PART011",
+      "productName": "Honey Roasted Cashews (8 oz)",
+      "unitPriceUSD": 7.15,
+      "rushFreightUSD": 185.0,
+      "moqUnits": 40,
+      "maxCapacityUnits": 280,
+      "leadTimeHours": 36,
+      "reliabilityPct": 96.0,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "backup@piedmontroast.example"
+    },
+    {
+      "quoteId": "SQ-019",
+      "backupSupplierId": "BSUP-110",
+      "backupSupplierName": "Chesapeake Nut & Crunch",
+      "region": "Annapolis MD",
+      "productId": "PART011",
+      "productName": "Honey Roasted Cashews (8 oz)",
+      "unitPriceUSD": 6.95,
+      "rushFreightUSD": 160.0,
+      "moqUnits": 60,
+      "maxCapacityUnits": 320,
+      "leadTimeHours": 48,
+      "reliabilityPct": 94.5,
+      "moistureSafePack": false,
+      "expiresAtUTC": "2026-12-14 06:25:45",
+      "contactChannel": "desk@chesapeakecrunch.example"
+    },
+    {
+      "quoteId": "SQ-020",
+      "backupSupplierId": "BSUP-110",
+      "backupSupplierName": "Chesapeake Nut & Crunch",
+      "region": "Annapolis MD",
+      "productId": "PART012",
+      "productName": "Mixed Holiday Nuts (16 oz)",
+      "unitPriceUSD": 10.2,
+      "rushFreightUSD": 160.0,
+      "moqUnits": 40,
+      "maxCapacityUnits": 240,
+      "leadTimeHours": 36,
+      "reliabilityPct": 94.5,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "desk@chesapeakecrunch.example"
+    },
+    {
+      "quoteId": "SQ-021",
+      "backupSupplierId": "BSUP-111",
+      "backupSupplierName": "Keystone Kettle & Grain",
+      "region": "Reading PA",
+      "productId": "PART013",
+      "productName": "Caramel Popcorn Tin",
+      "unitPriceUSD": 7.4,
+      "rushFreightUSD": 140.0,
+      "moqUnits": 40,
+      "maxCapacityUnits": 280,
+      "leadTimeHours": 24,
+      "reliabilityPct": 97.0,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "rush@keystonekettle.example"
+    },
+    {
+      "quoteId": "SQ-022",
+      "backupSupplierId": "BSUP-111",
+      "backupSupplierName": "Keystone Kettle & Grain",
+      "region": "Reading PA",
+      "productId": "PART014",
+      "productName": "Cranberry Granola Bars (6 ct)",
+      "unitPriceUSD": 4.1,
+      "rushFreightUSD": 140.0,
+      "moqUnits": 60,
+      "maxCapacityUnits": 350,
+      "leadTimeHours": 24,
+      "reliabilityPct": 97.0,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "rush@keystonekettle.example"
+    },
+    {
+      "quoteId": "SQ-023",
+      "backupSupplierId": "BSUP-101",
+      "backupSupplierName": "Keystone Candy Co-op",
+      "region": "Lancaster PA",
+      "productId": "PART015",
+      "productName": "Chocolate Covered Pretzels (8 oz)",
+      "unitPriceUSD": 5.5,
+      "rushFreightUSD": 145.0,
+      "moqUnits": 50,
+      "maxCapacityUnits": 400,
+      "leadTimeHours": 24,
+      "reliabilityPct": 98.5,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "dispatch@keystonecandy.example"
+    },
+    {
+      "quoteId": "SQ-024",
+      "backupSupplierId": "BSUP-112",
+      "backupSupplierName": "Capitol Pack & Ribbon",
+      "region": "Harrisburg PA",
+      "productId": "PART016",
+      "productName": "Gift Basket & Wrap Set",
+      "unitPriceUSD": 3.55,
+      "rushFreightUSD": 85.0,
+      "moqUnits": 100,
+      "maxCapacityUnits": 1000,
+      "leadTimeHours": 12,
+      "reliabilityPct": 99.2,
+      "moistureSafePack": true,
+      "expiresAtUTC": "2026-12-14 10:25:45",
+      "contactChannel": "same-day@capitolpack.example"
+    }
+  ],
+  "fefoByProduct": {
+    "PART001": {
+      "productId": "PART001",
+      "productName": "Candy Canes (12 ct)",
+      "category": "Candy",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "179458b8-4e8d-4c9a-9d5d-e45fe68c8012",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART001",
+        "productName": "Candy Canes (12 ct)",
+        "quantity": 10.0,
+        "uom": "Each",
+        "expirationDate": "2028-01-14",
+        "daysUntilExpiration": 399,
+        "status": "shippable"
+      },
+      "shippableLotCount": 7,
+      "shippableQuantity": 70.0,
+      "skippedTooSoonCount": 0,
+      "skippedTooSoonQuantity": 0,
+      "skippedExpiredCount": 0,
+      "skippedExpiredQuantity": 0,
+      "shippableLots": [
+        {
+          "lotId": "179458b8-4e8d-4c9a-9d5d-e45fe68c8012",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART001",
+          "productName": "Candy Canes (12 ct)",
+          "quantity": 10.0,
+          "uom": "Each",
+          "expirationDate": "2028-01-14",
+          "daysUntilExpiration": 399,
+          "status": "shippable"
+        },
+        {
+          "lotId": "fcfaf48c-bf46-4329-b07e-d81b3103e5c4",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART001",
+          "productName": "Candy Canes (12 ct)",
+          "quantity": 10.0,
+          "uom": "Each",
+          "expirationDate": "2028-02-10",
+          "daysUntilExpiration": 426,
+          "status": "shippable"
+        },
+        {
+          "lotId": "f87343b0-d275-4770-9254-e51b2d37b67b",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART001",
+          "productName": "Candy Canes (12 ct)",
+          "quantity": 10.0,
+          "uom": "Each",
+          "expirationDate": "2028-04-13",
+          "daysUntilExpiration": 489,
+          "status": "shippable"
+        },
+        {
+          "lotId": "6a92ae54-33e3-4b81-ba6e-a369ce53ad45",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART001",
+          "productName": "Candy Canes (12 ct)",
+          "quantity": 10.0,
+          "uom": "Each",
+          "expirationDate": "2028-05-14",
+          "daysUntilExpiration": 520,
+          "status": "shippable"
+        },
+        {
+          "lotId": "2eaa29e3-3bac-496d-8618-6c12fa142a63",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART001",
+          "productName": "Candy Canes (12 ct)",
+          "quantity": 10.0,
+          "uom": "Each",
+          "expirationDate": "2028-10-07",
+          "daysUntilExpiration": 666,
+          "status": "shippable"
+        },
+        {
+          "lotId": "3a3ffe64-bb8d-4073-a27e-b5260a7df5ce",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART001",
+          "productName": "Candy Canes (12 ct)",
+          "quantity": 10.0,
+          "uom": "Each",
+          "expirationDate": "2028-11-06",
+          "daysUntilExpiration": 696,
+          "status": "shippable"
+        },
+        {
+          "lotId": "94ea57b8-c0b9-432c-bfbf-e45e708efe9a",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART001",
+          "productName": "Candy Canes (12 ct)",
+          "quantity": 10.0,
+          "uom": "Each",
+          "expirationDate": "2028-12-05",
+          "daysUntilExpiration": 725,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [],
+      "skippedExpiredLots": []
+    },
+    "PART002": {
+      "productId": "PART002",
+      "productName": "Peppermint Bark (8 oz)",
+      "category": "Candy",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "1c9129bd-4003-4e36-a232-46e49e7400e1",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART002",
+        "productName": "Peppermint Bark (8 oz)",
+        "quantity": 1560.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-02",
+        "daysUntilExpiration": 22,
+        "status": "shippable"
+      },
+      "shippableLotCount": 3,
+      "shippableQuantity": 3970.0,
+      "skippedTooSoonCount": 3,
+      "skippedTooSoonQuantity": 3889.0,
+      "skippedExpiredCount": 0,
+      "skippedExpiredQuantity": 0,
+      "shippableLots": [
+        {
+          "lotId": "1c9129bd-4003-4e36-a232-46e49e7400e1",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART002",
+          "productName": "Peppermint Bark (8 oz)",
+          "quantity": 1560.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-02",
+          "daysUntilExpiration": 22,
+          "status": "shippable"
+        },
+        {
+          "lotId": "a19888ce-e9a9-4f0a-8783-a5829e81bd03",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART002",
+          "productName": "Peppermint Bark (8 oz)",
+          "quantity": 880.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-09",
+          "daysUntilExpiration": 29,
+          "status": "shippable"
+        },
+        {
+          "lotId": "bc683e3b-468c-4cfb-856b-35bcf96d5adb",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART002",
+          "productName": "Peppermint Bark (8 oz)",
+          "quantity": 1530.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-27",
+          "daysUntilExpiration": 47,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "b271d9a8-01cf-4d66-9bd3-0adbbcc15ae0",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART002",
+          "productName": "Peppermint Bark (8 oz)",
+          "quantity": 2239.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-15",
+          "daysUntilExpiration": 4,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "aa0ef143-55cf-4cc0-9ff9-34636c87420a",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART002",
+          "productName": "Peppermint Bark (8 oz)",
+          "quantity": 480.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-17",
+          "daysUntilExpiration": 6,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "6af9dd79-b896-4e12-8301-c935b6b131c2",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART002",
+          "productName": "Peppermint Bark (8 oz)",
+          "quantity": 1170.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-30",
+          "daysUntilExpiration": 19,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": []
+    },
+    "PART003": {
+      "productId": "PART003",
+      "productName": "Butter Sugar Cookies (12 ct)",
+      "category": "Cookies",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "111f92ef-a269-4ef6-8e60-475015b0d418",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART003",
+        "productName": "Butter Sugar Cookies (12 ct)",
+        "quantity": 2960.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-11",
+        "daysUntilExpiration": 31,
+        "status": "shippable"
+      },
+      "shippableLotCount": 3,
+      "shippableQuantity": 9400.0,
+      "skippedTooSoonCount": 5,
+      "skippedTooSoonQuantity": 18894.0,
+      "skippedExpiredCount": 0,
+      "skippedExpiredQuantity": 0,
+      "shippableLots": [
+        {
+          "lotId": "111f92ef-a269-4ef6-8e60-475015b0d418",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART003",
+          "productName": "Butter Sugar Cookies (12 ct)",
+          "quantity": 2960.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-11",
+          "daysUntilExpiration": 31,
+          "status": "shippable"
+        },
+        {
+          "lotId": "600db225-9dc2-4254-9517-b240f2a11b5e",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART003",
+          "productName": "Butter Sugar Cookies (12 ct)",
+          "quantity": 2960.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-18",
+          "daysUntilExpiration": 38,
+          "status": "shippable"
+        },
+        {
+          "lotId": "a4e1dd1d-1ca0-4ee4-a5bd-e6121d9bb6ed",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART003",
+          "productName": "Butter Sugar Cookies (12 ct)",
+          "quantity": 3480.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-19",
+          "daysUntilExpiration": 39,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "d9abe5f0-6cc5-4c2d-afac-3991f6893ea7",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART003",
+          "productName": "Butter Sugar Cookies (12 ct)",
+          "quantity": 1690.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-14",
+          "daysUntilExpiration": 3,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "b4c03ccd-0a2f-438b-a705-6af6affe96d9",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART003",
+          "productName": "Butter Sugar Cookies (12 ct)",
+          "quantity": 3570.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-16",
+          "daysUntilExpiration": 5,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "6e74476b-571d-4c1e-80ab-bf16ab94242b",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART003",
+          "productName": "Butter Sugar Cookies (12 ct)",
+          "quantity": 3910.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-19",
+          "daysUntilExpiration": 8,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "617fcb27-461d-4501-8e32-82b72ba26f21",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART003",
+          "productName": "Butter Sugar Cookies (12 ct)",
+          "quantity": 6164.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-24",
+          "daysUntilExpiration": 13,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "d61bd1d9-3f64-48e8-8843-749a94ad4cf9",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART003",
+          "productName": "Butter Sugar Cookies (12 ct)",
+          "quantity": 3560.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-27",
+          "daysUntilExpiration": 16,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": []
+    },
+    "PART004": {
+      "productId": "PART004",
+      "productName": "Gingerbread Cookies (10 ct)",
+      "category": "Cookies",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "7c6c1fec-05e8-4c04-864c-c1be8d6d942e",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART004",
+        "productName": "Gingerbread Cookies (10 ct)",
+        "quantity": 93.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-04",
+        "daysUntilExpiration": 24,
+        "status": "shippable"
+      },
+      "shippableLotCount": 4,
+      "shippableQuantity": 233.0,
+      "skippedTooSoonCount": 4,
+      "skippedTooSoonQuantity": 160.0,
+      "skippedExpiredCount": 1,
+      "skippedExpiredQuantity": 320.0,
+      "shippableLots": [
+        {
+          "lotId": "7c6c1fec-05e8-4c04-864c-c1be8d6d942e",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART004",
+          "productName": "Gingerbread Cookies (10 ct)",
+          "quantity": 93.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-04",
+          "daysUntilExpiration": 24,
+          "status": "shippable"
+        },
+        {
+          "lotId": "258f96f8-0007-4008-9ec4-00623a2778ea",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART004",
+          "productName": "Gingerbread Cookies (10 ct)",
+          "quantity": 50.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-14",
+          "daysUntilExpiration": 34,
+          "status": "shippable"
+        },
+        {
+          "lotId": "2ab86b85-ed69-4148-91e5-8062711331f0",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART004",
+          "productName": "Gingerbread Cookies (10 ct)",
+          "quantity": 60.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-24",
+          "daysUntilExpiration": 44,
+          "status": "shippable"
+        },
+        {
+          "lotId": "dc6f93ce-da61-45e7-badb-731c83143546",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART004",
+          "productName": "Gingerbread Cookies (10 ct)",
+          "quantity": 30.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-27",
+          "daysUntilExpiration": 47,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "79a7fc07-8c2b-4077-966e-62aa595adb0b",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART004",
+          "productName": "Gingerbread Cookies (10 ct)",
+          "quantity": 30.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-15",
+          "daysUntilExpiration": 4,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "aaa39af4-e716-4e5a-a25f-afe48f412ea7",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART004",
+          "productName": "Gingerbread Cookies (10 ct)",
+          "quantity": 30.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-20",
+          "daysUntilExpiration": 9,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "efcbef4a-6fc6-46fc-babc-2ad17dda4c44",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART004",
+          "productName": "Gingerbread Cookies (10 ct)",
+          "quantity": 30.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-24",
+          "daysUntilExpiration": 13,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "d205327a-20e4-4eb7-a7a7-1fb601614e7a",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART004",
+          "productName": "Gingerbread Cookies (10 ct)",
+          "quantity": 70.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-01",
+          "daysUntilExpiration": 21,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": [
+        {
+          "lotId": "dfed08d5-0030-47df-8786-98d6baad9e6b",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART004",
+          "productName": "Gingerbread Cookies (10 ct)",
+          "quantity": 320.0,
+          "uom": "Each",
+          "expirationDate": "2026-11-30",
+          "daysUntilExpiration": -11,
+          "status": "expired"
+        }
+      ]
+    },
+    "PART005": {
+      "productId": "PART005",
+      "productName": "Gingerbread House Kit",
+      "category": "Cookies",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "efc9a110-86dc-4a39-a477-10e2a92ae18d",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART005",
+        "productName": "Gingerbread House Kit",
+        "quantity": 210.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-09",
+        "daysUntilExpiration": 29,
+        "status": "shippable"
+      },
+      "shippableLotCount": 3,
+      "shippableQuantity": 480.0,
+      "skippedTooSoonCount": 4,
+      "skippedTooSoonQuantity": 1116.0,
+      "skippedExpiredCount": 0,
+      "skippedExpiredQuantity": 0,
+      "shippableLots": [
+        {
+          "lotId": "efc9a110-86dc-4a39-a477-10e2a92ae18d",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART005",
+          "productName": "Gingerbread House Kit",
+          "quantity": 210.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-09",
+          "daysUntilExpiration": 29,
+          "status": "shippable"
+        },
+        {
+          "lotId": "93153720-9700-462c-8bd0-d8e32ab2fa6d",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART005",
+          "productName": "Gingerbread House Kit",
+          "quantity": 110.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-16",
+          "daysUntilExpiration": 36,
+          "status": "shippable"
+        },
+        {
+          "lotId": "ec1b0434-48d0-49ec-a7f1-b19f85d17bc1",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART005",
+          "productName": "Gingerbread House Kit",
+          "quantity": 160.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-19",
+          "daysUntilExpiration": 39,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "12f442c5-fa84-4a33-afa6-1f2d7e4aca76",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART005",
+          "productName": "Gingerbread House Kit",
+          "quantity": 170.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-20",
+          "daysUntilExpiration": 9,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "ac487060-81b5-4e2c-813f-4ff3fc3dac7c",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART005",
+          "productName": "Gingerbread House Kit",
+          "quantity": 110.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-24",
+          "daysUntilExpiration": 13,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "e69bcf01-c321-4b5d-89d9-87aad3b5dbab",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART005",
+          "productName": "Gingerbread House Kit",
+          "quantity": 300.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-25",
+          "daysUntilExpiration": 14,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "219f15f8-b9b4-454e-a415-a8ce41812326",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART005",
+          "productName": "Gingerbread House Kit",
+          "quantity": 536.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-30",
+          "daysUntilExpiration": 19,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": []
+    },
+    "PART006": {
+      "productId": "PART006",
+      "productName": "Shortbread Tin",
+      "category": "Cookies",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "ff7cdb7c-2da2-42eb-978b-c5a4f0ccee74",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART006",
+        "productName": "Shortbread Tin",
+        "quantity": 250.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-10",
+        "daysUntilExpiration": 30,
+        "status": "shippable"
+      },
+      "shippableLotCount": 5,
+      "shippableQuantity": 2670.0,
+      "skippedTooSoonCount": 3,
+      "skippedTooSoonQuantity": 2849.0,
+      "skippedExpiredCount": 0,
+      "skippedExpiredQuantity": 0,
+      "shippableLots": [
+        {
+          "lotId": "ff7cdb7c-2da2-42eb-978b-c5a4f0ccee74",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART006",
+          "productName": "Shortbread Tin",
+          "quantity": 250.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-10",
+          "daysUntilExpiration": 30,
+          "status": "shippable"
+        },
+        {
+          "lotId": "4a296906-5ded-4741-a11e-22ee9936ac39",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART006",
+          "productName": "Shortbread Tin",
+          "quantity": 790.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-10",
+          "daysUntilExpiration": 30,
+          "status": "shippable"
+        },
+        {
+          "lotId": "37cc8de1-a77f-4486-a07b-b07cfdb335d2",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART006",
+          "productName": "Shortbread Tin",
+          "quantity": 670.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-11",
+          "daysUntilExpiration": 31,
+          "status": "shippable"
+        },
+        {
+          "lotId": "b57dad7c-1689-450e-a301-20c5d1148ef6",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART006",
+          "productName": "Shortbread Tin",
+          "quantity": 480.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-14",
+          "daysUntilExpiration": 34,
+          "status": "shippable"
+        },
+        {
+          "lotId": "57d05cfa-dbde-4d08-aaf6-8fb4a60af4c7",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART006",
+          "productName": "Shortbread Tin",
+          "quantity": 480.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-28",
+          "daysUntilExpiration": 48,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "372c1c4a-8e8c-4073-8847-c591e4355023",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART006",
+          "productName": "Shortbread Tin",
+          "quantity": 780.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-19",
+          "daysUntilExpiration": 8,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "91befc82-0db9-4f84-9598-06d004377434",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART006",
+          "productName": "Shortbread Tin",
+          "quantity": 920.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-24",
+          "daysUntilExpiration": 13,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "6f26d1d3-4d7d-4430-ba80-458ca83ffc97",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART006",
+          "productName": "Shortbread Tin",
+          "quantity": 1149.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-30",
+          "daysUntilExpiration": 19,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": []
+    },
+    "PART007": {
+      "productId": "PART007",
+      "productName": "Milk Chocolate Truffles (12 ct)",
+      "category": "Chocolate",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "0ffff886-2f11-440c-838c-7936e1f4c0b0",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART007",
+        "productName": "Milk Chocolate Truffles (12 ct)",
+        "quantity": 1880.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-11",
+        "daysUntilExpiration": 31,
+        "status": "shippable"
+      },
+      "shippableLotCount": 4,
+      "shippableQuantity": 11568.0,
+      "skippedTooSoonCount": 3,
+      "skippedTooSoonQuantity": 5780.0,
+      "skippedExpiredCount": 1,
+      "skippedExpiredQuantity": 340.0,
+      "shippableLots": [
+        {
+          "lotId": "0ffff886-2f11-440c-838c-7936e1f4c0b0",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART007",
+          "productName": "Milk Chocolate Truffles (12 ct)",
+          "quantity": 1880.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-11",
+          "daysUntilExpiration": 31,
+          "status": "shippable"
+        },
+        {
+          "lotId": "7ff8bf30-79e8-4384-80a2-1ae512ccfe5b",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART007",
+          "productName": "Milk Chocolate Truffles (12 ct)",
+          "quantity": 2090.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-19",
+          "daysUntilExpiration": 39,
+          "status": "shippable"
+        },
+        {
+          "lotId": "7af6f84a-a0a6-4c25-8b20-e31348facf31",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART007",
+          "productName": "Milk Chocolate Truffles (12 ct)",
+          "quantity": 4608.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-24",
+          "daysUntilExpiration": 44,
+          "status": "shippable"
+        },
+        {
+          "lotId": "0ddf999a-6f2f-4101-8ae9-e4890186a216",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART007",
+          "productName": "Milk Chocolate Truffles (12 ct)",
+          "quantity": 2990.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-27",
+          "daysUntilExpiration": 47,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "9612fc25-401d-498f-b75f-c62dbed51d5f",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART007",
+          "productName": "Milk Chocolate Truffles (12 ct)",
+          "quantity": 1260.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-21",
+          "daysUntilExpiration": 10,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "7f939b4c-7e62-456d-ab81-94b1ffde2dbd",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART007",
+          "productName": "Milk Chocolate Truffles (12 ct)",
+          "quantity": 1620.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-25",
+          "daysUntilExpiration": 14,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "9127f772-062b-4f2c-a565-ae0f5d76edcf",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART007",
+          "productName": "Milk Chocolate Truffles (12 ct)",
+          "quantity": 2900.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-01",
+          "daysUntilExpiration": 21,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": [
+        {
+          "lotId": "66e22b76-1e59-46c1-be83-8b60328491aa",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART007",
+          "productName": "Milk Chocolate Truffles (12 ct)",
+          "quantity": 340.0,
+          "uom": "Each",
+          "expirationDate": "2026-11-24",
+          "daysUntilExpiration": -17,
+          "status": "expired"
+        }
+      ]
+    },
+    "PART008": {
+      "productId": "PART008",
+      "productName": "Dark Chocolate Santas",
+      "category": "Chocolate",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "992db0b1-e51d-49d3-8538-01541d1e12ad",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART008",
+        "productName": "Dark Chocolate Santas",
+        "quantity": 60.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-11",
+        "daysUntilExpiration": 31,
+        "status": "shippable"
+      },
+      "shippableLotCount": 5,
+      "shippableQuantity": 380.0,
+      "skippedTooSoonCount": 3,
+      "skippedTooSoonQuantity": 240.0,
+      "skippedExpiredCount": 1,
+      "skippedExpiredQuantity": 350.0,
+      "shippableLots": [
+        {
+          "lotId": "992db0b1-e51d-49d3-8538-01541d1e12ad",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART008",
+          "productName": "Dark Chocolate Santas",
+          "quantity": 60.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-11",
+          "daysUntilExpiration": 31,
+          "status": "shippable"
+        },
+        {
+          "lotId": "c89ee14d-4507-47fd-809b-7253c7714273",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART008",
+          "productName": "Dark Chocolate Santas",
+          "quantity": 60.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-14",
+          "daysUntilExpiration": 34,
+          "status": "shippable"
+        },
+        {
+          "lotId": "df50ef52-95c6-4b01-bcd0-c7b986a7708b",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART008",
+          "productName": "Dark Chocolate Santas",
+          "quantity": 130.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-23",
+          "daysUntilExpiration": 43,
+          "status": "shippable"
+        },
+        {
+          "lotId": "bf128dea-1cfb-48a7-8823-7ca1196bc432",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART008",
+          "productName": "Dark Chocolate Santas",
+          "quantity": 60.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-25",
+          "daysUntilExpiration": 45,
+          "status": "shippable"
+        },
+        {
+          "lotId": "88623fa1-d8ac-4f94-815c-a2b7a48d5b2b",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART008",
+          "productName": "Dark Chocolate Santas",
+          "quantity": 70.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-29",
+          "daysUntilExpiration": 49,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "9047ff54-6e7c-4f99-be67-ebf81e765573",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART008",
+          "productName": "Dark Chocolate Santas",
+          "quantity": 40.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-20",
+          "daysUntilExpiration": 9,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "78539c80-7427-4b78-890f-603a3026f17e",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART008",
+          "productName": "Dark Chocolate Santas",
+          "quantity": 100.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-21",
+          "daysUntilExpiration": 10,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "11d03c9b-6b43-4bb8-a9fb-47d44b40880c",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART008",
+          "productName": "Dark Chocolate Santas",
+          "quantity": 100.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-24",
+          "daysUntilExpiration": 13,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": [
+        {
+          "lotId": "58cc1392-b482-4d1d-bb7c-0c4394c3bc79",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART008",
+          "productName": "Dark Chocolate Santas",
+          "quantity": 350.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-09",
+          "daysUntilExpiration": -2,
+          "status": "expired"
+        }
+      ]
+    },
+    "PART009": {
+      "productId": "PART009",
+      "productName": "Hot Cocoa Mix (6 pk)",
+      "category": "Beverage",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "51ca52a8-a489-4d56-87fe-01083852c8cb",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART009",
+        "productName": "Hot Cocoa Mix (6 pk)",
+        "quantity": 300.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-24",
+        "daysUntilExpiration": 44,
+        "status": "shippable"
+      },
+      "shippableLotCount": 2,
+      "shippableQuantity": 1762.0,
+      "skippedTooSoonCount": 5,
+      "skippedTooSoonQuantity": 3760.0,
+      "skippedExpiredCount": 0,
+      "skippedExpiredQuantity": 0,
+      "shippableLots": [
+        {
+          "lotId": "51ca52a8-a489-4d56-87fe-01083852c8cb",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART009",
+          "productName": "Hot Cocoa Mix (6 pk)",
+          "quantity": 300.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-24",
+          "daysUntilExpiration": 44,
+          "status": "shippable"
+        },
+        {
+          "lotId": "067e61ca-d306-465a-ba18-d45c2327c17a",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART009",
+          "productName": "Hot Cocoa Mix (6 pk)",
+          "quantity": 1462.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-26",
+          "daysUntilExpiration": 46,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "4bea335e-fbc7-4961-906f-ada1b31ca591",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART009",
+          "productName": "Hot Cocoa Mix (6 pk)",
+          "quantity": 710.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-14",
+          "daysUntilExpiration": 3,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "5cc8336b-c63e-4ee7-a835-402494662d5b",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART009",
+          "productName": "Hot Cocoa Mix (6 pk)",
+          "quantity": 730.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-15",
+          "daysUntilExpiration": 4,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "ac8dd60e-20c5-4f16-ab88-2d065a8e9d97",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART009",
+          "productName": "Hot Cocoa Mix (6 pk)",
+          "quantity": 1170.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-23",
+          "daysUntilExpiration": 12,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "c9931443-42d0-4ca0-8f71-3559bae06872",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART009",
+          "productName": "Hot Cocoa Mix (6 pk)",
+          "quantity": 480.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-28",
+          "daysUntilExpiration": 17,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "091494d5-886c-4bf4-8871-bca5096200f8",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART009",
+          "productName": "Hot Cocoa Mix (6 pk)",
+          "quantity": 670.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-29",
+          "daysUntilExpiration": 18,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": []
+    },
+    "PART010": {
+      "productId": "PART010",
+      "productName": "Roasted Cinnamon Almonds (8 oz)",
+      "category": "Nuts",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "6742eed0-28ce-41d8-9e13-4f691b079fe2",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART010",
+        "productName": "Roasted Cinnamon Almonds (8 oz)",
+        "quantity": 1804.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-03",
+        "daysUntilExpiration": 23,
+        "status": "shippable"
+      },
+      "shippableLotCount": 3,
+      "shippableQuantity": 2934.0,
+      "skippedTooSoonCount": 3,
+      "skippedTooSoonQuantity": 2700.0,
+      "skippedExpiredCount": 0,
+      "skippedExpiredQuantity": 0,
+      "shippableLots": [
+        {
+          "lotId": "6742eed0-28ce-41d8-9e13-4f691b079fe2",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART010",
+          "productName": "Roasted Cinnamon Almonds (8 oz)",
+          "quantity": 1804.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-03",
+          "daysUntilExpiration": 23,
+          "status": "shippable"
+        },
+        {
+          "lotId": "b8f4f7f6-3bf0-4184-8025-ed74ba0b106d",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART010",
+          "productName": "Roasted Cinnamon Almonds (8 oz)",
+          "quantity": 380.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-21",
+          "daysUntilExpiration": 41,
+          "status": "shippable"
+        },
+        {
+          "lotId": "9a8d0e06-ea11-4ead-82c8-16b63c7befb0",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART010",
+          "productName": "Roasted Cinnamon Almonds (8 oz)",
+          "quantity": 750.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-24",
+          "daysUntilExpiration": 44,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "a57fa712-6efe-44ee-8478-ef4e90124053",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART010",
+          "productName": "Roasted Cinnamon Almonds (8 oz)",
+          "quantity": 410.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-12",
+          "daysUntilExpiration": 1,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "03e8cb54-41fb-44b2-ab0d-889da81de0ee",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART010",
+          "productName": "Roasted Cinnamon Almonds (8 oz)",
+          "quantity": 920.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-20",
+          "daysUntilExpiration": 9,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "798109d2-c945-4a27-8eea-3447bd83a53c",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART010",
+          "productName": "Roasted Cinnamon Almonds (8 oz)",
+          "quantity": 1370.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-21",
+          "daysUntilExpiration": 10,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": []
+    },
+    "PART011": {
+      "productId": "PART011",
+      "productName": "Honey Roasted Cashews (8 oz)",
+      "category": "Nuts",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "d7fe2bac-d18e-4feb-a9cf-f26c2849e6ab",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART011",
+        "productName": "Honey Roasted Cashews (8 oz)",
+        "quantity": 190.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-06",
+        "daysUntilExpiration": 26,
+        "status": "shippable"
+      },
+      "shippableLotCount": 3,
+      "shippableQuantity": 860.0,
+      "skippedTooSoonCount": 5,
+      "skippedTooSoonQuantity": 2069.0,
+      "skippedExpiredCount": 0,
+      "skippedExpiredQuantity": 0,
+      "shippableLots": [
+        {
+          "lotId": "d7fe2bac-d18e-4feb-a9cf-f26c2849e6ab",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART011",
+          "productName": "Honey Roasted Cashews (8 oz)",
+          "quantity": 190.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-06",
+          "daysUntilExpiration": 26,
+          "status": "shippable"
+        },
+        {
+          "lotId": "0a483934-961c-4dfd-8c10-97dde6741349",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART011",
+          "productName": "Honey Roasted Cashews (8 oz)",
+          "quantity": 510.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-11",
+          "daysUntilExpiration": 31,
+          "status": "shippable"
+        },
+        {
+          "lotId": "72d267dd-ac27-45aa-816b-e8d34cc4c56d",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART011",
+          "productName": "Honey Roasted Cashews (8 oz)",
+          "quantity": 160.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-18",
+          "daysUntilExpiration": 38,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "04eed56e-0e33-4aa9-bd47-4cc52f112c60",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART011",
+          "productName": "Honey Roasted Cashews (8 oz)",
+          "quantity": 240.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-14",
+          "daysUntilExpiration": 3,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "f513cf3c-7caf-49ca-8d4e-e3014ebcacee",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART011",
+          "productName": "Honey Roasted Cashews (8 oz)",
+          "quantity": 500.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-18",
+          "daysUntilExpiration": 7,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "9a647667-7e04-4418-9eb0-6eacf0be926c",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART011",
+          "productName": "Honey Roasted Cashews (8 oz)",
+          "quantity": 250.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-19",
+          "daysUntilExpiration": 8,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "ac782548-74a1-4cab-b3b1-65c394432361",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART011",
+          "productName": "Honey Roasted Cashews (8 oz)",
+          "quantity": 669.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-20",
+          "daysUntilExpiration": 9,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "d087019c-c6c4-44d6-816a-ec3ab223000a",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART011",
+          "productName": "Honey Roasted Cashews (8 oz)",
+          "quantity": 410.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-01",
+          "daysUntilExpiration": 21,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": []
+    },
+    "PART012": {
+      "productId": "PART012",
+      "productName": "Mixed Holiday Nuts (16 oz)",
+      "category": "Nuts",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "8cd72e81-7c4b-453c-bb15-e2a4f21740c0",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART012",
+        "productName": "Mixed Holiday Nuts (16 oz)",
+        "quantity": 810.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-05",
+        "daysUntilExpiration": 25,
+        "status": "shippable"
+      },
+      "shippableLotCount": 4,
+      "shippableQuantity": 3947.0,
+      "skippedTooSoonCount": 4,
+      "skippedTooSoonQuantity": 3850.0,
+      "skippedExpiredCount": 0,
+      "skippedExpiredQuantity": 0,
+      "shippableLots": [
+        {
+          "lotId": "8cd72e81-7c4b-453c-bb15-e2a4f21740c0",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART012",
+          "productName": "Mixed Holiday Nuts (16 oz)",
+          "quantity": 810.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-05",
+          "daysUntilExpiration": 25,
+          "status": "shippable"
+        },
+        {
+          "lotId": "f9c2647e-7dd2-4bc8-ae9c-7763279c9b44",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART012",
+          "productName": "Mixed Holiday Nuts (16 oz)",
+          "quantity": 1677.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-09",
+          "daysUntilExpiration": 29,
+          "status": "shippable"
+        },
+        {
+          "lotId": "9356536a-d62d-47bd-9bf6-b6476fd9bcac",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART012",
+          "productName": "Mixed Holiday Nuts (16 oz)",
+          "quantity": 1030.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-17",
+          "daysUntilExpiration": 37,
+          "status": "shippable"
+        },
+        {
+          "lotId": "9fbbcba4-2ba3-40ff-a7be-4355da2d4a50",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART012",
+          "productName": "Mixed Holiday Nuts (16 oz)",
+          "quantity": 430.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-23",
+          "daysUntilExpiration": 43,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "5f3a8f3d-4b61-4061-89aa-14f6debeba6b",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART012",
+          "productName": "Mixed Holiday Nuts (16 oz)",
+          "quantity": 1080.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-17",
+          "daysUntilExpiration": 6,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "071a5339-acf0-4a8d-a46a-041678684f96",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART012",
+          "productName": "Mixed Holiday Nuts (16 oz)",
+          "quantity": 690.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-18",
+          "daysUntilExpiration": 7,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "9f11feae-5fa5-4333-9b6c-d062d507f7c7",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART012",
+          "productName": "Mixed Holiday Nuts (16 oz)",
+          "quantity": 1060.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-19",
+          "daysUntilExpiration": 8,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "cd93a7ec-1e7f-43c8-846a-72e93c37582c",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART012",
+          "productName": "Mixed Holiday Nuts (16 oz)",
+          "quantity": 1020.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-23",
+          "daysUntilExpiration": 12,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": []
+    },
+    "PART013": {
+      "productId": "PART013",
+      "productName": "Caramel Popcorn Tin",
+      "category": "Snacks",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "6d9a80a5-f2c8-484d-b9bd-c040b7e480ee",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART013",
+        "productName": "Caramel Popcorn Tin",
+        "quantity": 360.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-11",
+        "daysUntilExpiration": 31,
+        "status": "shippable"
+      },
+      "shippableLotCount": 3,
+      "shippableQuantity": 2040.0,
+      "skippedTooSoonCount": 3,
+      "skippedTooSoonQuantity": 2420.0,
+      "skippedExpiredCount": 2,
+      "skippedExpiredQuantity": 1815.0,
+      "shippableLots": [
+        {
+          "lotId": "6d9a80a5-f2c8-484d-b9bd-c040b7e480ee",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART013",
+          "productName": "Caramel Popcorn Tin",
+          "quantity": 360.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-11",
+          "daysUntilExpiration": 31,
+          "status": "shippable"
+        },
+        {
+          "lotId": "d93c3465-5bb2-471f-bbc1-dfc6572aca88",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART013",
+          "productName": "Caramel Popcorn Tin",
+          "quantity": 910.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-12",
+          "daysUntilExpiration": 32,
+          "status": "shippable"
+        },
+        {
+          "lotId": "b7a94005-91ed-4009-9f73-09f2e2ec8f8c",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART013",
+          "productName": "Caramel Popcorn Tin",
+          "quantity": 770.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-29",
+          "daysUntilExpiration": 49,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "0f9327e6-0253-4692-9dc5-ce1d6618a2ff",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART013",
+          "productName": "Caramel Popcorn Tin",
+          "quantity": 610.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-15",
+          "daysUntilExpiration": 4,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "e5846d51-0537-4111-a501-0ff8ccb43a35",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART013",
+          "productName": "Caramel Popcorn Tin",
+          "quantity": 1110.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-20",
+          "daysUntilExpiration": 9,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "aacda98c-5e01-4441-8ce5-82e35a56b328",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART013",
+          "productName": "Caramel Popcorn Tin",
+          "quantity": 700.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-20",
+          "daysUntilExpiration": 9,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": [
+        {
+          "lotId": "43f3edb1-4122-441e-9223-88f96cc8233c",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART013",
+          "productName": "Caramel Popcorn Tin",
+          "quantity": 1725.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-02",
+          "daysUntilExpiration": -9,
+          "status": "expired"
+        },
+        {
+          "lotId": "e4194691-d29f-4462-af47-aee8c0bc1c63",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART013",
+          "productName": "Caramel Popcorn Tin",
+          "quantity": 90.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-02",
+          "daysUntilExpiration": -9,
+          "status": "expired"
+        }
+      ]
+    },
+    "PART014": {
+      "productId": "PART014",
+      "productName": "Cranberry Granola Bars (6 ct)",
+      "category": "Snacks",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "05889868-3f55-44bb-983c-ad194380f269",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART014",
+        "productName": "Cranberry Granola Bars (6 ct)",
+        "quantity": 950.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-27",
+        "daysUntilExpiration": 47,
+        "status": "shippable"
+      },
+      "shippableLotCount": 2,
+      "shippableQuantity": 1960.0,
+      "skippedTooSoonCount": 5,
+      "skippedTooSoonQuantity": 10742.0,
+      "skippedExpiredCount": 1,
+      "skippedExpiredQuantity": 270.0,
+      "shippableLots": [
+        {
+          "lotId": "05889868-3f55-44bb-983c-ad194380f269",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART014",
+          "productName": "Cranberry Granola Bars (6 ct)",
+          "quantity": 950.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-27",
+          "daysUntilExpiration": 47,
+          "status": "shippable"
+        },
+        {
+          "lotId": "3b154bf6-6619-42b4-846d-6f1707ee9768",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART014",
+          "productName": "Cranberry Granola Bars (6 ct)",
+          "quantity": 1010.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-31",
+          "daysUntilExpiration": 51,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "553bfb64-4eef-457f-b389-9452a6f42a8e",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART014",
+          "productName": "Cranberry Granola Bars (6 ct)",
+          "quantity": 2190.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-12",
+          "daysUntilExpiration": 1,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "e551ded5-971f-4a5c-be07-88eefe988740",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART014",
+          "productName": "Cranberry Granola Bars (6 ct)",
+          "quantity": 3152.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-14",
+          "daysUntilExpiration": 3,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "f62c16b1-19c7-4881-965f-720a1879c41f",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART014",
+          "productName": "Cranberry Granola Bars (6 ct)",
+          "quantity": 2210.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-17",
+          "daysUntilExpiration": 6,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "799afb0e-c7aa-4a9a-bf02-7dbfe43f7bca",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART014",
+          "productName": "Cranberry Granola Bars (6 ct)",
+          "quantity": 1920.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-19",
+          "daysUntilExpiration": 8,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "a5103ad1-ee43-4e7b-91d6-f58a949624ac",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART014",
+          "productName": "Cranberry Granola Bars (6 ct)",
+          "quantity": 1270.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-29",
+          "daysUntilExpiration": 18,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": [
+        {
+          "lotId": "eddf1318-de95-4631-a79d-f3bf867212cc",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART014",
+          "productName": "Cranberry Granola Bars (6 ct)",
+          "quantity": 270.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-09",
+          "daysUntilExpiration": -2,
+          "status": "expired"
+        }
+      ]
+    },
+    "PART015": {
+      "productId": "PART015",
+      "productName": "Chocolate Covered Pretzels (8 oz)",
+      "category": "Snacks",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "263260df-84be-437a-b740-1f8270d31c72",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART015",
+        "productName": "Chocolate Covered Pretzels (8 oz)",
+        "quantity": 1650.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-11",
+        "daysUntilExpiration": 31,
+        "status": "shippable"
+      },
+      "shippableLotCount": 4,
+      "shippableQuantity": 8559.0,
+      "skippedTooSoonCount": 2,
+      "skippedTooSoonQuantity": 3810.0,
+      "skippedExpiredCount": 1,
+      "skippedExpiredQuantity": 230.0,
+      "shippableLots": [
+        {
+          "lotId": "263260df-84be-437a-b740-1f8270d31c72",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART015",
+          "productName": "Chocolate Covered Pretzels (8 oz)",
+          "quantity": 1650.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-11",
+          "daysUntilExpiration": 31,
+          "status": "shippable"
+        },
+        {
+          "lotId": "41e15c52-103e-46ef-88ee-1849f98dba61",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART015",
+          "productName": "Chocolate Covered Pretzels (8 oz)",
+          "quantity": 3399.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-14",
+          "daysUntilExpiration": 34,
+          "status": "shippable"
+        },
+        {
+          "lotId": "a0f22ebb-3efb-4843-90c0-073404c573d8",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART015",
+          "productName": "Chocolate Covered Pretzels (8 oz)",
+          "quantity": 2700.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-15",
+          "daysUntilExpiration": 35,
+          "status": "shippable"
+        },
+        {
+          "lotId": "86bbdf21-9042-4e01-8b8e-6de00e313cdb",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART015",
+          "productName": "Chocolate Covered Pretzels (8 oz)",
+          "quantity": 810.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-30",
+          "daysUntilExpiration": 50,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "c66f134e-588d-4544-a63b-4d639076d743",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART015",
+          "productName": "Chocolate Covered Pretzels (8 oz)",
+          "quantity": 1100.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-27",
+          "daysUntilExpiration": 16,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "bf3594bd-e82b-4551-8ff8-2c4f4d874f87",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART015",
+          "productName": "Chocolate Covered Pretzels (8 oz)",
+          "quantity": 2710.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-28",
+          "daysUntilExpiration": 17,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": [
+        {
+          "lotId": "364c0237-587f-47e1-821e-b92595de7cc7",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART015",
+          "productName": "Chocolate Covered Pretzels (8 oz)",
+          "quantity": 230.0,
+          "uom": "Each",
+          "expirationDate": "2026-11-21",
+          "daysUntilExpiration": -20,
+          "status": "expired"
+        }
+      ]
+    },
+    "PART016": {
+      "productId": "PART016",
+      "productName": "Gift Basket & Wrap Set",
+      "category": "Packaging",
+      "asOf": "2026-12-11",
+      "minShelfDays": 21,
+      "cutoffDate": "2027-01-01",
+      "nextExpiringShippableLot": {
+        "lotId": "19c886cf-d4f4-49d1-9bdd-8bd3ce62d085",
+        "locationId": "LOC-WARE-001",
+        "productId": "PART016",
+        "productName": "Gift Basket & Wrap Set",
+        "quantity": 1280.0,
+        "uom": "Each",
+        "expirationDate": "2027-01-25",
+        "daysUntilExpiration": 45,
+        "status": "shippable"
+      },
+      "shippableLotCount": 2,
+      "shippableQuantity": 2290.0,
+      "skippedTooSoonCount": 2,
+      "skippedTooSoonQuantity": 2290.0,
+      "skippedExpiredCount": 1,
+      "skippedExpiredQuantity": 1766.0,
+      "shippableLots": [
+        {
+          "lotId": "19c886cf-d4f4-49d1-9bdd-8bd3ce62d085",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART016",
+          "productName": "Gift Basket & Wrap Set",
+          "quantity": 1280.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-25",
+          "daysUntilExpiration": 45,
+          "status": "shippable"
+        },
+        {
+          "lotId": "c6556972-5662-48dc-944a-6d19e3ad777a",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART016",
+          "productName": "Gift Basket & Wrap Set",
+          "quantity": 1010.0,
+          "uom": "Each",
+          "expirationDate": "2027-01-29",
+          "daysUntilExpiration": 49,
+          "status": "shippable"
+        }
+      ],
+      "skippedTooSoonLots": [
+        {
+          "lotId": "0e501ed1-9ac9-4071-8f08-b0a4ff1d3bde",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART016",
+          "productName": "Gift Basket & Wrap Set",
+          "quantity": 1190.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-15",
+          "daysUntilExpiration": 4,
+          "status": "expiring_too_soon"
+        },
+        {
+          "lotId": "6858dddc-0d51-406c-b3a9-358ab92b4e80",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART016",
+          "productName": "Gift Basket & Wrap Set",
+          "quantity": 1100.0,
+          "uom": "Each",
+          "expirationDate": "2026-12-26",
+          "daysUntilExpiration": 15,
+          "status": "expiring_too_soon"
+        }
+      ],
+      "skippedExpiredLots": [
+        {
+          "lotId": "e8df585d-7a65-4cfa-8c0c-ad79a49d7bdd",
+          "locationId": "LOC-WARE-001",
+          "productId": "PART016",
+          "productName": "Gift Basket & Wrap Set",
+          "quantity": 1766.0,
+          "uom": "Each",
+          "expirationDate": "2026-11-30",
+          "daysUntilExpiration": -11,
+          "status": "expired"
+        }
+      ]
+    }
+  },
+  "scoKpis": {
+    "count": 5,
+    "kpis": [
+      {
+        "name": "SecondSourceSupplierOnTimePct",
+        "label": "Supplier On-Time Delivery %",
+        "description": "Share of delivered CrunchCo purchase orders received on or before requested delivery date",
+        "cube": "SecondSourceSupplierReliability",
+        "measure": "OnTimePct",
+        "httpStatus": 200,
+        "value": {
+          "kpiName": "SecondSourceSupplierOnTimePct",
+          "values": [
+            {
+              "label": "kpi",
+              "value": 81.68
+            }
+          ]
+        }
+      },
+      {
+        "name": "SecondSourceSupplierAvgLateDays",
+        "label": "Supplier Average Late Days",
+        "description": "Mean calendar days past requested delivery date across late CrunchCo purchase orders",
+        "cube": "SecondSourceSupplierReliability",
+        "measure": "AvgLateDays",
+        "httpStatus": 200,
+        "value": {
+          "kpiName": "SecondSourceSupplierAvgLateDays",
+          "values": [
+            {
+              "label": "kpi",
+              "value": 2.851528384279476
+            }
+          ]
+        }
+      },
+      {
+        "name": "SecondSourceOpenRiskValueUSD",
+        "label": "Open Past-Due PO Risk (USD)",
+        "description": "Dollar value of open CrunchCo purchase orders already past requested delivery date",
+        "cube": "SecondSourceSupplierReliability",
+        "measure": "OpenRiskValue",
+        "httpStatus": 200,
+        "value": {
+          "kpiName": "SecondSourceOpenRiskValueUSD",
+          "values": [
+            {
+              "label": "kpi",
+              "value": 104290
+            }
+          ]
+        }
+      },
+      {
+        "name": "SecondSourceProductRevenueUSD",
+        "label": "Sales Revenue by Product (USD)",
+        "description": "Total CrunchCo holiday gift basket sales revenue sliced by product",
+        "cube": "SecondSourceWarehouseHealth",
+        "measure": "LineRevenue",
+        "httpStatus": 200,
+        "value": {
+          "kpiName": "SecondSourceProductRevenueUSD",
+          "values": [
+            {
+              "label": "kpi",
+              "value": 361968.39
+            }
+          ]
+        }
+      },
+      {
+        "name": "SecondSourceHumidityRiskHours",
+        "label": "Warehouse High-Humidity Hours",
+        "description": "Forecast hours with relative humidity >= 75% at CrunchCo Distribution Center (Harrisburg, PA)",
+        "cube": "SecondSourceHumidityRisk",
+        "measure": "HighRiskHours",
+        "httpStatus": 200,
+        "value": {
+          "kpiName": "SecondSourceHumidityRiskHours",
+          "values": [
+            {
+              "label": "kpi",
+              "value": 7
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "transient": {
+    "ideaId": "DPI-I-393",
+    "ideaUrl": "https://ideas.intersystems.com/ideas/DPI-I-393",
+    "nowUTC": "2026-12-13 10:33:40",
+    "scheduledTask": {
+      "scheduled": true,
+      "taskId": "1003",
+      "name": "SecondSource Transient TTL Purge (DPI-I-393)",
+      "intervalMinutes": 15,
+      "suspended": false
+    },
+    "classes": [
+      {
+        "className": "SecondSource.Data.SpotQuote",
+        "defaultRule": "24h",
+        "totalRows": 24,
+        "expiredRows": 0
+      },
+      {
+        "className": "SecondSource.Data.HumidityReading",
+        "defaultRule": "12h",
+        "totalRows": 12,
+        "expiredRows": 0
+      }
+    ],
+    "quotes": [
+      {
+        "quoteId": "SQ-008",
+        "backupSupplierName": "Delaware Valley Ovenworks",
+        "productId": "PART004",
+        "unitPriceUSD": 4.9,
+        "transientRule": "18h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 04:25:45",
+        "remainingSeconds": 64324,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-015",
+        "backupSupplierName": "Lehigh Confection Express",
+        "productId": "PART008",
+        "unitPriceUSD": 3.55,
+        "transientRule": "18h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 04:25:45",
+        "remainingSeconds": 64324,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-003",
+        "backupSupplierName": "Mid-Atlantic Sweets Reserve",
+        "productId": "PART001",
+        "unitPriceUSD": 2.8,
+        "transientRule": "18h:30m",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 04:55:45",
+        "remainingSeconds": 66124,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-019",
+        "backupSupplierName": "Chesapeake Nut & Crunch",
+        "productId": "PART011",
+        "unitPriceUSD": 6.95,
+        "transientRule": "20h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 06:25:45",
+        "remainingSeconds": 71524,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-001",
+        "backupSupplierName": "Keystone Candy Co-op",
+        "productId": "PART001",
+        "unitPriceUSD": 3.1,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-002",
+        "backupSupplierName": "Lehigh Confection Express",
+        "productId": "PART001",
+        "unitPriceUSD": 2.95,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-004",
+        "backupSupplierName": "Keystone Candy Co-op",
+        "productId": "PART002",
+        "unitPriceUSD": 6.85,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-005",
+        "backupSupplierName": "Hearthstone Hearth Bakery",
+        "productId": "PART003",
+        "unitPriceUSD": 4.95,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-006",
+        "backupSupplierName": "Hearthstone Hearth Bakery",
+        "productId": "PART004",
+        "unitPriceUSD": 5.35,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-007",
+        "backupSupplierName": "Susquehanna Artisanal Bakes",
+        "productId": "PART004",
+        "unitPriceUSD": 5.1,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-009",
+        "backupSupplierName": "Hearthstone Hearth Bakery",
+        "productId": "PART005",
+        "unitPriceUSD": 13.8,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-010",
+        "backupSupplierName": "Susquehanna Artisanal Bakes",
+        "productId": "PART005",
+        "unitPriceUSD": 13.2,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-011",
+        "backupSupplierName": "Susquehanna Artisanal Bakes",
+        "productId": "PART006",
+        "unitPriceUSD": 8.9,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-012",
+        "backupSupplierName": "Hershey Valley Reserve",
+        "productId": "PART007",
+        "unitPriceUSD": 9.6,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-013",
+        "backupSupplierName": "Hershey Valley Reserve",
+        "productId": "PART008",
+        "unitPriceUSD": 3.85,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-014",
+        "backupSupplierName": "Appalachian Cacao Works",
+        "productId": "PART008",
+        "unitPriceUSD": 3.65,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-016",
+        "backupSupplierName": "Hershey Valley Reserve",
+        "productId": "PART009",
+        "unitPriceUSD": 4.35,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-017",
+        "backupSupplierName": "Piedmont Roasters Backup",
+        "productId": "PART010",
+        "unitPriceUSD": 6.3,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-018",
+        "backupSupplierName": "Piedmont Roasters Backup",
+        "productId": "PART011",
+        "unitPriceUSD": 7.15,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-020",
+        "backupSupplierName": "Chesapeake Nut & Crunch",
+        "productId": "PART012",
+        "unitPriceUSD": 10.2,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-021",
+        "backupSupplierName": "Keystone Kettle & Grain",
+        "productId": "PART013",
+        "unitPriceUSD": 7.4,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-022",
+        "backupSupplierName": "Keystone Kettle & Grain",
+        "productId": "PART014",
+        "unitPriceUSD": 4.1,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-023",
+        "backupSupplierName": "Keystone Candy Co-op",
+        "productId": "PART015",
+        "unitPriceUSD": 5.5,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      },
+      {
+        "quoteId": "SQ-024",
+        "backupSupplierName": "Capitol Pack & Ribbon",
+        "productId": "PART016",
+        "unitPriceUSD": 3.55,
+        "transientRule": "24h",
+        "createdAtUTC": "2026-12-13 10:25:45",
+        "expiresAtUTC": "2026-12-14 10:25:45",
+        "remainingSeconds": 85924,
+        "isExpired": false
+      }
+    ]
+  }
+}
