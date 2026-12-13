@@ -215,6 +215,7 @@ halt
             pbip_root / "SecondSource.pbip",
             pbip_root / "SecondSource.SemanticModel" / "definition.pbism",
             pbip_root / "SecondSource.Report" / "definition.pbir",
+            pbip_root / "SecondSource.Report" / "definition" / "version.json",
             pbip_root / "SecondSource.Report" / "definition" / "report.json",
             pbip_root / "SecondSource.Report" / "definition" / "pages" / "pages.json",
             pbip_root / "SecondSource.Report" / "definition" / "pages" / "overview" / "page.json",
@@ -226,6 +227,8 @@ halt
             self.assertTrue(jf.is_file(), f"Missing PBIP file: {jf}")
             parsed = json.loads(jf.read_text(encoding="utf-8"))
             self.assertIn("$schema", parsed, f"Missing $schema in {jf}")
+            if jf.name == "version.json":
+                self.assertEqual(parsed.get("version"), "2.0.0")
             if jf.name == "report.json":
                 self.assertEqual(parsed.get("layoutOptimization"), "None")
 
