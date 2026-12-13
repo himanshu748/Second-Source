@@ -1,0 +1,105 @@
+[
+  {
+    "name": "SecondSourceSupplierOnTimePct",
+    "label": "Supplier On-Time Delivery %",
+    "description": "Share of delivered CrunchCo purchase orders received on or before requested delivery date",
+    "type": "DeepSee",
+    "baseObject": "SupplyShipment",
+    "status": "Active",
+    "deepseeKpiSpec": {
+      "namespace": "SC",
+      "cube": "SecondSourceSupplierReliability",
+      "kpiMeasure": "OnTimePct",
+      "valueType": "raw",
+      "kpiDimensions": [
+        {
+          "name": "Supplier",
+          "cubeDimension": "[Supplier].[H1].[SupplierId]"
+        }
+      ]
+    }
+  },
+  {
+    "name": "SecondSourceSupplierAvgLateDays",
+    "label": "Supplier Average Late Days",
+    "description": "Mean calendar days past requested delivery date across late CrunchCo purchase orders",
+    "type": "DeepSee",
+    "baseObject": "SupplyShipment",
+    "status": "Active",
+    "deepseeKpiSpec": {
+      "namespace": "SC",
+      "cube": "SecondSourceSupplierReliability",
+      "kpiMeasure": "AvgLateDays",
+      "valueType": "raw",
+      "kpiDimensions": [
+        {
+          "name": "Supplier",
+          "cubeDimension": "[Supplier].[H1].[SupplierId]"
+        }
+      ]
+    }
+  },
+  {
+    "name": "SecondSourceOpenRiskValueUSD",
+    "label": "Open Past-Due PO Risk (USD)",
+    "description": "Dollar value of open CrunchCo purchase orders already past requested delivery date",
+    "type": "DeepSee",
+    "baseObject": "SupplyShipment",
+    "status": "Active",
+    "deepseeKpiSpec": {
+      "namespace": "SC",
+      "cube": "SecondSourceSupplierReliability",
+      "kpiMeasure": "OpenRiskValue",
+      "valueType": "raw",
+      "kpiDimensions": [
+        {
+          "name": "Supplier",
+          "cubeDimension": "[Supplier].[H1].[SupplierId]"
+        }
+      ]
+    }
+  },
+  {
+    "name": "SecondSourceProductRevenueUSD",
+    "label": "Sales Revenue by Product (USD)",
+    "description": "Total CrunchCo holiday gift basket sales revenue sliced by product",
+    "type": "DeepSee",
+    "baseObject": "SalesOrder",
+    "status": "Active",
+    "deepseeKpiSpec": {
+      "namespace": "SC",
+      "cube": "SecondSourceWarehouseHealth",
+      "kpiMeasure": "LineRevenue",
+      "valueType": "raw",
+      "kpiDimensions": [
+        {
+          "name": "Product",
+          "cubeDimension": "[Product].[H1].[ProductId]"
+        }
+      ]
+    }
+  },
+  {
+    "name": "SecondSourceHumidityRiskHours",
+    "label": "Warehouse High-Humidity Hours",
+    "description": "Forecast hours with relative humidity >= 75% at CrunchCo Distribution Center (Harrisburg, PA)",
+    "type": "DeepSee",
+    "baseObject": "Location",
+    "status": "Active",
+    "watchingThreshold": 1,
+    "warningThreshold": 3,
+    "defaultIssueSeverity": 2,
+    "deepseeKpiSpec": {
+      "namespace": "SC",
+      "cube": "SecondSourceHumidityRisk",
+      "kpiMeasure": "HighRiskHours",
+      "valueType": "raw",
+      "kpiDimensions": [
+        {
+          "name": "Location",
+          "cubeDimension": "[Location].[H1].[LocationId]"
+        }
+      ]
+    }
+  }
+]

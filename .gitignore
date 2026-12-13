@@ -1,0 +1,8 @@
+# Official CrunchCo contest dataset is downloaded at install time (per contest rules)
+dataset/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store

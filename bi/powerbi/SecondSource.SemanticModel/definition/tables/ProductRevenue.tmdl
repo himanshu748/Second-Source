@@ -1,0 +1,48 @@
+table ProductRevenue
+	lineageTag: 11111111-1111-4111-8111-111111111104
+
+	column productId
+		dataType: string
+		summarizeBy: none
+		sourceColumn: productId
+
+	column productName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: productName
+
+	column family
+		dataType: string
+		summarizeBy: none
+		sourceColumn: family
+
+	column totalRevenueUSD
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: totalRevenueUSD
+
+	column openRevenueUSD
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: openRevenueUSD
+
+	column openUnits
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: openUnits
+
+	column lateOrderLines
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: lateOrderLines
+
+	partition ProductRevenue = m
+		mode: import
+		source =
+			let
+				Source = Json.Document(Web.Contents("http://127.0.0.1:8096/api/bi/product-revenue")),
+				AsTable = Table.FromList(Source, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				Expanded = Table.ExpandRecordColumn(AsTable, "Column1", {"productId", "productName", "family", "totalRevenueUSD", "openRevenueUSD", "openUnits", "lateOrderLines"}),
+				Typed = Table.TransformColumnTypes(Expanded, {{"productId", type text}, {"productName", type text}, {"family", type text}, {"totalRevenueUSD", type number}, {"openRevenueUSD", type number}, {"openUnits", Int64.Type}, {"lateOrderLines", Int64.Type}})
+			in
+				Typed

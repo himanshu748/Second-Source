@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "supplierOnTimeChart",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 0,
+    "height": 320,
+    "width": 600,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "SupplierPerformance" } },
+                  "Property": "supplierName"
+                }
+              },
+              "queryRef": "SupplierPerformance.supplierName",
+              "nativeQueryRef": "supplierName"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "SupplierPerformance" } },
+                  "Property": "Weighted On-Time %"
+                }
+              },
+              "queryRef": "SupplierPerformance.Weighted On-Time %",
+              "nativeQueryRef": "Weighted On-Time %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
