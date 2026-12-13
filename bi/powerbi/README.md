@@ -14,7 +14,14 @@ Start Second-Source locally (`python3 install.py`), then open `bi/powerbi/Second
 | `ProductRevenue` | `http://127.0.0.1:8096/api/bi/product-revenue` |
 | `HumidityForecast` | `http://127.0.0.1:8096/api/bi/humidity` |
 
+## Interactive Report Visuals
+
+- **Left chart (`supplierOnTimeChart`)**: Primary CrunchCo supplier weighted on-time % (`SupplierPerformance`).
+- **Right chart (`backupSpendChart`)**: Emergency spend by backup supplier (`BackupRecommendations.backupSupplierName` vs `BackupRecommendations.Total Emergency Spend`). **Click any backup supplier bar to cross-filter the `backupPlanTable` below** to that supplier's recommended lines.
+- **Bottom table (`backupPlanTable`)**: Recommended split backup orders showing `productId`, `backupSupplierName`, `orderQuantity`, `totalCostUSD`, and `leadTimeHours`. `affectedOrderExposureProxyUSD` is configured with `summarizeBy: none` so Power BI never sums overlapping basket-level proxies.
+
 ## Verification Note
 
-- All JSON files (`SecondSource.pbip`, `definition.pbism`, `definition.pbir`, `report.json`, `pages.json`, `page.json`, and `visual.json`) and TMDL table definitions are syntactically validated in CI/automated tests (`tests/test_second_source.py`), and every Power Query M endpoint URL & column name is verified live against the running SCO CE container.
+- `tests/test_second_source.py` checks JSON syntax, `$schema` field presence across PBIP/PBIR files, TMDL file text (`Web.Contents` URLs and column declarations), and live API column alignment against the running SCO CE container.
+- Independent validation with Microsoft official Fabric PBIP/PBIR JSON schemas and Microsoft Analysis Services TOM (`TmdlSerializer`) was run separately by the author on the TMDL semantic model (5 tables) and PBIR report files.
 - **Open disclosure:** Power BI Desktop UI rendering was not executed in this Linux verification environment (Power BI Desktop is Windows-only); reviewers on Windows can open `SecondSource.pbip` directly and click Refresh.

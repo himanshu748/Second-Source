@@ -48,7 +48,7 @@ table BackupRecommendations
 
 	column affectedOrderExposureProxyUSD
 		dataType: double
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: affectedOrderExposureProxyUSD
 
 	column leadTimeHours

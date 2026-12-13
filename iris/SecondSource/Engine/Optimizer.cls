@@ -255,13 +255,22 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
         }
         quotes_by_part[q["productId"]].append(q)
 
-    # 8b. Subtract already-committed backup decisions so approved orders are not re-recommended
+    # 8b. Subtract already-committed backup decisions (shortfalls, cumulative quote capacity, and budget spent)
     committed_by_part = defaultdict(float)
+    committed_by_quote = defaultdict(int)
+    committed_spend = 0.0
     for row in iris.sql.exec(
-        "SELECT ProductId, SUM(OrderQuantity) FROM SecondSource_Data.BackupDecision "
-        "WHERE Status = 'Committed' GROUP BY ProductId"
+        "SELECT ProductId, QuoteId, SUM(OrderQuantity), SUM(TotalCostUSD) FROM SecondSource_Data.BackupDecision "
+        "WHERE Status = 'Committed' GROUP BY ProductId, QuoteId"
     ):
-        committed_by_part[row[0]] += float(row[1] or 0)
+        qty_c = float(row[2] or 0)
+        committed_by_part[row[0]] += qty_c
+        committed_by_quote[row[1]] += int(round(qty_c))
+        committed_spend = round(committed_spend + float(row[3] or 0), 2)
+
+    for part_id, qlist in quotes_by_part.items():
+        for q in qlist:
+            q["remainingCapacityUnits"] = max(0, q["maxCapacityUnits"] - committed_by_quote.get(q["quoteId"], 0))
 
     # Moisture-sensitive families (soft goods / cookies / candy canes)
     moisture_sensitive_families = {"Cookies", "Peppermint", "Baked"}
@@ -312,8 +321,8 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
         key=lambda s: (0 if s["severity"] == "critical" else 1, -s["maxBasketPriceProxyUSD"] * s["targetOrderUnits"])
     )
 
-    # 10. Greedy ROI-optimal split-order allocation under budget, lead-time, and moisture constraints
-    remaining_budget = budget_cap
+    # 10. Greedy split-order allocation under remaining budget, lead-time, and moisture constraints
+    remaining_budget = round(max(0.0, budget_cap - committed_spend), 2)
     recommendations = []
     total_spend = 0.0
     total_premium = 0.0
@@ -335,8 +344,11 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
                 continue
             if moisture_req and sh["moistureSensitive"] and not q["moistureSafePack"]:
                 continue
+            rem_cap = q.get("remainingCapacityUnits", q["maxCapacityUnits"])
+            if rem_cap < q["moqUnits"]:
+                continue
             # Effective landed unit cost at expected order size
-            est_qty = min(need, q["maxCapacityUnits"])
+            est_qty = min(need, rem_cap)
             if est_qty < q["moqUnits"]:
                 est_qty = q["moqUnits"]
             eff_cost = q["unitPriceUSD"] + (q["rushFreightUSD"] / max(est_qty, 1))
@@ -346,17 +358,54 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
 
         candidates.sort(key=lambda x: x[0])
         covered = 0
+        part_recs = []
 
         for _, _, q in candidates:
             still_needed = need - covered
             if still_needed <= 0:
                 break
+            rem_cap = q.get("remainingCapacityUnits", q["maxCapacityUnits"])
+            if rem_cap < q["moqUnits"]:
+                continue
+
+            # Avoid split-order MOQ overbuy: if still_needed < q.moqUnits, trim prior quote for this part
+            # ONLY if it stays >= its own MOQ AND remaining budget + trim savings can afford this quote's MOQ.
+            if still_needed < q["moqUnits"] and part_recs:
+                trim = q["moqUnits"] - still_needed
+                prev_rec, prev_q = part_recs[-1]
+                if prev_rec["orderQuantity"] - trim >= prev_q["moqUnits"]:
+                    new_prev_qty = prev_rec["orderQuantity"] - trim
+                    new_prev_cost = round(new_prev_qty * prev_q["unitPriceUSD"] + prev_q["rushFreightUSD"], 2)
+                    cost_diff = round(prev_rec["totalCostUSD"] - new_prev_cost, 2)
+                    next_moq_cost = round(q["moqUnits"] * q["unitPriceUSD"] + q["rushFreightUSD"], 2)
+                    if round(remaining_budget + cost_diff, 2) >= next_moq_cost:
+                        new_prev_base = round(new_prev_qty * sh["primaryUnitCostUSD"], 2)
+                        new_prev_prem = round(max(0.0, new_prev_cost - new_prev_base), 2)
+                        new_prev_proxy = round(new_prev_qty * sh["maxBasketPriceProxyUSD"], 2)
+
+                        prem_diff = round(prev_rec["emergencyPremiumUSD"] - new_prev_prem, 2)
+                        proxy_diff = round(prev_rec["affectedOrderExposureProxyUSD"] - new_prev_proxy, 2)
+
+                        remaining_budget = round(remaining_budget + cost_diff, 2)
+                        total_spend = round(total_spend - cost_diff, 2)
+                        total_premium = round(total_premium - prem_diff, 2)
+                        total_rev_protected = round(total_rev_protected - proxy_diff, 2)
+                        total_units_ordered -= trim
+                        covered -= trim
+
+                        prev_rec["orderQuantity"] = new_prev_qty
+                        prev_rec["usefulUnitsCovered"] = new_prev_qty
+                        prev_rec["totalCostUSD"] = new_prev_cost
+                        prev_rec["emergencyPremiumUSD"] = new_prev_prem
+                        prev_rec["affectedOrderExposureProxyUSD"] = new_prev_proxy
+                        still_needed = need - covered
+
             max_affordable = int((remaining_budget - q["rushFreightUSD"]) // q["unitPriceUSD"])
             if max_affordable < q["moqUnits"]:
                 continue
-            desired = min(still_needed, q["maxCapacityUnits"])
+            desired = min(still_needed, rem_cap)
             if desired < q["moqUnits"]:
-                desired = min(q["moqUnits"], q["maxCapacityUnits"])
+                desired = min(q["moqUnits"], rem_cap)
             qty = min(desired, max_affordable)
             if qty < q["moqUnits"]:
                 continue
@@ -374,30 +423,30 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
             total_units_ordered += qty
             covered += effective_useful
 
-            recommendations.append(
-                {
-                    "quoteId": q["quoteId"],
-                    "productId": sh["productId"],
-                    "productName": sh["productName"],
-                    "severity": sh["severity"],
-                    "backupSupplierId": q["backupSupplierId"],
-                    "backupSupplierName": q["backupSupplierName"],
-                    "region": q["region"],
-                    "orderQuantity": qty,
-                    "usefulUnitsCovered": effective_useful,
-                    "unitPriceUSD": q["unitPriceUSD"],
-                    "primaryUnitCostUSD": sh["primaryUnitCostUSD"],
-                    "rushFreightUSD": q["rushFreightUSD"],
-                    "totalCostUSD": line_cost,
-                    "emergencyPremiumUSD": premium,
-                    "affectedOrderExposureProxyUSD": exposure_proxy,
-                    "leadTimeHours": q["leadTimeHours"],
-                    "reliabilityPct": q["reliabilityPct"],
-                    "moistureSafePack": q["moistureSafePack"],
-                    "quoteExpiresAtUTC": q["expiresAtUTC"],
-                    "contactChannel": q["contactChannel"],
-                }
-            )
+            rec_obj = {
+                "quoteId": q["quoteId"],
+                "productId": sh["productId"],
+                "productName": sh["productName"],
+                "severity": sh["severity"],
+                "backupSupplierId": q["backupSupplierId"],
+                "backupSupplierName": q["backupSupplierName"],
+                "region": q["region"],
+                "orderQuantity": qty,
+                "usefulUnitsCovered": effective_useful,
+                "unitPriceUSD": q["unitPriceUSD"],
+                "primaryUnitCostUSD": sh["primaryUnitCostUSD"],
+                "rushFreightUSD": q["rushFreightUSD"],
+                "totalCostUSD": line_cost,
+                "emergencyPremiumUSD": premium,
+                "affectedOrderExposureProxyUSD": exposure_proxy,
+                "leadTimeHours": q["leadTimeHours"],
+                "reliabilityPct": q["reliabilityPct"],
+                "moistureSafePack": q["moistureSafePack"],
+                "quoteExpiresAtUTC": q["expiresAtUTC"],
+                "contactChannel": q["contactChannel"],
+            }
+            recommendations.append(rec_obj)
+            part_recs.append((rec_obj, q))
 
         sh["coveredUnits"] = covered
         sh["uncoveredUnits"] = max(0, need - covered)
@@ -429,6 +478,7 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
                 "recommendationsCount": len(recommendations),
                 "totalUnitsOrdered": total_units_ordered,
                 "totalEmergencySpendUSD": total_spend,
+                "committedSpendUSD": committed_spend,
                 "remainingBudgetUSD": round(remaining_budget, 2),
                 "emergencyPremiumUSD": total_premium,
                 "maxSelectedLeadHours": max_selected_lead,
@@ -478,6 +528,27 @@ ClassMethod CommitDecision(payloadJson As %String) As %String [ Language = pytho
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     if q.ExpiresAtUTC and str(q.ExpiresAtUTC) <= now_str:
         return json.dumps({"error": f"SpotQuote {quote_id} expired at {q.ExpiresAtUTC}"})
+
+    # Enforce MOQ and cumulative quote capacity across multiple approvals
+    if qty < int(q.MoqUnits):
+        return json.dumps({"error": f"Order quantity {qty} is below quote MOQ ({int(q.MoqUnits)})"})
+    already_committed = 0
+    st_cap = iris.sql.prepare(
+        "SELECT COALESCE(SUM(OrderQuantity), 0) FROM SecondSource_Data.BackupDecision "
+        "WHERE QuoteId = ? AND Status = 'Committed'"
+    )
+    for row in st_cap.execute(quote_id):
+        already_committed = int(float(row[0] or 0))
+    remaining_cap = int(q.MaxCapacityUnits) - already_committed
+    if qty > remaining_cap:
+        return json.dumps(
+            {
+                "error": (
+                    f"Quote {quote_id} has only {max(0, remaining_cap)} remaining capacity "
+                    f"(max {int(q.MaxCapacityUnits)}, already committed {already_committed})"
+                )
+            }
+        )
 
     total_cost = round(qty * float(q.UnitPriceUSD) + float(q.RushFreightUSD), 2)
     rev_protected = round(

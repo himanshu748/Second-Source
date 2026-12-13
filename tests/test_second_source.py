@@ -97,6 +97,24 @@ class TestSecondSourceLive(unittest.TestCase):
             if rec["productId"] in ("PART001", "PART003", "PART004", "PART005", "PART006"):
                 self.assertTrue(rec["moistureSafePack"])
 
+        # Split-order overbuy check: PART001 exact gap filled without MOQ excess
+        part1_recs = [r for r in opt_wide["recommendations"] if r["productId"] == "PART001"]
+        part1_sh = next((s for s in opt_wide["shortages"] if s["productId"] == "PART001"), None)
+        if part1_recs and part1_sh and part1_sh["acuteShortfallUnits"] > 0:
+            self.assertEqual(
+                sum(r["orderQuantity"] for r in part1_recs),
+                part1_sh["acuteShortfallUnits"],
+                "Split-order MOQ trimming should match exact PART001 shortfall without overbuy",
+            )
+
+        # Tight-budget split-order regression: $1,500 / 36h must keep 400 PART001 packs ($1,385), not trim to 367
+        st_tb, opt_tb = http_json("/api/optimize?budget=1500&maxLeadHours=36&requireMoistureSafe=0")
+        self.assertEqual(st_tb, 200)
+        tb_part1 = [r for r in opt_tb["recommendations"] if r["productId"] == "PART001"]
+        self.assertEqual(len(tb_part1), 1)
+        self.assertEqual(tb_part1[0]["orderQuantity"], 400)
+        self.assertEqual(tb_part1[0]["totalCostUSD"], 1385.0)
+
         # Commit first recommendation and verify persistence + SC.Data.Issue trail + reduced shortfall
         first = opt_wide["recommendations"][0]
         before_shortfall = opt_wide["summary"]["acuteShortfallUnits"]
@@ -116,6 +134,21 @@ class TestSecondSourceLive(unittest.TestCase):
 
         _, opt_after = http_json("/api/optimize?budget=8000&maxLeadHours=48&requireMoistureSafe=0")
         self.assertLess(opt_after["summary"]["acuteShortfallUnits"], before_shortfall)
+
+        # Cumulative quote capacity enforcement: attempting to exceed remaining quote capacity fails with 400
+        try:
+            http_json(
+                "/api/decisions",
+                method="POST",
+                body={
+                    "quoteId": first["quoteId"],
+                    "orderQuantity": 9999,
+                    "notes": "Over-capacity check",
+                },
+            )
+            self.fail("Expected HTTP 400 when exceeding cumulative quote capacity")
+        except urllib.error.HTTPError as err:
+            self.assertEqual(err.code, 400)
 
     def test_06_community_idea_dpi_i_393_transient_ttl(self) -> None:
         st_s, status = http_json("/api/transient/status")
@@ -150,6 +183,7 @@ class TestSecondSourceLive(unittest.TestCase):
             pbip_root / "SecondSource.Report" / "definition" / "pages" / "pages.json",
             pbip_root / "SecondSource.Report" / "definition" / "pages" / "overview" / "page.json",
             pbip_root / "SecondSource.Report" / "definition" / "pages" / "overview" / "visuals" / "supplierOnTimeChart" / "visual.json",
+            pbip_root / "SecondSource.Report" / "definition" / "pages" / "overview" / "visuals" / "backupSpendChart" / "visual.json",
             pbip_root / "SecondSource.Report" / "definition" / "pages" / "overview" / "visuals" / "backupPlanTable" / "visual.json",
         ]
         for jf in json_files:
