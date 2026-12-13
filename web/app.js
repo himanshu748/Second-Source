@@ -437,32 +437,32 @@
 
   async function runFefoQuery() {
     const item = $("inp-fefo-item").value || "PART001";
-    const days = Number($("inp-fefo-days").value || 21);
+    const input = $("inp-fefo-days");
+    if (!input.reportValidity()) return;
+    const days = Number(input.value || 21);
     if (state.replayMode) {
       const pre = state.snapshot.fefoByProduct[item];
-      if (pre && days === 21) {
-        renderFefoResult(pre);
-      } else if (pre) {
-        // Recompute client-side for custom minShelfDays in snapshot mode
-        const all = [...pre.shippableLots, ...pre.skippedTooSoonLots, ...pre.skippedExpiredLots];
-        const ship = all.filter((l) => l.daysUntilExpiration > days).sort((a, b) => a.expirationDate.localeCompare(b.expirationDate));
-        const soon = all.filter((l) => l.daysUntilExpiration > 0 && l.daysUntilExpiration <= days);
-        const exp = all.filter((l) => l.daysUntilExpiration <= 0);
-        renderFefoResult({
-          ...pre,
-          minShelfDays: days,
-          nextExpiringShippableLot: ship[0] || null,
-          shippableLotCount: ship.length,
-          shippableQuantity: ship.reduce((a, x) => a + x.quantity, 0),
-          skippedTooSoonCount: soon.length,
-          skippedTooSoonQuantity: soon.reduce((a, x) => a + x.quantity, 0),
-          skippedExpiredCount: exp.length,
-          skippedExpiredQuantity: exp.reduce((a, x) => a + x.quantity, 0),
-          shippableLots: ship,
-          skippedTooSoonLots: soon,
-          skippedExpiredLots: exp,
-        });
-      }
+      const all = [...pre.shippableLots, ...pre.skippedTooSoonLots, ...pre.skippedExpiredLots];
+      const ship = all.filter(lot => lot.daysUntilExpiration > days)
+        .map(lot => ({ ...lot, status: "shippable" }))
+        .sort((a, b) => a.expirationDate.localeCompare(b.expirationDate));
+      const soon = all.filter(lot => lot.daysUntilExpiration > 0 && lot.daysUntilExpiration <= days)
+        .map(lot => ({ ...lot, status: "expiring_too_soon" }))
+        .sort((a, b) => a.expirationDate.localeCompare(b.expirationDate));
+      const cutoff = new Date(pre.asOf + "T00:00:00Z");
+      cutoff.setUTCDate(cutoff.getUTCDate() + days);
+      renderFefoResult({
+        ...pre,
+        cutoffDate: cutoff.toISOString().slice(0, 10),
+        minShelfDays: days,
+        nextExpiringShippableLot: ship[0] || null,
+        shippableLotCount: ship.length,
+        shippableQuantity: ship.reduce((sum, lot) => sum + lot.quantity, 0),
+        skippedTooSoonCount: soon.length,
+        skippedTooSoonQuantity: soon.reduce((sum, lot) => sum + lot.quantity, 0),
+        shippableLots: ship,
+        skippedTooSoonLots: soon,
+      });
       return;
     }
     const res = await apiJson(`/api/lots/next-expiring/${encodeURIComponent(item)}?minShelfDays=${days}`);
@@ -598,7 +598,7 @@
         const banner = $("mode-banner");
         banner.innerHTML =
           `<strong>Interactive Read-Only Monday Snapshot Demo</strong> — Exported from live InterSystems SCO CE 2026.1-1.7.3 (${esc(snap.exportedAtUTC)}). ` +
-          `Optimizer sliders, FEFO lot queries, KPIs, and tables are live-interactive; write actions (Commit PO, Weather Poll, Transient Purge) require local Docker Compose.`;
+          `Optimizer sliders, FEFO lot queries, KPIs, and tables are live-interactive; write actions (Log Decision, Weather Poll, Transient Purge) require local Docker Compose.`;
         banner.classList.remove("hidden");
         $("sco-status-pill").textContent = "Read-Only SCO Snapshot Replay";
         ["btn-weather-live", "btn-weather-spike", "btn-demo-quote", "btn-purge-now"].forEach(
