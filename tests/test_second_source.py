@@ -115,6 +115,14 @@ class TestSecondSourceLive(unittest.TestCase):
         self.assertEqual(tb_part1[0]["orderQuantity"], 400)
         self.assertEqual(tb_part1[0]["totalCostUSD"], 1385.0)
 
+        # Exact-budget split-order regression: $1,787.70 / 36h must fill 367 + 100 = 467 PART001 packs (integer cents)
+        st_eb, opt_eb = http_json("/api/optimize?budget=1787.70&maxLeadHours=36&requireMoistureSafe=0")
+        self.assertEqual(st_eb, 200)
+        eb_part1 = [r for r in opt_eb["recommendations"] if r["productId"] == "PART001"]
+        self.assertEqual(len(eb_part1), 2)
+        self.assertEqual(sum(r["orderQuantity"] for r in eb_part1), 467)
+        self.assertEqual(round(sum(r["totalCostUSD"] for r in eb_part1), 2), 1787.70)
+
         # Commit first recommendation and verify persistence + SC.Data.Issue trail + reduced shortfall
         first = opt_wide["recommendations"][0]
         before_shortfall = opt_wide["summary"]["acuteShortfallUnits"]

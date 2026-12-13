@@ -400,7 +400,9 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
                         prev_rec["affectedOrderExposureProxyUSD"] = new_prev_proxy
                         still_needed = need - covered
 
-            max_affordable = int(((remaining_budget - q["rushFreightUSD"]) / q["unitPriceUSD"]) + 1e-9)
+            rem_cents = int(round((remaining_budget - q["rushFreightUSD"]) * 100))
+            unit_cents = int(round(q["unitPriceUSD"] * 100))
+            max_affordable = (rem_cents // unit_cents) if (rem_cents >= 0 and unit_cents > 0) else 0
             if max_affordable < q["moqUnits"]:
                 continue
             desired = min(still_needed, rem_cap)

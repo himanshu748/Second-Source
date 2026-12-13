@@ -111,7 +111,9 @@
             }
           }
         }
-        const maxAff = Math.floor((remaining - q.rushFreightUSD) / q.unitPriceUSD + 1e-9);
+        const remCents = Math.round((remaining - q.rushFreightUSD) * 100);
+        const unitCents = Math.round(q.unitPriceUSD * 100);
+        const maxAff = remCents >= 0 && unitCents > 0 ? Math.floor(remCents / unitCents) : 0;
         if (maxAff < q.moqUnits) continue;
         let desired = Math.min(still, q.maxCapacityUnits);
         if (desired < q.moqUnits) desired = Math.min(q.moqUnits, q.maxCapacityUnits);
