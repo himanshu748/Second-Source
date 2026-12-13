@@ -2,7 +2,11 @@
 
 ## TL;DR
 
-**Second-Source** is an emergency backup procurement and supplier-switching console on **InterSystems Supply Chain Orchestrator CE (`2026.1-1.7.3`)** for CrunchCo Foods (Harrisburg, PA). In a **Monday rehearsal on the Friday Dec 11 snapshot (`2026-12-11`)**, two primary suppliers are below 65% on-time (Prairie Crunch Snacks 57.3%, Golden Oven Bakery 60.1%), 56.7% of on-hand inventory is expired or within the 21-day shelf-life floor, and the **replay-only** winter-storm humidity fixture peaks at 91.0% RH (live Open-Meteo polling is used when online). Second-Source loads all 17 official CrunchCo CSVs into native `SC_Data.*` tables, installs via **IPM (`zpm`)**, runs an Embedded Python greedy allocation heuristic over 24 simulated backup spot quotes (`data/backup_supplier_offers.csv`), covers **100% of acute component shortfalls (1,090 / 1,090 units)** for **$6,487.10** (1,193 total units ordered, +$1,695.10 premium over primary unit cost, under the default **$8,000** cap and **48h selected lead-time limit** — avg 31.0h, with exact `367 + 100 = 467` split-order MOQ trimming on `PART001`), and implements InterSystems Community Idea **`DPI-I-393` (Transient Data)** with configurable TTL rules and scheduled 15-minute purging.
+Sam has $8,000 and 48 hours to replace missing ingredients. **Second-Source** uses InterSystems Supply Chain Orchestrator CE 2026.1-1.7.3 to compare 24 simulated supplier offers against the Friday, December 11 CrunchCo snapshot.
+
+The Monday rehearsal covers **1,090 of 1,090 missing units for $6,487.10** including freight. Of the 1,193 units ordered, 103 replenish a buffer. Two suppliers split the 467 packs of candy canes into orders of 367 and 100 to meet both purchase minimums. Try a 24-hour delivery limit and the plan falls 67 packs short. At 36 hours it closes the gap for $6,568.90.
+
+The simulated storm peaks at **86% humidity**. The Docker edition also polls Open-Meteo and records decisions in SCO. The public replay uses exported data.
 
 - **Interactive Read-Only Online Demo**: [https://himanshu748.github.io/Second-Source/](https://himanshu748.github.io/Second-Source/) (snapshot attribution: [CONTEST_DATASET_NOTICE.txt](https://himanshu748.github.io/Second-Source/CONTEST_DATASET_NOTICE.txt))
 - **Walkthrough Video (65s)**: [second-source-monday-walkthrough.mp4](https://himanshu748.github.io/Second-Source/second-source-monday-walkthrough.mp4)
@@ -14,7 +18,7 @@
 | --- | --- |
 | **1. Supplier Performance KPI** | Native `SC.Data.PurchaseOrder` / `SC.Data.SupplyShipment` facts (`SecondSource.Data.SupplierReceiptFact`), DeepSee cube `SecondSourceSupplierReliability`, and 5 registered native SCO Business KPIs (`iris/kpi-definitions.json`). |
 | **2. Next-Expiring Lot API (FEFO)** | IRIS REST API `GET /secondsource/lots/next-expiring/:item` (proxied at `/api/lots/next-expiring/:item`) querying native `SC.Data.ProductInventory` with configurable `asOf` (`2026-12-11`) and `minShelfDays` (`21`), returning the earliest shippable lot plus skipped too-soon and expired lots. |
-| **3. Humidity Alerts** | Interoperability Business Service `SecondSource.Integration.WeatherService` registered in `SC.Core.BP.SCDefaultProduction` (`CallInterval=3600`s to respect Open-Meteo's free quota); polls Open-Meteo for `LOC-WARE-001` (`40.26407, -76.79541`) from the current UTC hour forward with a **replay-only** winter-storm fallback (`data/harrisburg_humidity_fallback.json`, 91.0% peak), writes transient `SecondSource.Data.HumidityReading` rows (12h TTL), rebuilds `SecondSourceHumidityRisk`, and opens/updates/closes native `SC.Data.Issue` (`SS-HUMIDITY-LOC-WARE-001`) with `issueData` bounded under SCO's 512-character limit. |
+| **3. Humidity Alerts** | Interoperability Business Service `SecondSource.Integration.WeatherService` registered in `SC.Core.BP.SCDefaultProduction` (`CallInterval=3600`s to respect Open-Meteo's free quota); polls Open-Meteo for `LOC-WARE-001` (`40.26407, -76.79541`) from the current UTC hour forward with a **replay-only** winter-storm fallback (`data/harrisburg_humidity_fallback.json`, 86% peak), writes transient `SecondSource.Data.HumidityReading` rows (12h TTL), rebuilds `SecondSourceHumidityRisk`, and opens/updates/closes native `SC.Data.Issue` (`SS-HUMIDITY-LOC-WARE-001`) with `issueData` bounded under SCO's 512-character limit. |
 | **4. Warehouse Dashboard + Emergency Backup Optimizer** | Interactive console (`web/`) backed by Embedded Python `SecondSource.Engine.Optimizer`: computes open sales-order BOM demand vs FEFO-shippable stock plus already-committed decisions, runs a greedy heuristic over 24 simulated backup spot quotes (`data/backup_supplier_offers.csv`) with guarded split-order MOQ trimming, cumulative quote capacity enforcement, and committed-budget deduction, and logs approved decisions into `SecondSource.Data.BackupDecision` + native `SC.Data.Issue` (`status="workflow action triggered"`). |
 
 ## Optimizer Methodology & Assumptions
@@ -24,6 +28,8 @@
 - **Simulated backup dataset**: `data/backup_supplier_offers.csv` contains 24 synthetic emergency spot quotes created for this contest entry.
 - **Exposure proxy (non-additive)**: `affectedOrderExposureProxyUSD` multiplies useful covered units by the maximum gift-basket unit price containing that part. Because multiple short components can appear in the same gift basket, this figure is an upper-bound **proxy** (may double-count across parts), not additive protected revenue or realized ROI (set to `summarizeBy: none` in Power BI). Primary operational metrics foregrounded in the UI and Power BI model are **acute shortfall units covered**, **total emergency spend / cost premium**, and **lead-time hours**.
 - **No external PO issued**: Clicking **Log Decision** (`POST /api/decisions`) persists an internal `SecondSource.Data.BackupDecision` and native `SC.Data.Issue` audit record in IRIS and deducts committed units, quote capacity, and budget from future plans; no real external supplier purchase order is transmitted.
+
+The budget covers both committed and proposed orders. Each replan credits approved quantities as inbound stock. The deadline and packaging filters apply to new quotes. Check earlier commitments separately if the shipping requirements change.
 
 ## Architecture
 
@@ -74,6 +80,8 @@ EOF
 ```
 
 ### Automated Verification
+
+Run the tests from the checkout used for installation, before logging your own decisions. The suite replays the humidity fixture and creates a short-lived test quote. It removes its test purchase and linked issue through Docker Compose so you can repeat the checks.
 
 ```bash
 python3 -m unittest tests/test_second_source.py -v

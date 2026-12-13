@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import time
 import unittest
 import urllib.request
@@ -80,6 +81,25 @@ class TestSecondSourceLive(unittest.TestCase):
         for iss in humidity_issues:
             self.assertLessEqual(len(iss["issueData"] or ""), 512)
 
+    def remove_test_decision(self, decision_id: str) -> None:
+        self.assertRegex(decision_id, r"^SS-PO-[A-F0-9]{8}$")
+        commands = f'''
+tstart
+set id="{decision_id}"
+set decision=##class(%SQL.Statement).%ExecDirect(,"DELETE FROM SecondSource_Data.BackupDecision WHERE DecisionId=? AND Notes=?",id,"Automated E2E verification commit")
+if decision.%ROWCOUNT'=1 trollback 1 halt
+set issue=##class(%SQL.Statement).%ExecDirect(,"DELETE FROM SC_Data.Issue WHERE uid=? AND issueCategory=?","SS-BACKUP-"_id,"EmergencyProcurement")
+if issue.%ROWCOUNT'=1 trollback 1 halt
+tcommit
+write "Test purchase removed",!
+halt
+'''
+        result = subprocess.run(
+            ["docker", "compose", "exec", "-T", "sco", "iris", "session", "IRIS", "-U", "SC"],
+            cwd=ROOT, input=commands, text=True, capture_output=True, check=True, timeout=30,
+        )
+        self.assertIn("Test purchase removed", result.stdout)
+
     def test_05_task4_embedded_python_optimizer_and_commit(self) -> None:
         st, opt_wide = http_json("/api/optimize?budget=8000&maxLeadHours=48&requireMoistureSafe=0")
         self.assertEqual(st, 200)
@@ -136,12 +156,20 @@ class TestSecondSourceLive(unittest.TestCase):
                 "notes": "Automated E2E verification commit",
             },
         )
+        self.addCleanup(self.remove_test_decision, dec["decisionId"])
         self.assertEqual(st_c, 201)
         self.assertTrue(dec["decisionId"].startswith("SS-PO-"))
         self.assertTrue(dec["linkedIssueId"].startswith("SS-BACKUP-"))
 
         _, opt_after = http_json("/api/optimize?budget=8000&maxLeadHours=48&requireMoistureSafe=0")
         self.assertLess(opt_after["summary"]["acuteShortfallUnits"], before_shortfall)
+
+        summary = opt_after["summary"]
+        self.assertEqual(summary["committedSpendUSD"], first["totalCostUSD"])
+        self.assertAlmostEqual(
+            summary["committedSpendUSD"] + summary["totalEmergencySpendUSD"] + summary["remainingBudgetUSD"],
+            8000,
+        )
 
         # Cumulative quote capacity enforcement: attempting to exceed remaining quote capacity fails with 400
         try:
@@ -150,7 +178,7 @@ class TestSecondSourceLive(unittest.TestCase):
                 method="POST",
                 body={
                     "quoteId": first["quoteId"],
-                    "orderQuantity": 9999,
+                    "orderQuantity": first["orderQuantity"],
                     "notes": "Over-capacity check",
                 },
             )

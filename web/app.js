@@ -287,7 +287,7 @@
     // Decisions table
     $("tbl-decisions").innerHTML =
       ov.decisions.length === 0
-        ? `<tr><td colspan="5" class="muted">No backup POs committed yet. Click "Commit PO" on a recommendation.</td></tr>`
+        ? `<tr><td colspan="5" class="muted">No backup POs committed yet. Click "Log Decision" on a recommendation.</td></tr>`
         : ov.decisions
             .map(
               (d) => `<tr>
@@ -318,7 +318,9 @@
 
     $("opt-summary-strip").innerHTML = `
       <div class="stat-box"><span>Acute Shortfall Covered</span><strong style="color:var(--good)">${s.acuteCoveragePct}% (${fmtInt(s.acuteShortfallCoveredUnits)}/${fmtInt(s.acuteShortfallUnits)})</strong></div>
-      <div class="stat-box"><span>Emergency Spend</span><strong>${fmtMoney(s.totalEmergencySpendUSD)}</strong></div>
+      <div class="stat-box"><span>Proposed Spend</span><strong>${fmtMoney(s.totalEmergencySpendUSD)}</strong></div>
+      <div class="stat-box"><span>Already Committed</span><strong>${fmtMoney(s.committedSpendUSD)}</strong></div>
+      <div class="stat-box"><span>Budget Left After Plan</span><strong>${fmtMoney(s.remainingBudgetUSD)}</strong></div>
       <div class="stat-box"><span>Emergency Premium</span><strong>+${fmtMoney(s.emergencyPremiumUSD)}</strong></div>
       <div class="stat-box"><span>Max / Avg Lead Time</span><strong>${s.maxSelectedLeadHours}h / ${s.avgSelectedLeadHours}h</strong></div>
       <div class="stat-box"><span>Order Exposure (Proxy*)</span><strong>${fmtMoney(s.affectedOrderExposureProxyUSD)}</strong></div>
