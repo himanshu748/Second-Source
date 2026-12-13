@@ -1,0 +1,14 @@
+Second-Source Snapshot Dataset Notice & License Attribution
+===========================================================
+
+1. Official CrunchCo Foods Contest Dataset (snapshot.json derived metrics)
+   - Source: https://github.com/isc-chlangle/sc-developer-contest-setup
+   - Pinned commit: 0d839e1ef5915e6890657341d14586da55e49bfe
+   - License: MIT License (InterSystems Corporation / sc-developer-contest-setup)
+   - Used strictly as public contest data for this read-only Monday rehearsal
+     on the Friday Dec 11, 2026 CrunchCo snapshot.
+
+2. Custom Backup Supplier Spot Quotes & Winter-Storm Replay Fixture
+   - Source: Second-Source repository (data/backup_supplier_offers.csv and
+     data/harrisburg_humidity_fallback.json), simulated contest data.
+   - License: MIT License (see LICENSE in this directory).

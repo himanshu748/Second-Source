@@ -87,24 +87,28 @@
           if (prev.rec.orderQuantity - trim >= prev.q.moqUnits) {
             const newPrevQty = prev.rec.orderQuantity - trim;
             const newPrevCost = Math.round((newPrevQty * prev.q.unitPriceUSD + prev.q.rushFreightUSD) * 100) / 100;
-            const newPrevBase = Math.round(newPrevQty * sh.primaryUnitCostUSD * 100) / 100;
-            const newPrevPrem = Math.round(Math.max(0, newPrevCost - newPrevBase) * 100) / 100;
-            const unitProxyPrev = sh.maxBasketPriceProxyUSD || sh.revenuePerUnitUSD || 0;
-            const newPrevProxy = Math.round(newPrevQty * unitProxyPrev * 100) / 100;
+            const costDiff = Math.round((prev.rec.totalCostUSD - newPrevCost) * 100) / 100;
+            const nextMoqCost = Math.round((q.moqUnits * q.unitPriceUSD + q.rushFreightUSD) * 100) / 100;
+            if (Math.round((remaining + costDiff) * 100) / 100 >= nextMoqCost) {
+              const newPrevBase = Math.round(newPrevQty * sh.primaryUnitCostUSD * 100) / 100;
+              const newPrevPrem = Math.round(Math.max(0, newPrevCost - newPrevBase) * 100) / 100;
+              const unitProxyPrev = sh.maxBasketPriceProxyUSD || sh.revenuePerUnitUSD || 0;
+              const newPrevProxy = Math.round(newPrevQty * unitProxyPrev * 100) / 100;
 
-            remaining = Math.round((remaining + (prev.rec.totalCostUSD - newPrevCost)) * 100) / 100;
-            totalSpend = Math.round((totalSpend - (prev.rec.totalCostUSD - newPrevCost)) * 100) / 100;
-            totalPremium = Math.round((totalPremium - (prev.rec.emergencyPremiumUSD - newPrevPrem)) * 100) / 100;
-            totalRev = Math.round((totalRev - (prev.rec.affectedOrderExposureProxyUSD - newPrevProxy)) * 100) / 100;
-            totalUnits -= trim;
-            covered -= trim;
+              remaining = Math.round((remaining + costDiff) * 100) / 100;
+              totalSpend = Math.round((totalSpend - costDiff) * 100) / 100;
+              totalPremium = Math.round((totalPremium - (prev.rec.emergencyPremiumUSD - newPrevPrem)) * 100) / 100;
+              totalRev = Math.round((totalRev - (prev.rec.affectedOrderExposureProxyUSD - newPrevProxy)) * 100) / 100;
+              totalUnits -= trim;
+              covered -= trim;
 
-            prev.rec.orderQuantity = newPrevQty;
-            prev.rec.usefulUnitsCovered = newPrevQty;
-            prev.rec.totalCostUSD = newPrevCost;
-            prev.rec.emergencyPremiumUSD = newPrevPrem;
-            prev.rec.affectedOrderExposureProxyUSD = newPrevProxy;
-            still = need - covered;
+              prev.rec.orderQuantity = newPrevQty;
+              prev.rec.usefulUnitsCovered = newPrevQty;
+              prev.rec.totalCostUSD = newPrevCost;
+              prev.rec.emergencyPremiumUSD = newPrevPrem;
+              prev.rec.affectedOrderExposureProxyUSD = newPrevProxy;
+              still = need - covered;
+            }
           }
         }
         const maxAff = Math.floor((remaining - q.rushFreightUSD) / q.unitPriceUSD);

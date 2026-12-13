@@ -1,6 +1,7 @@
 {
-  "exportedAtUTC": "2026-12-13T10:33:40Z",
+  "exportedAtUTC": "2026-12-13T10:44:05Z",
   "asOf": "2026-12-11",
+  "datasetAttribution": "Official CrunchCo Foods contest snapshot from isc-chlangle/sc-developer-contest-setup (commit 0d839e1ef5915e6890657341d14586da55e49bfe, MIT License); see CONTEST_DATASET_NOTICE.txt.",
   "replayLimitations": "Interactive read-only Monday rehearsal on the Friday Dec 11 official CrunchCo snapshot, exported from live InterSystems SCO CE 2026.1-1.7.3. Peak 91% humidity is replay winter-storm fixture data; backup supplier quotes are simulated; write actions require local Docker Compose.",
   "overview": {
     "asOf": "2026-12-11",
@@ -343,7 +344,7 @@
           "temperatureC": 2.1,
           "isHighRisk": false,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         },
         {
           "locationId": "LOC-WARE-001",
@@ -352,7 +353,7 @@
           "temperatureC": 2.3,
           "isHighRisk": false,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         },
         {
           "locationId": "LOC-WARE-001",
@@ -361,7 +362,7 @@
           "temperatureC": 2.6,
           "isHighRisk": true,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         },
         {
           "locationId": "LOC-WARE-001",
@@ -370,7 +371,7 @@
           "temperatureC": 2.9,
           "isHighRisk": true,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         },
         {
           "locationId": "LOC-WARE-001",
@@ -379,7 +380,7 @@
           "temperatureC": 3.1,
           "isHighRisk": true,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         },
         {
           "locationId": "LOC-WARE-001",
@@ -388,7 +389,7 @@
           "temperatureC": 3.4,
           "isHighRisk": true,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         },
         {
           "locationId": "LOC-WARE-001",
@@ -397,7 +398,7 @@
           "temperatureC": 3.8,
           "isHighRisk": true,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         },
         {
           "locationId": "LOC-WARE-001",
@@ -406,7 +407,7 @@
           "temperatureC": 4.0,
           "isHighRisk": true,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         },
         {
           "locationId": "LOC-WARE-001",
@@ -415,7 +416,7 @@
           "temperatureC": 4.2,
           "isHighRisk": true,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         },
         {
           "locationId": "LOC-WARE-001",
@@ -424,7 +425,7 @@
           "temperatureC": 4.1,
           "isHighRisk": false,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         },
         {
           "locationId": "LOC-WARE-001",
@@ -433,7 +434,7 @@
           "temperatureC": 3.9,
           "isHighRisk": false,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         },
         {
           "locationId": "LOC-WARE-001",
@@ -442,7 +443,7 @@
           "temperatureC": 3.5,
           "isHighRisk": false,
           "source": "simulated-winter-storm",
-          "expiresAtUTC": "2026-12-13 22:33:36"
+          "expiresAtUTC": "2026-12-13 22:44:01"
         }
       ]
     },
@@ -3075,7 +3076,7 @@
   "transient": {
     "ideaId": "DPI-I-393",
     "ideaUrl": "https://ideas.intersystems.com/ideas/DPI-I-393",
-    "nowUTC": "2026-12-13 10:33:40",
+    "nowUTC": "2026-12-13 10:44:05",
     "scheduledTask": {
       "scheduled": true,
       "taskId": "1003",
@@ -3106,7 +3107,7 @@
         "transientRule": "18h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 04:25:45",
-        "remainingSeconds": 64324,
+        "remainingSeconds": 63699,
         "isExpired": false
       },
       {
@@ -3117,7 +3118,7 @@
         "transientRule": "18h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 04:25:45",
-        "remainingSeconds": 64324,
+        "remainingSeconds": 63699,
         "isExpired": false
       },
       {
@@ -3128,7 +3129,7 @@
         "transientRule": "18h:30m",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 04:55:45",
-        "remainingSeconds": 66124,
+        "remainingSeconds": 65499,
         "isExpired": false
       },
       {
@@ -3139,7 +3140,7 @@
         "transientRule": "20h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 06:25:45",
-        "remainingSeconds": 71524,
+        "remainingSeconds": 70899,
         "isExpired": false
       },
       {
@@ -3150,7 +3151,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3161,7 +3162,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3172,7 +3173,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3183,7 +3184,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3194,7 +3195,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3205,7 +3206,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3216,7 +3217,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3227,7 +3228,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3238,7 +3239,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3249,7 +3250,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3260,7 +3261,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3271,7 +3272,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3282,7 +3283,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3293,7 +3294,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3304,7 +3305,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3315,7 +3316,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3326,7 +3327,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3337,7 +3338,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3348,7 +3349,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       },
       {
@@ -3359,7 +3360,7 @@
         "transientRule": "24h",
         "createdAtUTC": "2026-12-13 10:25:45",
         "expiresAtUTC": "2026-12-14 10:25:45",
-        "remainingSeconds": 85924,
+        "remainingSeconds": 85299,
         "isExpired": false
       }
     ]
