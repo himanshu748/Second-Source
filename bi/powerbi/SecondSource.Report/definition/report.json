@@ -7,6 +7,7 @@
       "type": "SharedResources"
     }
   },
+  "layoutOptimization": "None",
   "settings": {
     "useStylableVisualContainerHeader": true,
     "defaultDrillFilterOtherVisuals": true

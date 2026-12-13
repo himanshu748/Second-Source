@@ -332,6 +332,53 @@ ClassMethod LoadData() [ Language = python ]
             raise RuntimeError(iris.system.Status.GetErrorText(sc))
 }
 
+/// Refresh custom backup supplier quotes (DPI-I-393 transient SpotQuote rows) when expired or empty.
+ClassMethod EnsureActiveSpotQuotes() [ Language = python ]
+{
+    import csv
+    from datetime import datetime, timezone
+    from pathlib import Path
+    import iris
+
+    now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    active_cnt = 0
+    st_cnt = iris.sql.prepare("SELECT COUNT(*) FROM SecondSource_Data.SpotQuote WHERE ExpiresAtUTC > ?")
+    for row in st_cnt.execute(now_utc):
+        active_cnt = int(row[0] or 0)
+    if active_cnt > 0:
+        return
+
+    try:
+        iris.sql.exec("DELETE FROM SecondSource_Data.SpotQuote")
+    except Exception:
+        pass
+
+    offers_path = Path("/secondsource/data/backup_supplier_offers.csv")
+    if not offers_path.exists():
+        return
+    with offers_path.open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            q = iris.cls("SecondSource.Data.SpotQuote")._New()
+            q.QuoteId = r["quote_id"]
+            q.BackupSupplierId = r["backup_supplier_id"]
+            q.BackupSupplierName = r["backup_supplier_name"]
+            q.Region = r["region"]
+            q.ProductId = r["product_id"]
+            q.ProductName = r["product_name"]
+            q.UnitPriceUSD = float(r["unit_price_usd"] or 0)
+            q.RushFreightUSD = float(r["rush_freight_usd"] or 0)
+            q.MoqUnits = int(float(r["moq_units"] or 0))
+            q.MaxCapacityUnits = int(float(r["max_capacity_units"] or 0))
+            q.LeadTimeHours = int(float(r["lead_time_hours"] or 0))
+            q.ReliabilityPct = float(r["reliability_pct"] or 0)
+            q.MoistureSafePack = 1 if int(float(r["moisture_safe_pack"] or 0)) else 0
+            q.TransientRule = r.get("quote_ttl_rule") or "24h"
+            q.ContactChannel = r["contact_channel"]
+            sc = q._Save()
+            if iris.system.Status.IsError(sc):
+                raise RuntimeError(iris.system.Status.GetErrorText(sc))
+}
+
 ClassMethod Install() As %Status
 {
     Set sc = $$$OK
@@ -339,6 +386,8 @@ ClassMethod Install() As %Status
         If '$get(^SecondSource("loaded")) {
             Do ..LoadData()
             Set ^SecondSource("loaded") = 1
+        } Else {
+            Do ..EnsureActiveSpotQuotes()
         }
         // Build DeepSee Analytics Cubes
         $$$ThrowOnError(##class(%DeepSee.Utils).%BuildCube("SecondSourceSupplierReliability", 0, 0))
@@ -347,14 +396,32 @@ ClassMethod Install() As %Status
         // Initial humidity ingest & HumidityRisk cube + SC.Data.Issue creation
         Do ##class(SecondSource.Integration.WeatherService).IngestHumidity(75, 0)
 
-        // Register WeatherService in SCDefaultProduction (Task 3)
+        // Register WeatherService in SCDefaultProduction (Task 3) with 3600s CallInterval (respects Open-Meteo quota)
         Set production = ##class(Ens.Config.Production).%OpenId("SC.Core.BP.SCDefaultProduction")
-        If $isobject(production) && '$isobject(production.FindItemByConfigName("SecondSource Weather Service")) {
-            Set item = ##class(Ens.Config.Item).%New()
-            Set item.Name = "SecondSource Weather Service"
-            Set item.ClassName = "SecondSource.Integration.WeatherService"
-            Set item.Enabled = 1
-            Do production.Items.Insert(item)
+        If $isobject(production) {
+            Set item = production.FindItemByConfigName("SecondSource Weather Service")
+            If '$isobject(item) {
+                Set item = ##class(Ens.Config.Item).%New()
+                Set item.Name = "SecondSource Weather Service"
+                Set item.ClassName = "SecondSource.Integration.WeatherService"
+                Set item.Enabled = 1
+                Do production.Items.Insert(item)
+            }
+            Set hasInterval = 0
+            For idx=1:1:item.Settings.Count() {
+                Set stg = item.Settings.GetAt(idx)
+                If stg.Name = "CallInterval" {
+                    Set stg.Value = "3600"
+                    Set hasInterval = 1
+                }
+            }
+            If 'hasInterval {
+                Set stg = ##class(Ens.Config.Setting).%New()
+                Set stg.Target = "Adapter"
+                Set stg.Name = "CallInterval"
+                Set stg.Value = "3600"
+                Do item.Settings.Insert(stg)
+            }
             $$$ThrowOnError(production.%Save())
             $$$ThrowOnError(production.SaveToClass())
             $$$ThrowOnError(##class(Ens.Director).UpdateProduction(30))

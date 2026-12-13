@@ -55,10 +55,10 @@
               "field": {
                 "Column": {
                   "Expression": { "SourceRef": { "Entity": "BackupRecommendations" } },
-                  "Property": "revenueProtectedUSD"
+                  "Property": "leadTimeHours"
                 }
               },
-              "queryRef": "BackupRecommendations.revenueProtectedUSD"
+              "queryRef": "BackupRecommendations.leadTimeHours"
             }
           ]
         }

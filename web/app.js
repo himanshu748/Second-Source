@@ -91,13 +91,13 @@
         const baseCost = Math.round(qty * sh.primaryUnitCostUSD * 100) / 100;
         const premium = Math.round(Math.max(0, lineCost - baseCost) * 100) / 100;
         const useful = Math.min(qty, still);
-        const revSaved = Math.round(useful * sh.revenuePerUnitUSD * 100) / 100;
-        const roi = lineCost > 0 ? Math.round((revSaved / lineCost) * 100) / 100 : 0;
+        const unitProxy = sh.maxBasketPriceProxyUSD || sh.revenuePerUnitUSD || 0;
+        const exposureProxy = Math.round(useful * unitProxy * 100) / 100;
 
         remaining = Math.round((remaining - lineCost) * 100) / 100;
         totalSpend = Math.round((totalSpend + lineCost) * 100) / 100;
         totalPremium = Math.round((totalPremium + premium) * 100) / 100;
-        totalRev = Math.round((totalRev + revSaved) * 100) / 100;
+        totalRev = Math.round((totalRev + exposureProxy) * 100) / 100;
         totalUnits += qty;
         covered += useful;
 
@@ -110,13 +110,13 @@
           backupSupplierName: q.backupSupplierName,
           region: q.region,
           orderQuantity: qty,
+          usefulUnitsCovered: useful,
           unitPriceUSD: q.unitPriceUSD,
           primaryUnitCostUSD: sh.primaryUnitCostUSD,
           rushFreightUSD: q.rushFreightUSD,
           totalCostUSD: lineCost,
           emergencyPremiumUSD: premium,
-          revenueProtectedUSD: revSaved,
-          roiMultiple: roi,
+          affectedOrderExposureProxyUSD: exposureProxy,
           leadTimeHours: q.leadTimeHours,
           reliabilityPct: q.reliabilityPct,
           moistureSafePack: q.moistureSafePack,
@@ -131,6 +131,11 @@
       }
     }
 
+    const maxLeadSelected = recs.reduce((m, r) => Math.max(m, r.leadTimeHours), 0);
+    const avgLeadSelected = recs.length
+      ? Math.round((recs.reduce((acc, r) => acc + r.leadTimeHours, 0) / recs.length) * 10) / 10
+      : 0;
+
     return {
       parameters: { budgetCapUSD: budgetCap, maxLeadHours, requireMoistureSafe, asOf: "2026-12-11" },
       summary: {
@@ -140,9 +145,9 @@
         totalEmergencySpendUSD: totalSpend,
         remainingBudgetUSD: remaining,
         emergencyPremiumUSD: totalPremium,
-        revenueProtectedUSD: totalRev,
-        netMarginSavedUSD: Math.round((totalRev - totalSpend) * 100) / 100,
-        overallRoiMultiple: totalSpend > 0 ? Math.round((totalRev / totalSpend) * 100) / 100 : 0,
+        maxSelectedLeadHours: maxLeadSelected,
+        avgSelectedLeadHours: avgLeadSelected,
+        affectedOrderExposureProxyUSD: totalRev,
         acuteShortfallUnits: totalAcute,
         acuteShortfallCoveredUnits: acuteCovered,
         acuteCoveragePct: totalAcute > 0 ? Math.round((1000 * acuteCovered) / totalAcute) / 10 : 100,
@@ -273,15 +278,15 @@
     const opt = state.optimization;
     if (!opt) return;
     const s = opt.summary;
-    $("kpi-roi").textContent = `${s.overallRoiMultiple}x`;
-    $("kpi-roi-sub").textContent = `${fmtMoney(s.revenueProtectedUSD)} protected for ${fmtMoney(s.totalEmergencySpendUSD)}`;
+    $("kpi-roi").textContent = `${s.acuteCoveragePct}%`;
+    $("kpi-roi-sub").textContent = `${fmtInt(s.acuteShortfallCoveredUnits)}/${fmtInt(s.acuteShortfallUnits)} units · ${fmtMoney(s.totalEmergencySpendUSD)} · ≤${s.maxSelectedLeadHours}h`;
 
     $("opt-summary-strip").innerHTML = `
-      <div class="stat-box"><span>Acute Shortfall Covered</span><strong>${s.acuteCoveragePct}% (${fmtInt(s.acuteShortfallCoveredUnits)}/${fmtInt(s.acuteShortfallUnits)})</strong></div>
+      <div class="stat-box"><span>Acute Shortfall Covered</span><strong style="color:var(--good)">${s.acuteCoveragePct}% (${fmtInt(s.acuteShortfallCoveredUnits)}/${fmtInt(s.acuteShortfallUnits)})</strong></div>
       <div class="stat-box"><span>Emergency Spend</span><strong>${fmtMoney(s.totalEmergencySpendUSD)}</strong></div>
-      <div class="stat-box"><span>Remaining Budget</span><strong>${fmtMoney(s.remainingBudgetUSD)}</strong></div>
-      <div class="stat-box"><span>Basket Revenue Protected</span><strong style="color:var(--good)">${fmtMoney(s.revenueProtectedUSD)}</strong></div>
-      <div class="stat-box"><span>Net Margin Saved</span><strong>${fmtMoney(s.netMarginSavedUSD)}</strong></div>
+      <div class="stat-box"><span>Emergency Premium</span><strong>+${fmtMoney(s.emergencyPremiumUSD)}</strong></div>
+      <div class="stat-box"><span>Max / Avg Lead Time</span><strong>${s.maxSelectedLeadHours}h / ${s.avgSelectedLeadHours}h</strong></div>
+      <div class="stat-box"><span>Order Exposure (Proxy*)</span><strong>${fmtMoney(s.affectedOrderExposureProxyUSD)}</strong></div>
       <div class="stat-box"><span>Active Transient Quotes</span><strong>${fmtInt(s.activeQuotesEvaluated)}</strong></div>
     `;
 
@@ -293,12 +298,12 @@
               (r, idx) => `<tr>
             <td><strong>${esc(r.productName)}</strong><br/><small class="muted">${esc(r.productId)} · ${r.moistureSafePack ? "Dry-Pack" : "Std Pack"}</small></td>
             <td>${esc(r.backupSupplierName)}<br/><small class="muted">${esc(r.region)} · ${r.reliabilityPct}% OTD</small></td>
-            <td><strong>${fmtInt(r.orderQuantity)}</strong></td>
+            <td><strong>${fmtInt(r.orderQuantity)}</strong><br/><small class="muted">${fmtInt(r.usefulUnitsCovered)} useful</small></td>
             <td>${fmtMoney(r.totalCostUSD)}<br/><small class="muted">${fmtMoney(r.unitPriceUSD)}/u + ${fmtMoney(r.rushFreightUSD)} rush</small></td>
-            <td><strong style="color:var(--good)">${fmtMoney(r.revenueProtectedUSD)}</strong></td>
-            <td><span class="badge badge-good">${r.roiMultiple}x</span></td>
+            <td>+${fmtMoney(r.emergencyPremiumUSD)}</td>
+            <td>${fmtMoney(r.affectedOrderExposureProxyUSD)}<br/><small class="muted">non-additive*</small></td>
             <td>${r.leadTimeHours}h</td>
-            <td><button class="btn btn-primary btn-sm" data-commit-idx="${idx}" ${state.replayMode ? "disabled title='Read-only snapshot demo'" : ""}>Commit PO</button></td>
+            <td><button class="btn btn-primary btn-sm" data-commit-idx="${idx}" ${state.replayMode ? "disabled title='Read-only snapshot demo'" : ""}>Log Decision</button></td>
           </tr>`
             )
             .join("");
@@ -312,7 +317,7 @@
           <td>${fmtInt(sh.fefoShippable)}</td>
           <td><strong>${fmtInt(sh.acuteShortfallUnits)}</strong></td>
           <td>${fmtInt(sh.coveredUnits)}</td>
-          <td>${fmtMoney(sh.revenuePerUnitUSD)}</td>
+          <td>${fmtMoney(sh.maxBasketPriceProxyUSD || sh.revenuePerUnitUSD || 0)}</td>
         </tr>`;
       })
       .join("");
@@ -487,7 +492,7 @@
           body: JSON.stringify({
             quoteId: rec.quoteId,
             orderQuantity: rec.orderQuantity,
-            revenueProtectedUSD: rec.revenueProtectedUSD,
+            affectedOrderExposureProxyUSD: rec.affectedOrderExposureProxyUSD,
           }),
         });
         toast(`Committed ${res.decisionId} & logged SCO Issue ${res.linkedIssueId}`);

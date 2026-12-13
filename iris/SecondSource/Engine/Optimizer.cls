@@ -255,16 +255,26 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
         }
         quotes_by_part[q["productId"]].append(q)
 
+    # 8b. Subtract already-committed backup decisions so approved orders are not re-recommended
+    committed_by_part = defaultdict(float)
+    for row in iris.sql.exec(
+        "SELECT ProductId, SUM(OrderQuantity) FROM SecondSource_Data.BackupDecision "
+        "WHERE Status = 'Committed' GROUP BY ProductId"
+    ):
+        committed_by_part[row[0]] += float(row[1] or 0)
+
     # Moisture-sensitive families (soft goods / cookies / candy canes)
     moisture_sensitive_families = {"Cookies", "Peppermint", "Baked"}
 
-    # 9. Compute component shortages and rank by revenue unlocked per emergency dollar
+    # 9. Compute component shortages (greedy heuristic: rank active quotes by reliability-adjusted unit cost)
     shortages = []
     for part_id, demand in sorted(bom_part_demand.items()):
         ship = shippable_qty.get(part_id, 0.0)
-        acute_gap = max(0.0, demand - ship)
+        committed = committed_by_part.get(part_id, 0.0)
+        effective_supply = ship + committed
+        acute_gap = max(0.0, demand - effective_supply)
         thresh = lower_thresh.get(part_id, 0.0)
-        buffer_gap = max(0.0, thresh - ship)
+        buffer_gap = max(0.0, thresh - effective_supply)
         target_gap = int(round(acute_gap))
         severity = "critical" if acute_gap > 0 else ("buffer" if buffer_gap > 0 else "healthy")
         if acute_gap <= 0 and buffer_gap <= 0:
@@ -285,20 +295,21 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
                 "severity": severity,
                 "openOrderDemand": int(round(demand)),
                 "fefoShippable": int(round(ship)),
+                "committedBackupUnits": int(round(committed)),
                 "expiringTooSoon": int(round(expiring_qty.get(part_id, 0.0))),
                 "alreadyExpired": int(round(expired_qty.get(part_id, 0.0))),
                 "lowerThreshold": int(round(thresh)),
                 "acuteShortfallUnits": int(round(acute_gap)),
                 "targetOrderUnits": target_gap,
                 "primaryUnitCostUSD": primary_unit_cost.get(part_id, 0.0),
-                "revenuePerUnitUSD": round(part_rev_per_unit.get(part_id, 0.0), 2),
+                "maxBasketPriceProxyUSD": round(part_rev_per_unit.get(part_id, 0.0), 2),
                 "impactedBaskets": part_baskets.get(part_id, []),
             }
         )
 
-    # Sort critical acute shortfalls first, then by revenue protected per unit
+    # Sort critical acute shortfalls first, then by non-additive exposure proxy
     shortages.sort(
-        key=lambda s: (0 if s["severity"] == "critical" else 1, -s["revenuePerUnitUSD"] * s["targetOrderUnits"])
+        key=lambda s: (0 if s["severity"] == "critical" else 1, -s["maxBasketPriceProxyUSD"] * s["targetOrderUnits"])
     )
 
     # 10. Greedy ROI-optimal split-order allocation under budget, lead-time, and moisture constraints
@@ -354,13 +365,12 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
             base_cost = round(qty * sh["primaryUnitCostUSD"], 2)
             premium = round(max(0.0, line_cost - base_cost), 2)
             effective_useful = min(qty, still_needed)
-            rev_saved = round(effective_useful * sh["revenuePerUnitUSD"], 2)
-            roi = round(rev_saved / line_cost, 2) if line_cost > 0 else 0.0
+            exposure_proxy = round(effective_useful * sh["maxBasketPriceProxyUSD"], 2)
 
             remaining_budget = round(remaining_budget - line_cost, 2)
             total_spend = round(total_spend + line_cost, 2)
             total_premium = round(total_premium + premium, 2)
-            total_rev_protected = round(total_rev_protected + rev_saved, 2)
+            total_rev_protected = round(total_rev_protected + exposure_proxy, 2)
             total_units_ordered += qty
             covered += effective_useful
 
@@ -374,13 +384,13 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
                     "backupSupplierName": q["backupSupplierName"],
                     "region": q["region"],
                     "orderQuantity": qty,
+                    "usefulUnitsCovered": effective_useful,
                     "unitPriceUSD": q["unitPriceUSD"],
                     "primaryUnitCostUSD": sh["primaryUnitCostUSD"],
                     "rushFreightUSD": q["rushFreightUSD"],
                     "totalCostUSD": line_cost,
                     "emergencyPremiumUSD": premium,
-                    "revenueProtectedUSD": rev_saved,
-                    "roiMultiple": roi,
+                    "affectedOrderExposureProxyUSD": exposure_proxy,
                     "leadTimeHours": q["leadTimeHours"],
                     "reliabilityPct": q["reliabilityPct"],
                     "moistureSafePack": q["moistureSafePack"],
@@ -399,6 +409,12 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
         if total_acute_shortfall > 0
         else 100.0
     )
+    max_selected_lead = max((r["leadTimeHours"] for r in recommendations), default=0)
+    avg_selected_lead = (
+        round(sum(r["leadTimeHours"] for r in recommendations) / len(recommendations), 1)
+        if recommendations
+        else 0.0
+    )
 
     return json.dumps(
         {
@@ -415,12 +431,19 @@ ClassMethod Optimize(budgetCapUSD As %Numeric = 8000, maxLeadHours As %Integer =
                 "totalEmergencySpendUSD": total_spend,
                 "remainingBudgetUSD": round(remaining_budget, 2),
                 "emergencyPremiumUSD": total_premium,
-                "revenueProtectedUSD": total_rev_protected,
-                "netMarginSavedUSD": round(total_rev_protected - total_spend, 2),
-                "overallRoiMultiple": round(total_rev_protected / total_spend, 2) if total_spend > 0 else 0.0,
+                "maxSelectedLeadHours": max_selected_lead,
+                "avgSelectedLeadHours": avg_selected_lead,
+                "affectedOrderExposureProxyUSD": total_rev_protected,
                 "acuteShortfallUnits": total_acute_shortfall,
                 "acuteShortfallCoveredUnits": acute_covered,
                 "acuteCoveragePct": coverage_pct,
+                "methodologyNote": (
+                    "Greedy heuristic ranking active simulated spot quotes (data/backup_supplier_offers.csv) "
+                    "by reliability-adjusted landed unit cost under budget, lead-time, MOQ, capacity, and "
+                    "moisture-safe constraints. Affected order exposure is a non-additive max-basket-price "
+                    "proxy per short part (may overlap across multi-part baskets), not realized revenue or ROI. "
+                    "Committing logs an internal BackupDecision and native SC.Data.Issue; no external supplier PO is issued."
+                ),
             },
             "shortages": shortages,
             "recommendations": recommendations,
@@ -457,7 +480,9 @@ ClassMethod CommitDecision(payloadJson As %String) As %String [ Language = pytho
         return json.dumps({"error": f"SpotQuote {quote_id} expired at {q.ExpiresAtUTC}"})
 
     total_cost = round(qty * float(q.UnitPriceUSD) + float(q.RushFreightUSD), 2)
-    rev_protected = round(float(data.get("revenueProtectedUSD") or 0), 2)
+    rev_protected = round(
+        float(data.get("affectedOrderExposureProxyUSD") or data.get("revenueProtectedUSD") or 0), 2
+    )
     dec_id = "SS-PO-" + uuid.uuid4().hex[:8].upper()
 
     # Log native SC.Data.Issue tracking the expedited backup PO

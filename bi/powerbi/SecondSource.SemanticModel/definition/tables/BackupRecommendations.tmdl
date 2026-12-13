@@ -31,6 +31,11 @@ table BackupRecommendations
 		summarizeBy: sum
 		sourceColumn: orderQuantity
 
+	column usefulUnitsCovered
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: usefulUnitsCovered
+
 	column totalCostUSD
 		dataType: double
 		summarizeBy: sum
@@ -41,15 +46,10 @@ table BackupRecommendations
 		summarizeBy: sum
 		sourceColumn: emergencyPremiumUSD
 
-	column revenueProtectedUSD
+	column affectedOrderExposureProxyUSD
 		dataType: double
 		summarizeBy: sum
-		sourceColumn: revenueProtectedUSD
-
-	column roiMultiple
-		dataType: double
-		summarizeBy: average
-		sourceColumn: roiMultiple
+		sourceColumn: affectedOrderExposureProxyUSD
 
 	column leadTimeHours
 		dataType: int64
@@ -61,8 +61,11 @@ table BackupRecommendations
 		summarizeBy: none
 		sourceColumn: moistureSafePack
 
-	measure 'Backup Plan ROI' = DIVIDE(SUM(BackupRecommendations[revenueProtectedUSD]), SUM(BackupRecommendations[totalCostUSD]), 0)
-		formatString: 0.00"x"
+	measure 'Useful Units Covered' = SUM(BackupRecommendations[usefulUnitsCovered])
+		formatString: #,0
+
+	measure 'Total Emergency Spend' = SUM(BackupRecommendations[totalCostUSD])
+		formatString: $#,0.00
 
 	partition BackupRecommendations = m
 		mode: import
@@ -70,7 +73,7 @@ table BackupRecommendations
 			let
 				Source = Json.Document(Web.Contents("http://127.0.0.1:8096/api/bi/recommendations")),
 				AsTable = Table.FromList(Source, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
-				Expanded = Table.ExpandRecordColumn(AsTable, "Column1", {"quoteId", "productId", "productName", "backupSupplierName", "region", "orderQuantity", "totalCostUSD", "emergencyPremiumUSD", "revenueProtectedUSD", "roiMultiple", "leadTimeHours", "moistureSafePack"}),
-				Typed = Table.TransformColumnTypes(Expanded, {{"quoteId", type text}, {"productId", type text}, {"productName", type text}, {"backupSupplierName", type text}, {"region", type text}, {"orderQuantity", Int64.Type}, {"totalCostUSD", type number}, {"emergencyPremiumUSD", type number}, {"revenueProtectedUSD", type number}, {"roiMultiple", type number}, {"leadTimeHours", Int64.Type}, {"moistureSafePack", type logical}})
+				Expanded = Table.ExpandRecordColumn(AsTable, "Column1", {"quoteId", "productId", "productName", "backupSupplierName", "region", "orderQuantity", "usefulUnitsCovered", "totalCostUSD", "emergencyPremiumUSD", "affectedOrderExposureProxyUSD", "leadTimeHours", "moistureSafePack"}),
+				Typed = Table.TransformColumnTypes(Expanded, {{"quoteId", type text}, {"productId", type text}, {"productName", type text}, {"backupSupplierName", type text}, {"region", type text}, {"orderQuantity", Int64.Type}, {"usefulUnitsCovered", Int64.Type}, {"totalCostUSD", type number}, {"emergencyPremiumUSD", type number}, {"affectedOrderExposureProxyUSD", type number}, {"leadTimeHours", Int64.Type}, {"moistureSafePack", type logical}})
 			in
 				Typed

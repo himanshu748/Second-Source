@@ -53,9 +53,9 @@
         <span class="kpi-sub" id="kpi-humidity-sub">Peak RH · SC.Data.Issue</span>
       </article>
       <article class="kpi-card kpi-good">
-        <span class="kpi-label">Backup Plan ROI</span>
-        <strong class="kpi-value" id="kpi-roi">--x</strong>
-        <span class="kpi-sub" id="kpi-roi-sub">Revenue protected / spend</span>
+        <span class="kpi-label">Acute Shortfall Covered</span>
+        <strong class="kpi-value" id="kpi-roi">--%</strong>
+        <span class="kpi-sub" id="kpi-roi-sub">Useful units · spend · lead time</span>
       </article>
     </section>
 
@@ -75,7 +75,7 @@
         <div class="card-header">
           <div>
             <h2>Emergency Backup Supplier Decision Optimizer</h2>
-            <p class="muted">Embedded Python solver inside IRIS (<code>SecondSource.Engine.Optimizer</code>) balancing FEFO shortfalls, BOM basket revenue, rush freight, MOQs, and moisture-safe packaging.</p>
+            <p class="muted">Greedy Embedded Python heuristic inside IRIS (<code>SecondSource.Engine.Optimizer</code>) ranking simulated backup spot quotes (<code>data/backup_supplier_offers.csv</code>) by reliability-adjusted landed unit cost under budget, lead-time, MOQ, capacity, and moisture-safe packaging filters. Committing logs an internal <code>BackupDecision</code> and native <code>SC.Data.Issue</code> — no external supplier PO is issued.</p>
           </div>
           <button id="btn-run-opt" class="btn btn-primary">Re-Optimize Plan</button>
         </div>
@@ -103,18 +103,18 @@
 
       <div class="two-col">
         <div class="card">
-          <h3>Recommended Split Backup Purchase Orders</h3>
-          <p class="muted">Ranked by unblocked gift basket revenue per emergency dollar spent.</p>
+          <h3>Recommended Split Backup Purchase Orders (Simulated)</h3>
+          <p class="muted">Greedy split allocation prioritizing acute shortfall units covered, landed cost, and lead-time hours. Exposure proxy uses max basket price per short part and may overlap across multi-part baskets.</p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Part</th>
                   <th>Backup Vendor</th>
-                  <th>Qty</th>
+                  <th>Order / Useful Qty</th>
                   <th>Landed Cost</th>
-                  <th>Rev Protected</th>
-                  <th>ROI</th>
+                  <th>Cost Premium</th>
+                  <th>Exposure Proxy</th>
                   <th>ETA</th>
                   <th>Action</th>
                 </tr>

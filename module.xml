@@ -8,7 +8,7 @@
       <Packaging>module</Packaging>
       <SourcesRoot>iris</SourcesRoot>
       <Resource Name="SecondSource.PKG"/>
-      <CSPApplication
+      <WebApplication
         Url="/secondsource"
         DispatchClass="SecondSource.Api"
         MatchRoles=":%All"
@@ -17,9 +17,7 @@
         Recurse="1"
         UseCookies="2"
         CookiePath="/secondsource"/>
-      <Invokes>
-        <Invoke Class="SecondSource.Transient.PurgeTask" Method="EnsureScheduled"/>
-      </Invokes>
+      <Invoke Class="SecondSource.Transient.PurgeTask" Method="EnsureScheduled"/>
     </Module>
   </Document>
 </Export>

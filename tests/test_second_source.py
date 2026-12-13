@@ -84,7 +84,10 @@ class TestSecondSourceLive(unittest.TestCase):
         st, opt_wide = http_json("/api/optimize?budget=8000&maxLeadHours=48&requireMoistureSafe=0")
         self.assertEqual(st, 200)
         self.assertGreater(opt_wide["summary"]["recommendationsCount"], 0)
-        self.assertGreater(opt_wide["summary"]["revenueProtectedUSD"], opt_wide["summary"]["totalEmergencySpendUSD"])
+        self.assertGreater(opt_wide["summary"]["acuteShortfallCoveredUnits"], 0)
+        self.assertGreater(opt_wide["summary"]["maxSelectedLeadHours"], 0)
+        self.assertGreater(opt_wide["summary"]["affectedOrderExposureProxyUSD"], 0)
+        self.assertIn("methodologyNote", opt_wide["summary"])
         self.assertGreater(opt_wide["summary"]["acuteCoveragePct"], 50.0)
 
         # Tighter budget must reduce spend
@@ -94,21 +97,25 @@ class TestSecondSourceLive(unittest.TestCase):
             if rec["productId"] in ("PART001", "PART003", "PART004", "PART005", "PART006"):
                 self.assertTrue(rec["moistureSafePack"])
 
-        # Commit first recommendation and verify persistence + SC.Data.Issue trail
+        # Commit first recommendation and verify persistence + SC.Data.Issue trail + reduced shortfall
         first = opt_wide["recommendations"][0]
+        before_shortfall = opt_wide["summary"]["acuteShortfallUnits"]
         st_c, dec = http_json(
             "/api/decisions",
             method="POST",
             body={
                 "quoteId": first["quoteId"],
                 "orderQuantity": first["orderQuantity"],
-                "revenueProtectedUSD": first["revenueProtectedUSD"],
+                "affectedOrderExposureProxyUSD": first["affectedOrderExposureProxyUSD"],
                 "notes": "Automated E2E verification commit",
             },
         )
         self.assertEqual(st_c, 201)
         self.assertTrue(dec["decisionId"].startswith("SS-PO-"))
         self.assertTrue(dec["linkedIssueId"].startswith("SS-BACKUP-"))
+
+        _, opt_after = http_json("/api/optimize?budget=8000&maxLeadHours=48&requireMoistureSafe=0")
+        self.assertLess(opt_after["summary"]["acuteShortfallUnits"], before_shortfall)
 
     def test_06_community_idea_dpi_i_393_transient_ttl(self) -> None:
         st_s, status = http_json("/api/transient/status")
@@ -149,6 +156,8 @@ class TestSecondSourceLive(unittest.TestCase):
             self.assertTrue(jf.is_file(), f"Missing PBIP file: {jf}")
             parsed = json.loads(jf.read_text(encoding="utf-8"))
             self.assertIn("$schema", parsed, f"Missing $schema in {jf}")
+            if jf.name == "report.json":
+                self.assertEqual(parsed.get("layoutOptimization"), "None")
 
         # Verify every Power Query M endpoint in TMDL tables returns live matching columns
         tmdl_dir = pbip_root / "SecondSource.SemanticModel" / "definition" / "tables"

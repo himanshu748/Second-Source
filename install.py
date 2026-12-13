@@ -57,12 +57,12 @@ def ensure_env() -> str:
 
 def main() -> None:
     os.chdir(ROOT)
-    print("1/5 Ensuring official CrunchCo dataset (SHA-256 verified)...", flush=True)
+    print("1/6 Ensuring official CrunchCo dataset (SHA-256 verified)...", flush=True)
     ensure_dataset()
 
     password = ensure_env()
 
-    print("2/5 Starting InterSystems SCO CE 2026.1-1.7.3 container...", flush=True)
+    print("2/6 Starting InterSystems SCO CE 2026.1-1.7.3 container...", flush=True)
     subprocess.run(COMPOSE + ["up", "-d", "sco"], check=True)
 
     for _ in range(90):
@@ -75,17 +75,49 @@ def main() -> None:
     else:
         raise RuntimeError("SCO production did not become ready in time. Check `docker compose logs sco`.")
 
-    print("3/5 Compiling Second-Source IRIS classes, loading SCO tables, building DeepSee cubes...", flush=True)
+    print("3/6 Installing InterSystems Package Manager (IPM/ZPM) if absent...", flush=True)
+    ipm_check = iris_session(
+        "%SYS", 'write "IPM=",##class(%Dictionary.CompiledClass).%ExistsId("%IPM.Main"),!'
+    )
+    if "IPM=1" not in ipm_check:
+        subprocess.run(
+            COMPOSE
+            + [
+                "exec",
+                "-T",
+                "sco",
+                "python3",
+                "-c",
+                'import urllib.request; urllib.request.urlretrieve("https://pm.community.intersystems.com/packages/zpm/latest/installer", "/tmp/ipm.xml")',
+            ],
+            check=True,
+        )
+        run_iris_steps(
+            "%SYS",
+            [
+                'set sc=$system.OBJ.Load("/tmp/ipm.xml","ck")',
+            ],
+            password,
+        )
+    ipm_map = iris_session("%SYS", 'zpm "enable -map -globally"')
+    if "ERROR" in ipm_map.upper():
+        raise RuntimeError(f"IPM global mapping failed:\n{ipm_map}")
+
+    print("4/6 Loading & activating second-source IPM module (zpm \"load /secondsource -v\")...", flush=True)
+    ipm_load = iris_session("SC", 'zpm "load /secondsource -v"\nzpm "list"')
+    if "Activate SUCCESS" not in ipm_load or "second-source" not in ipm_load:
+        raise RuntimeError(f"IPM load/activation failed:\n{ipm_load}")
+
+    print("5/6 Loading native SCO tables, custom backup quotes, and building DeepSee cubes...", flush=True)
     run_iris_steps(
         "SC",
         [
-            'set sc=$system.OBJ.LoadDir("/secondsource/iris","ck",,1)',
             'set sc=##class(SecondSource.Setup).Install()',
         ],
         password,
     )
 
-    print("4/5 Registering IRIS REST web app (/secondsource) and service user...", flush=True)
+    print("6/6 Ensuring service user, registering native SCO Business KPIs, and launching console...", flush=True)
     run_iris_steps(
         "%SYS",
         [
@@ -97,8 +129,6 @@ def main() -> None:
         ],
         password,
     )
-
-    print("5/5 Registering native SCO Business KPIs and launching Second-Source console...", flush=True)
     subprocess.run(COMPOSE + ["run", "--rm", "--no-deps", "desk", "bootstrap"], check=True)
     subprocess.run(COMPOSE + ["up", "-d", "--no-deps", "--force-recreate", "desk"], check=True)
 

@@ -1,8 +1,8 @@
 # Second-Source
 
-**Emergency Backup Procurement & Supplier-Switching Optimizer on InterSystems Supply Chain Orchestrator (SCO CE 2026.1-1.7.3)**
+## TL;DR
 
-Built for the InterSystems Programming Contest — *Holiday Rush: Supply Chain* (CrunchCo Foods, Harrisburg PA). While primary suppliers stall (Prairie Crunch Snacks at 57.3% on-time, Golden Oven Bakery at 60.1% on-time), 56.7% of on-hand inventory is expired or expires within the 3-week shelf-life floor, and a winter storm pushes warehouse humidity to 91.0%, **Second-Source** turns native SCO data into an executable Monday-morning emergency procurement plan that protects **$50,011.39** in holiday gift-box revenue at **7.48x ROI** under an $8,000 spot-buy cap.
+**Second-Source** is an emergency backup procurement and supplier-switching console on **InterSystems Supply Chain Orchestrator CE (`2026.1-1.7.3`)** for CrunchCo Foods (Harrisburg, PA). On Monday morning (`2026-12-11`), two primary suppliers are below 65% on-time (Prairie Crunch Snacks 57.3%, Golden Oven Bakery 60.1%), 56.7% of on-hand inventory is expired or within the 21-day shelf-life floor, and a winter storm pushes warehouse humidity to 91.0%. Second-Source loads all 17 official CrunchCo CSVs into native `SC_Data.*` tables, installs via **IPM (`zpm`)**, runs an Embedded Python greedy allocation heuristic over 24 simulated backup spot quotes (`data/backup_supplier_offers.csv`), covers **100% of acute component shortfalls (1,090 / 1,090 units)** for **$6,686.30** (+$1,726.30 premium over primary unit cost, max **36h** lead time under an $8,000 cap), and implements InterSystems Community Idea **`DPI-I-393` (Transient Data)** with configurable TTL rules and scheduled 15-minute purging.
 
 ## Contest Tasks Delivered
 
@@ -10,22 +10,28 @@ Built for the InterSystems Programming Contest — *Holiday Rush: Supply Chain* 
 | --- | --- |
 | **1. Supplier Performance KPI** | Native `SC.Data.PurchaseOrder` / `SC.Data.SupplyShipment` facts (`SecondSource.Data.SupplierReceiptFact`), DeepSee cube `SecondSourceSupplierReliability`, and 5 registered native SCO Business KPIs (`iris/kpi-definitions.json`). |
 | **2. Next-Expiring Lot API (FEFO)** | IRIS REST API `GET /secondsource/lots/next-expiring/:item` (proxied at `/api/lots/next-expiring/:item`) querying native `SC.Data.ProductInventory` with configurable `asOf` (`2026-12-11`) and `minShelfDays` (`21`), returning the earliest shippable lot plus skipped too-soon and expired lots. |
-| **3. Humidity Alerts** | Interoperability Business Service `SecondSource.Integration.WeatherService` registered in `SC.Core.BP.SCDefaultProduction`; polls Open-Meteo for `LOC-WARE-001` (`40.26407, -76.79541`) with winter-storm fallback (`data/harrisburg_humidity_fallback.json`), writes transient `SecondSource.Data.HumidityReading` rows (12h TTL), rebuilds `SecondSourceHumidityRisk` cube, and raises/updates a native `SC.Data.Issue` (`SS-HUMIDITY-LOC-WARE-001`) with `issueData` safely bounded under SCO's 512-character limit. |
-| **4. Warehouse Dashboard + Emergency Procurement Optimizer** | Interactive console (`web/`) backed by Embedded Python `SecondSource.Engine.Optimizer`: computes open sales-order BOM demand vs FEFO-shippable stock, ranks 24 custom backup supplier spot quotes (`data/backup_supplier_offers.csv`) under budget, lead-time, MOQ, capacity, and moisture-safe packaging constraints, and commits approved backup POs into `SecondSource.Data.BackupDecision` + native `SC.Data.Issue` (`status="workflow action triggered"`). |
+| **3. Humidity Alerts** | Interoperability Business Service `SecondSource.Integration.WeatherService` registered in `SC.Core.BP.SCDefaultProduction` (`CallInterval=3600`s to respect Open-Meteo's free quota); polls Open-Meteo for `LOC-WARE-001` (`40.26407, -76.79541`) from the current UTC hour forward with winter-storm fallback (`data/harrisburg_humidity_fallback.json`), writes transient `SecondSource.Data.HumidityReading` rows (12h TTL), rebuilds `SecondSourceHumidityRisk`, and opens/updates/closes native `SC.Data.Issue` (`SS-HUMIDITY-LOC-WARE-001`) with `issueData` bounded under SCO's 512-character limit. |
+| **4. Warehouse Dashboard + Emergency Backup Optimizer** | Interactive console (`web/`) backed by Embedded Python `SecondSource.Engine.Optimizer`: computes open sales-order BOM demand vs FEFO-shippable stock plus already-committed decisions, runs a greedy heuristic over 24 simulated backup spot quotes (`data/backup_supplier_offers.csv`), and logs approved decisions into `SecondSource.Data.BackupDecision` + native `SC.Data.Issue` (`status="workflow action triggered"`). |
+
+## Optimizer Methodology & Assumptions
+
+- **Greedy heuristic**: Shortages are ordered with critical acute shortfalls first, then by exposure proxy. For each short part, active (unexpired) spot quotes matching the max lead-time and moisture-safe packaging constraints are ranked by reliability-adjusted landed unit cost `(unitPriceUSD + rushFreightUSD / estQty) / (reliabilityPct / 100)` and allocated greedily within the remaining budget cap, MOQ, and vendor capacity.
+- **Simulated backup dataset**: `data/backup_supplier_offers.csv` contains 24 synthetic emergency spot quotes created for this contest entry.
+- **Exposure proxy (non-additive)**: `affectedOrderExposureProxyUSD` multiplies useful covered units by the maximum gift-basket unit price containing that part. Because multiple short components can appear in the same gift basket, this figure is an upper-bound **proxy** (may double-count across parts), not additive protected revenue or realized ROI. Primary operational metrics foregrounded in the UI and Power BI model are **acute shortfall units covered**, **total emergency spend / cost premium**, and **lead-time hours**.
+- **No external PO issued**: Clicking **Log Decision** (`POST /api/decisions`) persists an internal `SecondSource.Data.BackupDecision` and native `SC.Data.Issue` audit record in IRIS and deducts those units from remaining shortfalls; no real external supplier purchase order is transmitted.
 
 ## Architecture
 
-- **InterSystems SCO CE (`sco` container)**: Official `containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3` running in namespace `SC` with an explicit IRIS production-readiness healthcheck (`Ens.Director.IsProductionRunning()`).
+- **InterSystems SCO CE (`sco` container)**: Official `containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3` in namespace `SC` with an explicit IRIS production-readiness healthcheck (`Ens.Director.IsProductionRunning()`).
+  - **IPM Packaging (`module.xml`)**: Root `module.xml` (`second-source` v1.0.0, `<SourcesRoot>iris</SourcesRoot>`, `<Resource Name="SecondSource.PKG"/>`, `<WebApplication Url="/secondsource" .../>`, `<Invoke Class="SecondSource.Transient.PurgeTask" Method="EnsureScheduled"/>`).
   - **Native SCO Tables**: All 17 official CrunchCo CSVs downloaded on install via `fetch_dataset.py` (SHA-256 verified against `isc-chlangle/sc-developer-contest-setup` commit `0d839e1ef5915e6890657341d14586da55e49bfe`) and loaded into `SC_Data.*`.
-  - **Custom Dataset**: `data/backup_supplier_offers.csv` (24 emergency spot quotes) loaded into transient `SecondSource.Data.SpotQuote`.
   - **DeepSee Cubes**: `SecondSourceSupplierReliability`, `SecondSourceWarehouseHealth`, `SecondSourceHumidityRisk`.
   - **Native SCO Business KPIs**: `SecondSourceSupplierOnTimePct`, `SecondSourceSupplierAvgLateDays`, `SecondSourceOpenRiskValueUSD`, `SecondSourceProductRevenueUSD`, `SecondSourceHumidityRiskHours`.
-  - **Community Idea `DPI-I-393` (Transient Data)**: Reusable `SecondSource.Transient.Persistent` base class with configurable TTL rules (`24h`, `12h`, `1h:10m`, `15s`, etc.), automatic UTC expiration calculation in `%OnBeforeSave`, and `SecondSource.Transient.PurgeTask` scheduled every 15 minutes in `%SYS.Task`.
-  - **IRIS REST API**: `/secondsource/*` dispatched by `SecondSource.Api` (`health`, `overview`, `lots/next-expiring/:item`, `optimize`, `decisions`, `weather/refresh`, `transient/*`, and 5 `/bi/*` feeds).
-- **Web Console & API Proxy (`desk` container)**: Serves the responsive frontend (`web/index.html`, `web/app.js`, `web/styles.css`) on `http://127.0.0.1:8096`, registers native SCO KPIs on bootstrap, proxies `/api/*` to `/secondsource/*`, and includes an explicit HTTP `/api/health` Docker healthcheck.
-- **Power BI Desktop Project (`bi/powerbi/SecondSource.pbip`)**: Native PBIP + TMDL semantic model + PBIR report sourcing the 5 live `/api/bi/*` JSON endpoints via Power Query `Web.Contents`.
+  - **Community Idea `DPI-I-393` (Transient Data)**: Reusable `SecondSource.Transient.Persistent` base class with configurable TTL rules (`24h`, `12h`, `1h:10m`, `15s`), automatic `%OnBeforeSave` UTC expiration calculation, and `SecondSource.Transient.PurgeTask` scheduled every 15 minutes in `%SYS.Task`.
+- **Web Console & API Proxy (`desk` container)**: Serves `web/` on `http://127.0.0.1:8096`, registers native SCO Business KPIs on bootstrap, proxies `/api/*` to `/secondsource/*`, and exposes an explicit HTTP `/api/health` Docker healthcheck.
+- **Power BI Desktop Project (`bi/powerbi/SecondSource.pbip`)**: Native PBIP + TMDL semantic model (5 tables verified with Microsoft Analysis Services TOM) + PBIR report (`layoutOptimization: "None"`) sourcing the 5 live `/api/bi/*` endpoints via Power Query `Web.Contents`.
 
-## Quick Start (Clean Install)
+## Quick Start (Clean Install via IPM)
 
 Prerequisites: Docker with Compose v2, Python 3.10+.
 
@@ -34,10 +40,33 @@ python3 install.py
 ```
 
 `install.py` performs a clean end-to-end setup:
-1. Downloads and SHA-256 verifies all 17 official CrunchCo CSV files into `dataset/` (gitignored).
-2. Generates a local `.env` with credentials if absent and starts `sco` (`containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3`).
-3. Loads and compiles all 14 IRIS classes and 3 DeepSee cubes, loads native `SC_Data.*` tables + custom backup quotes, builds cubes, registers `SecondSource Weather Service` in `SC.Core.BP.SCDefaultProduction`, and schedules the `DPI-I-393` purge task.
-4. Registers `/secondsource` REST web application and service user, registers the 5 native SCO Business KPIs, and starts `desk` on `http://127.0.0.1:8096`.
+1. Downloads and SHA-256 verifies all 17 official CrunchCo CSVs into `dataset/` (gitignored).
+2. Generates local `.env` credentials if absent and starts `sco` (`containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3`).
+3. Installs official InterSystems Package Manager (`IPM`/`zpm`) in `%SYS` if absent and maps it globally (`zpm "enable -map -globally"`).
+4. Loads and activates `second-source` in namespace `SC` via `zpm "load /secondsource -v"` and verifies `zpm "list"`.
+5. Runs `SecondSource.Setup.Install()` to load native `SC_Data.*` tables + custom backup quotes, build all 3 DeepSee cubes, configure `SecondSource Weather Service` (`CallInterval=3600`), and schedule the `DPI-I-393` purge task.
+6. Registers the 5 native SCO Business KPIs and launches `desk` at `http://127.0.0.1:8096`.
+
+### IPM Verification Steps
+
+Verify the installed module in `SC`:
+```bash
+docker compose exec -T sco iris session IRIS -U SC <<'EOF'
+zpm "list"
+halt
+EOF
+```
+Expected output includes `second-source 1.0.0`.
+
+Package and load from a `.tgz` archive locally (public Open Exchange registry submission is separate):
+```bash
+docker compose exec -T sco iris session IRIS -U SC <<'EOF'
+zpm "package second-source -path /tmp/second-source-1.0.0"
+zpm "load /tmp/second-source-1.0.0.tgz"
+zpm "list"
+halt
+EOF
+```
 
 ### Automated Verification
 
@@ -45,50 +74,35 @@ python3 install.py
 python3 -m unittest tests/test_second_source.py -v
 ```
 
-Verifies `/api/health` and UI, Task 1 supplier KPIs + SCO BI definitions, Task 2 FEFO next-expiring lot logic, Task 3 humidity ingestion + native `SC.Data.Issue` creation, Task 4 Embedded Python optimizer + decision commit, `DPI-I-393` transient TTL creation + expiration purge, and Power BI PBIP JSON schemas + live `/api/bi/*` endpoint column alignment.
+Verifies `/api/health` and UI, Task 1 supplier KPIs + SCO BI definitions, Task 2 FEFO next-expiring lot logic, Task 3 humidity ingestion + native `SC.Data.Issue`, Task 4 Embedded Python optimizer + decision commit + shortfall reduction, `DPI-I-393` transient TTL creation + expiration purge, and Power BI PBIP/PBIR JSON schemas + live `/api/bi/*` column alignment.
 
 ## Key API Endpoints
 
 ```bash
-# Task 1 & 4: Full warehouse overview (suppliers, FEFO health, revenue, humidity, issues, decisions)
 curl -s http://127.0.0.1:8096/api/overview | jq '.kpis'
-
-# Task 2: Next-expiring shippable lot (FEFO, 21-day shelf-life floor as of 2026-12-11)
-curl -s "http://127.0.0.1:8096/api/lots/next-expiring/PART001?asOf=2026-12-11&minShelfDays=21" | jq
-
-# Task 3: Refresh Harrisburg warehouse humidity forecast & native SC.Data.Issue
+curl -s "http://127.0.0.1:8096/api/lots/next-expiring/PART004?asOf=2026-12-11&minShelfDays=21" | jq
 curl -s -X POST "http://127.0.0.1:8096/api/weather/refresh?threshold=75&simulateSpike=1" | jq
-
-# Task 4: Run Embedded Python emergency backup procurement optimizer
-curl -s "http://127.0.0.1:8096/api/optimize?budget=8000&maxLeadHours=48&moistureSafe=0" | jq '.summary'
-
-# Community Idea DPI-I-393: Inspect transient TTL status, create a short-TTL flash quote, and purge expired rows
+curl -s "http://127.0.0.1:8096/api/optimize?budget=8000&maxLeadHours=48&requireMoistureSafe=0" | jq '.summary'
 curl -s http://127.0.0.1:8096/api/transient/status | jq
-curl -s -X POST "http://127.0.0.1:8096/api/transient/demo-quote?rule=15s" | jq
-curl -s -X POST http://127.0.0.1:8096/api/transient/purge | jq
 ```
 
 ## Power BI Desktop (`bi/powerbi/SecondSource.pbip`)
 
 Open `bi/powerbi/SecondSource.pbip` in Power BI Desktop on Windows while Second-Source is running on `http://127.0.0.1:8096` and click **Refresh** to load live data from `/api/bi/suppliers`, `/api/bi/recommendations`, `/api/bi/fefo-inventory`, `/api/bi/product-revenue`, and `/api/bi/humidity`.
 
-> **Verification note**: All PBIP/PBISM/PBIR JSON schemas, TMDL table definitions, and live `/api/bi/*` column contracts are validated automatically in `tests/test_second_source.py`. Power BI Desktop GUI rendering was **not** executed on Linux.
+> **Verification note**: All PBIP/PBISM/PBIR JSON schemas, TMDL table definitions (loaded with Microsoft Analysis Services TOM), and live `/api/bi/*` column contracts are validated automatically in `tests/test_second_source.py`. Power BI Desktop GUI rendering was **not** executed on Linux.
 
-## IPM Packaging (`module.xml`)
-
-`module.xml` at repository root defines the `second-source` ZPM/IPM module (`<Packaging>module</Packaging>`, `<SourcesRoot>iris</SourcesRoot>`, `<Resource Name="SecondSource.PKG"/>`, `/secondsource` CSP REST application, and `SecondSource.Transient.PurgeTask.EnsureScheduled` invoke).
-
-## Technology Bonuses
+## Bonus Table
 
 | Bonus Title | Proof | Added |
 | --- | --- | --- |
-| Build Your Own Dataset | `data/backup_supplier_offers.csv` (24 custom emergency backup supplier spot quotes with unit cost, rush freight, MOQ, capacity, lead time, reliability, moisture-safe packaging, and TTL rules) loaded into `SecondSource.Data.SpotQuote` and used by the optimizer, UI, and Power BI feeds. | Yes |
-| Business Intelligence Visualization | `bi/powerbi/SecondSource.pbip` — Power BI Desktop PBIP project with 5 TMDL semantic model tables sourcing live `/api/bi/*` endpoints via Power Query `Web.Contents` plus PBIR report definition. JSON schemas and live endpoint columns verified in `tests/test_second_source.py`; Power BI Desktop rendering unverified on Linux. | Yes |
-| Embedded Python | `[ Language = python ]` methods running inside IRIS in `iris/SecondSource/Engine/Optimizer.cls`, `iris/SecondSource/Integration/WeatherService.cls`, `iris/SecondSource/Transient/Persistent.cls`, `iris/SecondSource/Setup.cls`, and `iris/SecondSource/Api.cls`. | Yes |
-| Docker Container Usage | `compose.yaml` orchestrating official `containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3` (`sco` + `desk`) with explicit IRIS production-readiness and HTTP `/api/health` healthchecks, plus `install.py` clean setup. | Yes |
-| IPM Package Deployment | Root `module.xml` (`second-source` v1.0.0, `<SourcesRoot>iris</SourcesRoot>`, `SecondSource.PKG`, `/secondsource` REST CSPApplication, and scheduled purge invoke). | Yes |
-| Online Demo | Pending verification of public read-only Monday snapshot URL. | |
-| Implement an InterSystems Community Idea | Implements `DPI-I-393` ("Transient data", https://ideas.intersystems.com/ideas/DPI-I-393): reusable `SecondSource.Transient.Persistent` base class with configurable TTL rules (`24h`, `12h`, `1h:10m`, `15s`), automatic `%OnBeforeSave` expiration timestamps, scheduled `SecondSource.Transient.PurgeTask` (every 15 min), and verified expiration/purge test (`test_06_community_idea_dpi_i_393_transient_ttl`). | Yes |
+| Build Your Own Dataset | `data/backup_supplier_offers.csv` (24 simulated emergency backup supplier spot quotes with unit cost, rush freight, MOQ, capacity, lead time, reliability, moisture-safe packaging, and TTL rules) loaded into `SecondSource.Data.SpotQuote` and consumed by the optimizer, UI, and Power BI feeds. | + |
+| Business Intelligence Visualization | `bi/powerbi/SecondSource.pbip` — Power BI Desktop PBIP project with 5 TMDL semantic model tables (TOM-verified) sourcing live `/api/bi/*` endpoints via Power Query `Web.Contents` plus PBIR report (`layoutOptimization: "None"`). Schemas and live columns verified in `tests/test_second_source.py`; Power BI Desktop GUI rendering unverified on Linux. | + |
+| Embedded Python | `[ Language = python ]` methods executing inside IRIS in `iris/SecondSource/Engine/Optimizer.cls`, `iris/SecondSource/Integration/WeatherService.cls`, `iris/SecondSource/Transient/Persistent.cls`, `iris/SecondSource/Setup.cls`, and `iris/SecondSource/Api.cls`. | + |
+| Docker Container Usage | `compose.yaml` orchestrating official `containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3` (`sco` + `desk`) with explicit IRIS production-readiness and HTTP `/api/health` healthchecks, plus `install.py` clean setup. | + |
+| IPM Package Deployment | Root `module.xml` (`second-source` v1.0.0, `<SourcesRoot>iris</SourcesRoot>`, `SecondSource.PKG`, `<WebApplication Url="/secondsource" .../>`, `<Invoke>` purge task), installed and activated via `zpm "load /secondsource -v"` in `install.py` and verified with `zpm "list"` and `zpm "package second-source -path /tmp/second-source-1.0.0"` (public Open Exchange registry separate). | + |
+| Online Demo | Pending verification of public `gh-pages` read-only Monday snapshot URL. | |
+| Implement an InterSystems Community Idea | Implements `DPI-I-393` ("Transient data", https://ideas.intersystems.com/ideas/DPI-I-393): reusable `SecondSource.Transient.Persistent` base class with configurable TTL rules (`24h`, `12h`, `1h:10m`, `15s`), automatic `%OnBeforeSave` UTC expiration timestamps, scheduled `SecondSource.Transient.PurgeTask` (every 15 min), and verified expiration/purge test (`test_06_community_idea_dpi_i_393_transient_ttl`). | + |
 | Find a Bug in Supply Chain Orchestrator | | |
 | Complete the Survey | | |
 | First Article | | |
