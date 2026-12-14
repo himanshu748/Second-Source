@@ -53,12 +53,21 @@ python3 install.py
 `install.py` performs a clean end-to-end setup:
 1. Downloads and SHA-256 verifies all 17 official CrunchCo CSVs into `dataset/` (gitignored).
 2. Generates local `.env` credentials if absent and starts `sco` (`containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3`).
-3. Installs official InterSystems Package Manager (`IPM`/`zpm`) in `%SYS` if absent and maps it globally (`zpm "enable -map -globally"`).
+3. Downloads the pinned IPM 0.10.11 installer on the host (SHA-256 verified), copies it into the container and installs it in `%SYS` if absent and maps it globally (`zpm "enable -map -globally"`).
 4. Loads and activates `second-source` in namespace `SC` via `zpm "load /secondsource -v"` and verifies `zpm "list"`.
 5. Runs `SecondSource.Setup.Install()` to load native `SC_Data.*` tables + custom backup quotes, build all 3 DeepSee cubes, configure `SecondSource Weather Service` (`CallInterval=3600`), and schedule the `DPI-I-393` purge task.
 6. Registers the 5 native SCO Business KPIs and launches `desk` at `http://127.0.0.1:8096`.
 
 ### IPM Verification Steps
+
+**From the public IPM registry.** `second-source` 1.0.0 is published on the InterSystems package registry ([pm.community.intersystems.com/packages/second-source](https://pm.community.intersystems.com/packages/second-source), linked from [Open Exchange](https://openexchange.intersystems.com/package/Second-Source)). On any SCO instance with IPM and internet access, in the SC namespace:
+
+```
+SC> zpm "install second-source"
+SC> zpm "list"
+```
+
+Installation succeeded when the output shows `Activate SUCCESS` and `zpm "list"` lists `second-source 1.0.0`. The registry archive was checked on Dec 14, 2026: loaded on a fresh SCO CE `2026.1-1.7.3` container with IPM 0.10.11, it reached `Activate SUCCESS` and `zpm "list"` showed `second-source 1.0.0`.
 
 Verify the installed module in `SC`:
 ```bash
@@ -114,7 +123,7 @@ Open `bi/powerbi/SecondSource.pbip` in Power BI Desktop on Windows while Second-
 | Business Intelligence Visualization | [Power BI project](bi/powerbi/SecondSource.pbip) with five SCO feeds, supplier performance and backup spend charts, and an interactive order table. [Desktop verification](bi/powerbi/README.md#verification-note) covers refresh, rendering and supplier filtering on Windows using captured SCO responses. | + |
 | Embedded Python | `[ Language = python ]` methods executing inside IRIS in `iris/SecondSource/Engine/Optimizer.cls`, `iris/SecondSource/Integration/WeatherService.cls`, `iris/SecondSource/Transient/Persistent.cls`, `iris/SecondSource/Setup.cls`, and `iris/SecondSource/Api.cls`. | + |
 | Docker Container Usage | `compose.yaml` orchestrating official `containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3` (`sco` + `desk`) with explicit IRIS production-readiness and HTTP `/api/health` healthchecks, plus `install.py` clean setup. | + |
-| IPM Package Deployment | Root `module.xml` (`second-source` v1.0.0, `<SourcesRoot>iris</SourcesRoot>`, `SecondSource.PKG`, `<WebApplication Url="/secondsource" .../>`, `<Invoke>` purge task), installed and activated via `zpm "load /secondsource -v"` in `install.py`, verified with `zpm "list"`, packaged as [second-source-1.0.0.tgz](https://himanshu748.github.io/Second-Source/second-source-1.0.0.tgz) ([SHA256SUMS.txt](https://himanshu748.github.io/Second-Source/SHA256SUMS.txt)) for `zpm "load /tmp/second-source-1.0.0.tgz"` (public Open Exchange registry separate). | + |
+| IPM Package Deployment | Published on the public IPM registry as [`second-source` 1.0.0](https://pm.community.intersystems.com/packages/second-source): `zpm "install second-source"` then `zpm "list"` ([install and verify](#ipm-verification-steps)). Registry archive checked on a fresh SCO CE instance (`Activate SUCCESS`). Offline copy: [second-source-1.0.0.tgz](https://himanshu748.github.io/Second-Source/second-source-1.0.0.tgz). | + |
 | Online Demo | Live verified read-only interactive Monday rehearsal snapshot on GitHub Pages: [https://himanshu748.github.io/Second-Source/](https://himanshu748.github.io/Second-Source/) (real frontend + exported SCO CE `snapshot.json`, interactive optimizer/FEFO/KPIs, explicit replay-only labels and [CONTEST_DATASET_NOTICE.txt](https://himanshu748.github.io/Second-Source/CONTEST_DATASET_NOTICE.txt)). | + |
 | Implement an InterSystems Community Idea | Implements `DPI-I-393` ("Transient data", https://ideas.intersystems.com/ideas/DPI-I-393): reusable `SecondSource.Transient.Persistent` base class with configurable TTL rules (`24h`, `12h`, `1h:10m`, `15s`), automatic `%OnBeforeSave` UTC expiration timestamps, scheduled `SecondSource.Transient.PurgeTask` (every 15 min), and verified expiration/purge test (`test_06_community_idea_dpi_i_393_transient_ttl`). | + |
 | Find a Bug in Supply Chain Orchestrator | | |

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 from pathlib import Path
 import secrets
@@ -17,6 +18,24 @@ ROOT = Path(__file__).resolve().parent
 COMPOSE = ["docker", "compose"]
 PORT = os.getenv("SECOND_SOURCE_PORT", "8096")
 BASE_URL = f"http://127.0.0.1:{PORT}"
+# Pinned IPM release so a new "latest" installer cannot change the judged install.
+IPM_URL = "https://pm.community.intersystems.com/packages/zpm/0.10.11/installer"
+IPM_SHA256 = "dd992e92e0958c5cbcb304d7cb73abece561a1b35e76bf1e83746e5fdc070908"
+IPM_CACHE = ROOT / "dataset" / "ipm-0.10.11.xml"
+
+
+def fetch_ipm_installer() -> Path:
+    """Download the pinned IPM installer on the host and verify its SHA-256."""
+    if IPM_CACHE.exists() and hashlib.sha256(IPM_CACHE.read_bytes()).hexdigest() == IPM_SHA256:
+        return IPM_CACHE
+    with urllib.request.urlopen(IPM_URL, timeout=120) as response:
+        payload = response.read()
+    digest = hashlib.sha256(payload).hexdigest()
+    if digest != IPM_SHA256:
+        raise RuntimeError(f"IPM installer checksum mismatch: {digest}")
+    IPM_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    IPM_CACHE.write_bytes(payload)
+    return IPM_CACHE
 
 
 def iris_session(namespace: str, commands: str, timeout: int = 180) -> str:
@@ -80,16 +99,9 @@ def main() -> None:
         "%SYS", 'write "IPM=",##class(%Dictionary.CompiledClass).%ExistsId("%IPM.Main"),!'
     )
     if "IPM=1" not in ipm_check:
+        installer = fetch_ipm_installer()
         subprocess.run(
-            COMPOSE
-            + [
-                "exec",
-                "-T",
-                "sco",
-                "python3",
-                "-c",
-                'import urllib.request; urllib.request.urlretrieve("https://pm.community.intersystems.com/packages/zpm/latest/installer", "/tmp/ipm.xml")',
-            ],
+            COMPOSE + ["cp", str(installer), "sco:/tmp/ipm.xml"],
             check=True,
         )
         run_iris_steps(
