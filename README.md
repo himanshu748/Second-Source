@@ -128,6 +128,6 @@ Open `bi/powerbi/SecondSource.pbip` in Power BI Desktop on Windows while Second-
 | Implement an InterSystems Community Idea | Implements `DPI-I-393` ("Transient data", https://ideas.intersystems.com/ideas/DPI-I-393): reusable `SecondSource.Transient.Persistent` base class with configurable TTL rules (`24h`, `12h`, `1h:10m`, `15s`), automatic `%OnBeforeSave` UTC expiration timestamps, scheduled `SecondSource.Transient.PurgeTask` (every 15 min), and verified expiration/purge test (`test_06_community_idea_dpi_i_393_transient_ttl`). | + |
 | Find a Bug in Supply Chain Orchestrator | First bug: [#70](https://github.com/intersystems-community/sco-bug-reports/issues/70) foreign key failures answer HTTP 500. Second bug: [#71](https://github.com/intersystems-community/sco-bug-reports/issues/71) a filter on an unknown attribute returns every record. Both reproduced on a fresh SCO CE `2026.1-1.7.3` container. | + |
 | Complete the Survey | Submitted the SCO contest participant questionnaire on Dec 14, 2026 with this app's Open Exchange link. | + |
-| First Article | | |
-| Second Article | | |
+| First Article | Published Dec 14, 2026: https://community.intersystems.com/post/8000-and-48-hours-emergency-backup-sourcing-intersystems-supply-chain-orchestrator | + |
+| Second Article | Published Dec 14, 2026: https://community.intersystems.com/post/data-should-expire-ttl-base-class-intersystems-iris-ideas-portal-dpi-i-393 | + |
 | Video | Live 65-second Monday rehearsal walkthrough of all 6 tabs on SCO CE: [second-source-monday-walkthrough.mp4](https://himanshu748.github.io/Second-Source/second-source-monday-walkthrough.mp4) ([SHA256SUMS.txt](https://himanshu748.github.io/Second-Source/SHA256SUMS.txt)). | + |
