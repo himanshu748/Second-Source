@@ -247,6 +247,28 @@ halt
             for col in cols:
                 self.assertIn(col, rows[0], f"Column {col} missing from {endpoint}")
 
+    def test_08_task4_native_sco_dashboard(self) -> None:
+        """The native IRIS BI dashboard exists, its pivots run and the plan KPI matches the optimizer."""
+        commands = r'''
+write "DASH=",##class(%DeepSee.UserLibrary.Utils).%FolderItemExists("SecondSource/Monday Sourcing.dashboard"),!
+set ok=0,names=$lb("Supplier delivery","Open supplier risk","Inventory by expiration status","Order lines by status","Revenue by basket","Humidity risk")
+for i=1:1:$ll(names) { set pv=##class(%DeepSee.UserLibrary.Utils).%OpenFolderItem("SecondSource/"_$li(names,i)_".pivot") continue:'$isobject(pv)  set rs=##class(%DeepSee.ResultSet).%New() set sc=rs.%PrepareMDX(pv.mdx) set:sc sc=rs.%Execute() set:sc&&(rs.%GetRowCount()>0) ok=ok+1 }
+write "PIVOTS=",ok,!
+set kpi=##class(SecondSource.BI.PlanKPI).%New() set sc=kpi.%OnLoadKPI() set cost=0 for i=1:1:kpi.%seriesCount { set cost=cost+kpi.%data(i,"Cost") }
+write "KPI=",kpi.%seriesCount,":",$fn(cost,"",2),!
+halt
+'''
+        result = subprocess.run(
+            ["docker", "compose", "exec", "-T", "sco", "iris", "session", "IRIS", "-U", "SC"],
+            cwd=ROOT, input=commands, text=True, capture_output=True, check=True, timeout=120,
+        )
+        self.assertIn("DASH=1", result.stdout)
+        self.assertIn("PIVOTS=6", result.stdout)
+        st, plan = http_json("/api/optimize?budget=8000&maxLeadHours=48&requireMoistureSafe=0")
+        self.assertEqual(st, 200)
+        expected = f"KPI={len(plan['recommendations'])}:{plan['summary']['totalEmergencySpendUSD']:.2f}"
+        self.assertIn(expected, result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

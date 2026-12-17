@@ -148,7 +148,14 @@ def main() -> None:
         try:
             with urllib.request.urlopen(BASE_URL + "/api/health", timeout=5) as resp:
                 if resp.status == 200:
+                    sco_port = os.getenv("SCO_WEB_PORT", "52775")
                     print(f"Second-Source is live at {BASE_URL}", flush=True)
+                    print(
+                        f"  Native SCO dashboard: http://127.0.0.1:{sco_port}/csp/sc/_DeepSee.UserPortal.DashboardViewer.zen?DASHBOARD=SecondSource/Monday%20Sourcing.dashboard\n"
+                        f"  Management portal:    http://127.0.0.1:{sco_port}/csp/sys/%25CSP.Portal.Home.zen?$NAMESPACE=SC\n"
+                        "  IRIS sign-in for both: the SS_USER and SS_KEY values in .env",
+                        flush=True,
+                    )
                     return
         except OSError:
             time.sleep(1)

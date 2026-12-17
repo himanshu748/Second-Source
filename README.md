@@ -19,6 +19,9 @@ On the Monday rehearsal, with $8,000 and 48 hours, it covers **1,090 of 1,090 mi
 3. **Change the limits.** Pick **24 hours** in *Max Lead Time* and press **Re-Optimize Plan**: coverage drops to 1,023 of 1,090 units. Move the budget slider down and watch which part goes uncovered first.
 4. **Commit a decision.** Press **Log Decision** on a row. Second-Source stores the decision in IRIS, opens a native `SC.Data.Issue` audit record and takes the committed units, quote capacity and budget out of the next plan. No real purchase order is sent.
 5. **Check the four contest tasks** in the other tabs: supplier on-time KPIs (Task 1), the FEFO next-lot API (Task 2), the humidity forecast and its SCO issue (Task 3) and revenue with the native SCO KPIs (Task 4).
+6. **Open the native SCO dashboard** (link below). The same backup plan sits at the top, next to supplier deliveries, expiring stock, late order lines, humidity and revenue by basket.
+
+![Native SCO dashboard SecondSource/Monday Sourcing](docs/sco-dashboard.png)
 
 Second-Source uses the Docker edition for live Open-Meteo weather and decision logging in SCO. The online demo replays an export of the same screens.
 
@@ -29,7 +32,7 @@ Second-Source uses the Docker edition for live Open-Meteo weather and decision l
 | **1. Supplier Performance KPI** | Native `SC.Data.PurchaseOrder` / `SC.Data.SupplyShipment` facts (`SecondSource.Data.SupplierReceiptFact`), DeepSee cube `SecondSourceSupplierReliability`, and 5 registered native SCO Business KPIs (`iris/kpi-definitions.json`). |
 | **2. Next-Expiring Lot API (FEFO)** | IRIS REST API `GET /secondsource/lots/next-expiring/:item` (proxied at `/api/lots/next-expiring/:item`) querying native `SC.Data.ProductInventory` with configurable `asOf` (`2026-12-11`) and `minShelfDays` (`21`), returning the earliest shippable lot plus skipped too-soon and expired lots. |
 | **3. Humidity Alerts** | Interoperability Business Service `SecondSource.Integration.WeatherService` registered in `SC.Core.BP.SCDefaultProduction` (`CallInterval=3600`s to respect Open-Meteo's free quota); polls Open-Meteo for `LOC-WARE-001` (`40.26407, -76.79541`) from the current UTC hour forward with a **replay-only** winter-storm fallback (`data/harrisburg_humidity_fallback.json`, 86% peak), writes transient `SecondSource.Data.HumidityReading` rows (12h TTL), rebuilds `SecondSourceHumidityRisk`, and opens/updates/closes native `SC.Data.Issue` (`SS-HUMIDITY-LOC-WARE-001`) with `issueData` bounded under SCO's 512-character limit. |
-| **4. Warehouse Dashboard + Emergency Backup Optimizer** | Interactive console (`web/`) backed by Embedded Python `SecondSource.Engine.Optimizer`: computes open sales-order BOM demand vs FEFO-shippable stock plus already-committed decisions, runs a greedy heuristic over 24 simulated backup spot quotes (`data/backup_supplier_offers.csv`) with guarded split-order MOQ trimming, cumulative quote capacity enforcement, and committed-budget deduction, and logs approved decisions into `SecondSource.Data.BackupDecision` + native `SC.Data.Issue` (`status="workflow action triggered"`). |
+| **4. Warehouse Dashboard + Emergency Backup Optimizer** | Native IRIS BI dashboard **SecondSource/Monday Sourcing** in the SCO user portal (`iris/SecondSource/BI/Dashboard.cls`): the backup orders to place (the `SecondSourceBackupPlan` KPI runs the Embedded Python optimizer), supplier deliveries and open value at risk, inventory by expiration status, order lines by status, humidity and revenue by basket. Plus the interactive console (`web/`) backed by Embedded Python `SecondSource.Engine.Optimizer`: computes open sales-order BOM demand vs FEFO-shippable stock plus already-committed decisions, runs a greedy heuristic over 24 simulated backup spot quotes (`data/backup_supplier_offers.csv`) with guarded split-order MOQ trimming, cumulative quote capacity enforcement, and committed-budget deduction, and logs approved decisions into `SecondSource.Data.BackupDecision` + native `SC.Data.Issue` (`status="workflow action triggered"`). |
 
 ## Optimizer Methodology & Assumptions
 
@@ -66,7 +69,15 @@ python3 install.py
 3. Downloads the pinned IPM 0.10.11 installer on the host (SHA-256 verified), copies it into the container and installs it in `%SYS` if absent and maps it globally (`zpm "enable -map -globally"`).
 4. Loads and activates `second-source` in namespace `SC` via `zpm "load /secondsource -v"` and verifies `zpm "list"`.
 5. Runs `SecondSource.Setup.Install()` to load native `SC_Data.*` tables + custom backup quotes, build all 3 DeepSee cubes, configure `SecondSource Weather Service` (`CallInterval=3600`), and schedule the `DPI-I-393` purge task.
-6. Registers the 5 native SCO Business KPIs and launches `desk` at `http://127.0.0.1:8096`.
+6. Builds the native IRIS BI dashboard, registers the 5 native SCO Business KPIs and launches `desk` at `http://127.0.0.1:8096`.
+
+When it finishes, the installer prints these links:
+
+- **Console (start here, no login):** <http://127.0.0.1:8096>
+- **Native SCO dashboard:** <http://127.0.0.1:52775/csp/sc/_DeepSee.UserPortal.DashboardViewer.zen?DASHBOARD=SecondSource/Monday%20Sourcing.dashboard>
+- **Management portal:** <http://127.0.0.1:52775/csp/sys/%25CSP.Portal.Home.zen?$NAMESPACE=SC>
+
+The dashboard and the portal ask for an IRIS login. Use the `SS_USER` and `SS_KEY` values that the installer wrote to `.env` (`cat .env`).
 
 ### IPM Verification Steps
 
@@ -106,7 +117,7 @@ Run the tests from the checkout used for installation, before logging your own d
 python3 -m unittest tests/test_second_source.py -v
 ```
 
-Verifies `/api/health` and UI, Task 1 supplier KPIs + SCO BI definitions, Task 2 FEFO next-expiring lot logic, Task 3 humidity ingestion + native `SC.Data.Issue`, Task 4 Embedded Python optimizer + exact split-order trimming + tight-budget (`$1,500 / 36h`) regression + decision commit + cumulative quote capacity enforcement, `DPI-I-393` transient TTL creation + expiration purge, and Power BI PBIP/PBIR `$schema` presence, TMDL text, and live `/api/bi/*` column alignment.
+Verifies `/api/health` and UI, Task 1 supplier KPIs + SCO BI definitions, Task 2 FEFO next-expiring lot logic, Task 3 humidity ingestion + native `SC.Data.Issue`, Task 4 Embedded Python optimizer + exact split-order trimming + tight-budget (`$1,500 / 36h`) regression + decision commit + cumulative quote capacity enforcement, `DPI-I-393` transient TTL creation + expiration purge, Power BI PBIP/PBIR `$schema` presence, TMDL text, and live `/api/bi/*` column alignment, and the native SCO dashboard (all 6 pivots run, the plan KPI matches `/api/optimize`).
 
 ## Key API Endpoints
 

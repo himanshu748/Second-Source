@@ -429,6 +429,9 @@ ClassMethod Install() As %Status
 
         // Register DPI-I-393 scheduled transient purge task
         $$$ThrowOnError(##class(SecondSource.Transient.PurgeTask).EnsureScheduled())
+
+        // Task 4: native IRIS BI dashboard "SecondSource/Monday Sourcing" in the SCO user portal
+        $$$ThrowOnError(##class(SecondSource.BI.Dashboard).Install())
     } Catch err {
         Set sc = err.AsStatus()
     }
