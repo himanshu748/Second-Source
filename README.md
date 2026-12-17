@@ -2,15 +2,25 @@
 
 ## TL;DR
 
-Sam has $8,000 and 48 hours to replace missing ingredients. **Second-Source** uses InterSystems Supply Chain Orchestrator CE 2026.1-1.7.3 to compare 24 simulated supplier offers against the Friday, December 11 CrunchCo snapshot.
+Candy canes, gingerbread cookies and dark chocolate Santas are short, and the regular suppliers will not make it in time. **Second-Source** tells Sam who to buy from instead, how much, and what it costs, within a budget and a delivery deadline. It runs on InterSystems Supply Chain Orchestrator CE 2026.1-1.7.3 against the official Friday, December 11 CrunchCo snapshot and covers all four contest tasks.
 
-The Monday rehearsal covers **1,090 of 1,090 missing units for $6,487.10** including freight. Of the 1,193 units ordered, 103 replenish a buffer. Two suppliers split the 467 packs of candy canes into orders of 367 and 100 to meet both purchase minimums. Try a 24-hour delivery limit and the plan falls 67 packs short. At 36 hours it closes the gap for $6,568.90.
+On the Monday rehearsal, with $8,000 and 48 hours, it covers **1,090 of 1,090 missing units for $6,487.10** including rush freight, from 24 simulated backup supplier quotes. Tighten the deadline to 24 hours and the plan comes up 67 candy canes short. At 36 hours it still covers everything, for $6,568.90.
 
-The simulated storm peaks at **86% humidity**. The Docker edition also polls Open-Meteo and records decisions in SCO. The public replay uses exported data.
+![Second-Source console: emergency backup optimizer on the Dec 11 snapshot](docs/console.png)
 
-- **Interactive Read-Only Online Demo**: [https://himanshu748.github.io/Second-Source/](https://himanshu748.github.io/Second-Source/) (snapshot attribution: [CONTEST_DATASET_NOTICE.txt](https://himanshu748.github.io/Second-Source/CONTEST_DATASET_NOTICE.txt))
-- **Walkthrough Video (65s)**: [second-source-monday-walkthrough.mp4](https://himanshu748.github.io/Second-Source/second-source-monday-walkthrough.mp4)
-- **IPM Package Archive**: [second-source-1.0.0.tgz](https://himanshu748.github.io/Second-Source/second-source-1.0.0.tgz) ([SHA256SUMS.txt](https://himanshu748.github.io/Second-Source/SHA256SUMS.txt))
+- **Try it online (read-only replay, no install):** [himanshu748.github.io/Second-Source](https://himanshu748.github.io/Second-Source/) ([data notice](https://himanshu748.github.io/Second-Source/CONTEST_DATASET_NOTICE.txt))
+- **Watch the 65-second walkthrough:** [second-source-monday-walkthrough.mp4](https://himanshu748.github.io/Second-Source/second-source-monday-walkthrough.mp4)
+- **Install it locally:** `python3 install.py` (see [Quick Start](#quick-start-clean-install-via-ipm)), then open <http://127.0.0.1:8096>
+
+## Sam's Monday morning in two minutes
+
+1. **Read the six tiles.** 81.7% of primary supplier orders arrived on time, 56.7% of stock is expired or inside the 21-day no-ship window, 343 of 400 open store orders are late, and the humidity forecast peaks at 86%.
+2. **Run the plan.** The **Emergency Backup Optimizer** tab opens with $8,000 and 48 hours. It recommends six backup orders, including candy canes split across two suppliers (367 + 100 packs) so both purchase minimums are met.
+3. **Change the limits.** Pick **24 hours** in *Max Lead Time* and press **Re-Optimize Plan**: coverage drops to 1,023 of 1,090 units. Move the budget slider down and watch which part goes uncovered first.
+4. **Commit a decision.** Press **Log Decision** on a row. Second-Source stores the decision in IRIS, opens a native `SC.Data.Issue` audit record and takes the committed units, quote capacity and budget out of the next plan. No real purchase order is sent.
+5. **Check the four contest tasks** in the other tabs: supplier on-time KPIs (Task 1), the FEFO next-lot API (Task 2), the humidity forecast and its SCO issue (Task 3) and revenue with the native SCO KPIs (Task 4).
+
+Second-Source uses the Docker edition for live Open-Meteo weather and decision logging in SCO. The online demo replays an export of the same screens.
 
 ## Contest Tasks Delivered
 
