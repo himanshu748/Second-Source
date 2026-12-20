@@ -2,3 +2,5 @@
 .env
 dataset/
 devcloud/bin/
+video/
+docs/*.mp4

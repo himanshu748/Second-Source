@@ -8,8 +8,9 @@ On the Monday rehearsal, with $8,000 and 48 hours, it covers **1,090 of 1,090 mi
 
 ![Second-Source console: emergency backup optimizer on the Dec 11 snapshot](docs/console.png)
 
-- **Try it online (read-only replay, no install):** [himanshu748.github.io/Second-Source](https://himanshu748.github.io/Second-Source/) ([data notice](https://himanshu748.github.io/Second-Source/CONTEST_DATASET_NOTICE.txt))
-- **Watch the 65-second walkthrough:** [second-source-monday-walkthrough.mp4](https://himanshu748.github.io/Second-Source/second-source-monday-walkthrough.mp4)
+- **Open the live app (no install):** [second-source.developer.iris-cloud.app](https://second-source.developer.iris-cloud.app/), the full SCO CE container on InterSystems Developer Cloud
+- **Try the read-only replay:** [himanshu748.github.io/Second-Source](https://himanshu748.github.io/Second-Source/) ([data notice](https://himanshu748.github.io/Second-Source/CONTEST_DATASET_NOTICE.txt))
+- **Watch the 3-minute captioned demo:** [docs/second-source-demo.mp4](docs/second-source-demo.mp4), or the [65-second walkthrough](https://himanshu748.github.io/Second-Source/second-source-monday-walkthrough.mp4)
 - **Install it locally:** `python3 install.py` (see [Quick Start](#quick-start-clean-install-via-ipm)), then open <http://127.0.0.1:8096>
 
 ## Sam's Monday morning in two minutes
@@ -23,7 +24,7 @@ On the Monday rehearsal, with $8,000 and 48 hours, it covers **1,090 of 1,090 mi
 
 ![Native SCO dashboard SecondSource/Monday Sourcing](docs/sco-dashboard.png)
 
-Second-Source uses the Docker edition for live Open-Meteo weather and decision logging in SCO. The online demo replays an export of the same screens.
+Second-Source uses the Docker edition for live Open-Meteo weather and decision logging in SCO. The [live app](https://second-source.developer.iris-cloud.app/) runs that same container on InterSystems Developer Cloud, built from this repository's `Dockerfile` (see [devcloud/](devcloud/)). The GitHub Pages demo replays an export of the same screens.
 
 ## Contest Tasks Delivered
 
@@ -145,10 +146,10 @@ Open `bi/powerbi/SecondSource.pbip` in Power BI Desktop on Windows while Second-
 | Embedded Python | `[ Language = python ]` methods executing inside IRIS in `iris/SecondSource/Engine/Optimizer.cls`, `iris/SecondSource/Integration/WeatherService.cls`, `iris/SecondSource/Transient/Persistent.cls`, `iris/SecondSource/Setup.cls`, and `iris/SecondSource/Api.cls`. | + |
 | Docker Container Usage | `compose.yaml` orchestrating official `containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3` (`sco` + `desk`) with explicit IRIS production-readiness and HTTP `/api/health` healthchecks, plus `install.py` clean setup. | + |
 | IPM Package Deployment | Published on the public IPM registry as [`second-source` 1.0.0](https://pm.community.intersystems.com/packages/second-source): `zpm "install second-source"` then `zpm "list"` ([install and verify](#ipm-verification-steps)). Registry archive checked on a fresh SCO CE instance (`Activate SUCCESS`). Offline copy: [second-source-1.0.0.tgz](https://himanshu748.github.io/Second-Source/second-source-1.0.0.tgz). | + |
-| Online Demo | Live verified read-only interactive Monday rehearsal snapshot on GitHub Pages: [https://himanshu748.github.io/Second-Source/](https://himanshu748.github.io/Second-Source/) (real frontend + exported SCO CE `snapshot.json`, interactive optimizer/FEFO/KPIs, explicit replay-only labels and [CONTEST_DATASET_NOTICE.txt](https://himanshu748.github.io/Second-Source/CONTEST_DATASET_NOTICE.txt)). | + |
+| Online Demo | [Live app on InterSystems Developer Cloud](https://second-source.developer.iris-cloud.app/): the full SCO CE container with live weather, deployed from this repository's `Dockerfile` ([devcloud/](devcloud/)). Also a read-only interactive Monday rehearsal snapshot on GitHub Pages: [https://himanshu748.github.io/Second-Source/](https://himanshu748.github.io/Second-Source/) (real frontend + exported SCO CE `snapshot.json`, interactive optimizer/FEFO/KPIs, explicit replay-only labels and [CONTEST_DATASET_NOTICE.txt](https://himanshu748.github.io/Second-Source/CONTEST_DATASET_NOTICE.txt)). | + |
 | Implement an InterSystems Community Idea | Implements `DPI-I-393` ("Transient data", https://ideas.intersystems.com/ideas/DPI-I-393): reusable `SecondSource.Transient.Persistent` base class with configurable TTL rules (`24h`, `12h`, `1h:10m`, `15s`), automatic `%OnBeforeSave` UTC expiration timestamps, scheduled `SecondSource.Transient.PurgeTask` (every 15 min), and verified expiration/purge test (`test_06_community_idea_dpi_i_393_transient_ttl`). | + |
 | Find a Bug in Supply Chain Orchestrator | First bug: [#70](https://github.com/intersystems-community/sco-bug-reports/issues/70) foreign key failures answer HTTP 500. Second bug: [#71](https://github.com/intersystems-community/sco-bug-reports/issues/71) a filter on an unknown attribute returns every record. Both reproduced on a fresh SCO CE `2026.1-1.7.3` container. | + |
 | Complete the Survey | Submitted the SCO contest participant questionnaire on Dec 14, 2026 with this app's Open Exchange link. | + |
 | First Article | Published Dec 14, 2026: https://community.intersystems.com/post/8000-and-48-hours-emergency-backup-sourcing-intersystems-supply-chain-orchestrator | + |
 | Second Article | Published Dec 14, 2026: https://community.intersystems.com/post/data-should-expire-ttl-base-class-intersystems-iris-ideas-portal-dpi-i-393 | + |
-| Video | Live 65-second Monday rehearsal walkthrough of all 6 tabs on SCO CE: [second-source-monday-walkthrough.mp4](https://himanshu748.github.io/Second-Source/second-source-monday-walkthrough.mp4) ([SHA256SUMS.txt](https://himanshu748.github.io/Second-Source/SHA256SUMS.txt)). | + |
+| Video | [Sam's Monday with Second-Source](docs/second-source-demo.mp4) · 3 min 11 sec, captioned: the emergency buy plan, supplier on-time, FEFO picks, the humidity issue, transient quotes (DPI-I-393) and the native SCO dashboard ([source](video/)). Also a 65-second walkthrough of all 6 tabs on SCO CE: [second-source-monday-walkthrough.mp4](https://himanshu748.github.io/Second-Source/second-source-monday-walkthrough.mp4) ([SHA256SUMS.txt](https://himanshu748.github.io/Second-Source/SHA256SUMS.txt)). | + |
