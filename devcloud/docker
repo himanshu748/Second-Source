@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Stand-in for the docker CLI inside the live demo container (InterSystems Developer Cloud).
+
+install.py drives SCO through `docker compose exec/cp/up/run`. In the live demo the app runs
+inside the SCO container itself, so this shim runs the same commands locally:
+  compose exec [-T] sco CMD...   -> runs CMD here
+  compose cp SRC sco:DST         -> copies SRC to DST here
+  compose run ... desk ARGS      -> runs the desk command ($DEVCLOUD_DESK) with ARGS
+  compose up ... desk            -> starts the desk in the background (pid in /tmp/desk.pid)
+  compose up ... (anything else) -> nothing to do, SCO is already running
+"""
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+
+APP = os.environ.get("DEVCLOUD_APP", os.getcwd())
+
+
+def desk_env():
+    env = dict(os.environ)
+    path = os.path.join(APP, ".env")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                key, value = line.split("=", 1)
+                env[key.strip()] = value.strip()
+    return env
+
+
+def desk_command():
+    return shlex.split(os.environ["DEVCLOUD_DESK"])
+
+
+def strip_flags(args, with_value=("-u", "--user", "-e", "--env", "-w", "--workdir")):
+    i = 0
+    while i < len(args) and args[i].startswith("-"):
+        i += 2 if args[i] in with_value else 1
+    return args[i:]
+
+
+args = sys.argv[1:]
+if not args or args[0] != "compose":
+    sys.exit("devcloud docker shim: only 'docker compose' is supported")
+args = args[1:]
+cmd, rest = (args[0], args[1:]) if args else ("", [])
+
+if cmd == "exec":
+    rest = strip_flags(rest)
+    command = rest[1:]  # drop the service name
+    os.execvp(command[0], command)
+
+if cmd == "cp":
+    src, dst = rest[-2], rest[-1]
+    if ":" in dst:
+        dst = dst.split(":", 1)[1]
+    if src.endswith("/."):
+        shutil.copytree(src[:-2], dst, dirs_exist_ok=True)
+    elif os.path.isdir(src):
+        if os.path.exists(dst):
+            dst = os.path.join(dst, os.path.basename(src.rstrip("/")))
+        shutil.copytree(src, dst, dirs_exist_ok=True)
+    else:
+        shutil.copy(src, dst)
+    sys.exit(0)
+
+if cmd == "run":
+    rest = strip_flags(rest)
+    service, extra = rest[0], rest[1:]
+    if service != "desk":
+        sys.exit(f"devcloud docker shim: cannot run service {service}")
+    sys.exit(subprocess.run(desk_command() + extra, cwd=APP, env=desk_env()).returncode)
+
+if cmd == "up":
+    if "desk" in rest:
+        log = open("/tmp/desk.log", "ab")
+        proc = subprocess.Popen(desk_command(), cwd=APP, env=desk_env(), stdout=log, stderr=log,
+                                stdin=subprocess.DEVNULL, start_new_session=True)
+        with open("/tmp/desk.pid", "w") as handle:
+            handle.write(str(proc.pid))
+    sys.exit(0)
+
+sys.exit(0)
