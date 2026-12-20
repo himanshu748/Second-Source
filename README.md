@@ -11,7 +11,7 @@ On the Monday rehearsal, with $8,000 and 48 hours, it covers **1,090 of 1,090 mi
 - **Open the live app (no install):** [second-source.developer.iris-cloud.app](https://second-source.developer.iris-cloud.app/), the full SCO CE container on InterSystems Developer Cloud
 - **Try the read-only replay:** [himanshu748.github.io/Second-Source](https://himanshu748.github.io/Second-Source/) ([data notice](https://himanshu748.github.io/Second-Source/CONTEST_DATASET_NOTICE.txt))
 - **Watch the 3-minute captioned demo:** [docs/second-source-demo.mp4](docs/second-source-demo.mp4), or the [65-second walkthrough](https://himanshu748.github.io/Second-Source/second-source-monday-walkthrough.mp4)
-- **Install it locally:** `python3 install.py` (see [Quick Start](#quick-start-clean-install-via-ipm)), then open <http://127.0.0.1:8096>
+- **Install it locally:** `python3 -m install` (see [Quick Start](#quick-start-clean-install-via-ipm)), then open <http://127.0.0.1:8096>
 
 ## Sam's Monday morning in two minutes
 
@@ -43,6 +43,8 @@ Second-Source uses the Docker edition for live Open-Meteo weather and decision l
 - **Exposure proxy (non-additive)**: `affectedOrderExposureProxyUSD` multiplies useful covered units by the maximum gift-basket unit price containing that part. Because multiple short components can appear in the same gift basket, this figure is an upper-bound **proxy** (may double-count across parts), not additive protected revenue or realized ROI (set to `summarizeBy: none` in Power BI). Primary operational metrics foregrounded in the UI and Power BI model are **acute shortfall units covered**, **total emergency spend / cost premium**, and **lead-time hours**.
 - **No external PO issued**: Clicking **Log Decision** (`POST /api/decisions`) persists an internal `SecondSource.Data.BackupDecision` and native `SC.Data.Issue` audit record in IRIS and deducts committed units, quote capacity, and budget from future plans; no real external supplier purchase order is transmitted.
 
+The Developer Cloud rehearsal reissues only missing simulated CSV offers after the scheduled TTL purge, keeping the demo available during voting without extending real quotes or changing the generic TTL mechanism. Committed decisions continue to count against their original quote IDs and budget.
+
 The budget covers both committed and proposed orders. Each replan credits approved quantities as inbound stock. The deadline and packaging filters apply to new quotes. Check earlier commitments separately if the shipping requirements change.
 
 ## Architecture
@@ -58,10 +60,12 @@ The budget covers both committed and proposed orders. Each replan credits approv
 
 ## Quick Start (Clean Install via IPM)
 
-Prerequisites: Docker with Compose v2, Python 3.10+.
+Prerequisites: Git, Docker with Compose v2, Python 3.10+.
 
 ```bash
-python3 install.py
+git clone https://github.com/himanshu748/Second-Source.git
+cd Second-Source
+python3 -m install
 ```
 
 `install.py` performs a clean end-to-end setup:

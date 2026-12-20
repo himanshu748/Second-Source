@@ -12,6 +12,9 @@ Method OnTask() As %Status
         Set summary = ##class(SecondSource.Transient.Persistent).PurgeAllSubclasses()
         Set ^SecondSource("transient", "lastPurgeUTC") = $zdatetime($ztimestamp, 3, 1)
         Set ^SecondSource("transient", "lastPurgeSummary") = summary
+        // Only the explicitly enabled public rehearsal reissues synthetic CSV quotes.
+        // The generic TTL feature still purges independently of this demo refill.
+        If $Get(^SecondSource("demo", "refreshSpotQuotes")) Do ##class(SecondSource.Setup).EnsureActiveSpotQuotes(1)
     } Catch err {
         Set sc = err.AsStatus()
     }

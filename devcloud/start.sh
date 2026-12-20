@@ -12,6 +12,12 @@ export SCO_BASE_URL=http://127.0.0.1:52774
 export SECOND_SOURCE_PORT="${PORT:-52773}"
 echo "Installing Second-Source into SCO..."
 python3 install.py
+# Public rehearsal: keep only the fixed synthetic offers available across voting.
+# No real supplier quotes are renewed. The regular TTL purge still runs.
+iris session IRIS -U SC <<'IRIS'
+set ^SecondSource("demo","refreshSpotQuotes")=1
+halt
+IRIS
 # install.py started the console in the background to check it; run it in the foreground now.
 kill "$(cat /tmp/desk.pid)" 2>/dev/null || true
 sleep 1

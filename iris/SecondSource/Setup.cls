@@ -332,32 +332,43 @@ ClassMethod LoadData() [ Language = python ]
             raise RuntimeError(iris.system.Status.GetErrorText(sc))
 }
 
-/// Refresh custom backup supplier quotes (DPI-I-393 transient SpotQuote rows) when expired or empty.
-ClassMethod EnsureActiveSpotQuotes() [ Language = python ]
+/// Refresh the simulated backup dataset when all quotes have expired (normal installation).
+/// The Developer Cloud demo may refill only missing CSV quote IDs after the scheduled purge.
+ClassMethod EnsureActiveSpotQuotes(fillMissing As %Boolean = 0) [ Language = python ]
 {
     import csv
     from datetime import datetime, timezone
     from pathlib import Path
     import iris
 
-    now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-    active_cnt = 0
-    st_cnt = iris.sql.prepare("SELECT COUNT(*) FROM SecondSource_Data.SpotQuote WHERE ExpiresAtUTC > ?")
-    for row in st_cnt.execute(now_utc):
-        active_cnt = int(row[0] or 0)
-    if active_cnt > 0:
-        return
+    existing_ids = set()
+    if fillMissing:
+        # The scheduled purge already removed expired rows. Never delete surviving or
+        # unrelated quotes, reissue only missing IDs from the fixed synthetic dataset.
+        existing_ids = {str(row[0]) for row in iris.sql.exec(
+            "SELECT QuoteId FROM SecondSource_Data.SpotQuote"
+        )}
+    else:
+        now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        active_cnt = 0
+        st_cnt = iris.sql.prepare("SELECT COUNT(*) FROM SecondSource_Data.SpotQuote WHERE ExpiresAtUTC > ?")
+        for row in st_cnt.execute(now_utc):
+            active_cnt = int(row[0] or 0)
+        if active_cnt > 0:
+            return
 
-    try:
-        iris.sql.exec("DELETE FROM SecondSource_Data.SpotQuote")
-    except Exception:
-        pass
+        try:
+            iris.sql.exec("DELETE FROM SecondSource_Data.SpotQuote")
+        except Exception:
+            pass
 
     offers_path = Path("/secondsource/data/backup_supplier_offers.csv")
     if not offers_path.exists():
         return
     with offers_path.open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
+            if r["quote_id"] in existing_ids:
+                continue
             q = iris.cls("SecondSource.Data.SpotQuote")._New()
             q.QuoteId = r["quote_id"]
             q.BackupSupplierId = r["backup_supplier_id"]
