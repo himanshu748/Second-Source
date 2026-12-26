@@ -2,23 +2,27 @@
 
 ## TL;DR
 
-Candy canes, gingerbread cookies and dark chocolate Santas are short, and the regular suppliers will not make it in time. **Second-Source** tells Sam who to buy from instead, how much, and what it costs, within a budget and a delivery deadline. It runs on InterSystems Supply Chain Orchestrator CE 2026.1-1.7.3 against the official Friday, December 11 CrunchCo snapshot and covers all four contest tasks.
+CrunchCo is **1,090 units** short of candy canes, gingerbread cookies and dark chocolate Santas. The usual suppliers will not make it in time. Give **Second-Source** a budget and a deadline and it tells Sam who to buy from instead, how much to order and what it costs.
 
-On the Monday rehearsal, with $8,000 and 48 hours, it covers **1,090 of 1,090 missing units for $6,487.10** including rush freight, from 24 simulated backup supplier quotes. Tighten the deadline to 24 hours and the plan comes up 67 candy canes short. At 36 hours it still covers everything, for $6,568.90.
+With $8,000 and 48 hours it covers **all 1,090 units**. The full plan costs **$6,487.10** with rush freight, including 103 gingerbread house kits to top up safety stock. When Sam approves an order, Second-Source saves the decision in IRIS, opens a native SCO issue for it and replans around what is already committed.
 
-![Second-Source console: emergency backup optimizer on the Dec 11 snapshot](docs/console.png)
+It runs on InterSystems Supply Chain Orchestrator CE 2026.1-1.7.3 with the official December 11 CrunchCo data and covers all four contest tasks. The 24 backup supplier quotes are simulated and no real purchase order is sent.
 
-- **Open the live app (no install):** [second-source.developer.iris-cloud.app](https://second-source.developer.iris-cloud.app/), the full SCO CE container on InterSystems Developer Cloud
+- **Open the live app (no login, no install):** [second-source.developer.iris-cloud.app](https://second-source.developer.iris-cloud.app/), the full SCO CE container on InterSystems Developer Cloud
 - **Try the read-only replay:** [himanshu748.github.io/Second-Source](https://himanshu748.github.io/Second-Source/) ([data notice](https://himanshu748.github.io/Second-Source/CONTEST_DATASET_NOTICE.txt))
 - **Watch the 3-minute captioned demo:** [docs/second-source-demo.mp4](docs/second-source-demo.mp4), or the [65-second walkthrough](https://himanshu748.github.io/Second-Source/second-source-monday-walkthrough.mp4)
 - **Install it locally:** `python3 -m install` (see [Quick Start](#quick-start-clean-install-via-ipm)), then open <http://127.0.0.1:8096>
 
+![Second-Source console: emergency backup optimizer on the Dec 11 snapshot](docs/console.png)
+
+**What is interesting technically:** the optimizer is Embedded Python running inside IRIS. It ranks quotes by landed cost and supplier reliability, respects minimum orders and capacity. It also trims one order when that lets a second supplier meet its minimum. Expired quotes are purged automatically through a reusable base class that implements community idea DPI-I-393.
+
 ## Sam's Monday morning in two minutes
 
-1. **Read the six tiles.** 81.7% of primary supplier orders arrived on time, 56.7% of stock is expired or inside the 21-day no-ship window, 343 of 400 open store orders are late, and the humidity forecast peaks at 86%.
+1. **Read the six tiles.** 81.7% of primary supplier orders arrived on time, 56.7% of stock is expired or inside the 21-day no-ship window and 343 of 400 open store orders are late. The humidity tile follows the live forecast, so it changes from day to day.
 2. **Run the plan.** The **Emergency Backup Optimizer** tab opens with $8,000 and 48 hours. It recommends six backup orders, including candy canes split across two suppliers (367 + 100 packs) so both purchase minimums are met.
-3. **Change the limits.** Pick **24 hours** in *Max Lead Time* and press **Re-Optimize Plan**: coverage drops to 1,023 of 1,090 units. Move the budget slider down and watch which part goes uncovered first.
-4. **Commit a decision.** Press **Log Decision** on a row. Second-Source stores the decision in IRIS, opens a native `SC.Data.Issue` audit record and takes the committed units, quote capacity and budget out of the next plan. No real purchase order is sent.
+3. **Change the limits.** Pick **24 hours** in *Max Lead Time* and press **Re-Optimize Plan**: coverage drops to 1,023 of 1,090 units, 67 candy canes short. Move the budget slider down and watch which part goes uncovered first.
+4. **Commit a decision.** Press **Log Decision** on a row. Second-Source stores the decision in IRIS, opens a native `SC.Data.Issue` audit record and takes the committed units, quote capacity and budget out of the next plan. No real purchase order is sent. The live app is shared, so a logged decision stays in the plan for the next visitor. If the numbers there differ from this page, the [read-only replay](https://himanshu748.github.io/Second-Source/) always shows the original plan.
 5. **Check the four contest tasks** in the other tabs: supplier on-time KPIs (Task 1), the FEFO next-lot API (Task 2), the humidity forecast and its SCO issue (Task 3) and revenue with the native SCO KPIs (Task 4).
 6. **Open the native SCO dashboard** (link below). The same backup plan sits at the top, next to supplier deliveries, expiring stock, late order lines, humidity and revenue by basket.
 
